@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="pt-BR"><head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-08ZP3DOI4PWO3LtU/bAA25/e2mvDv5sZXcbA1Zlnl5w='; style-src 'unsafe-inline'; img-src data:; connect-src https://iuqydqrhcwqqtifggipk.supabase.co; worker-src 'self'; base-uri 'none'; form-action 'none'"><meta name="referrer" content="no-referrer"><title>Direto ao Plantão</title>
+<html lang="pt-BR"><head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-5zyWObS6L+X+8Fu8GQLwhMK7vnjyP2TzTzA2dkSy9fA='; style-src 'unsafe-inline'; img-src data:; connect-src https://iuqydqrhcwqqtifggipk.supabase.co; worker-src 'self'; base-uri 'none'; form-action 'none'"><meta name="referrer" content="no-referrer"><title>Direto ao Plantão</title>
 <meta name="claude:search" content="Direto ao Plantão: assistente de plantão médico em português. Busca fichas por queixa (Ctrl+K), mantém vários pacientes abertos em abas, monta anamnese, evolução e passagem de plantão com chips, calcula escores e doses por peso com a conta aberta, gera rascunho de receita ao lado da ficha e tem atendimento rápido do paciente grave com cronômetro e calculadoras de bomba, eletrólitos e gasometria. Gera atestado, declaração, pedido de exame, relatório de transferência, termo de recusa, seis tipos de encaminhamento e descrição de doze procedimentos. Tem diário de plantão por iniciais, com resumo copiável. Tema claro no computador e escuro no celular.">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#0b0f16"><meta name="application-name" content="Direto ao Plantão"><meta name="apple-mobile-web-app-title" content="Direto ao Plantão"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes">
 <style>/* Só aparência: nenhuma regra clínica depende deste arquivo.
@@ -5383,6 +5383,7 @@ const docEntra = c => { const z = docNovo(); Object.keys(z).forEach(k => { if (c
 // Campo: [chave, rótulo, tipo, opções, condição, seção, molde]
 // tipos: M várias, uma frase cada | J várias em uma frase só | S uma, toca de novo e desmarca | t, n, a, h, D (data sem valor de partida)
 // O app não sugere dose, calibre, volume nem prazo: são sempre digitados. "@" vira o/a conforme o sexo.
+// O que falta não vai para o texto: aparece só no aviso da tela. Exceção: alergia não perguntada sai como não informada.
 Object.assign(DCF, {
   cfm1638: ['CFM 1.638/2002', 'Resolução CFM 1.638/2002, conteúdo do prontuário (art. 5º)', 'https://www.legisweb.com.br/legislacao/?id=98099', 1],
   cfmTcle: ['CFM Rec. 1/2016', 'Recomendação CFM 1/2016, consentimento livre e esclarecido (lida em artigo que a comenta)', 'https://jus.com.br/artigos/79725/a-relacao-medico-paciente-na-perspectiva-da-recomendacao-cfm-1-2016', 1],
@@ -5481,36 +5482,62 @@ const arroba = (p, s) => s.replace(/@/g, oa(p, 'o', 'a', 'o(a)')), prNome = f =>
 const PR_FEM = /^(?:Higiene|Irrigação|Exploração|Hemostasia|Incisão|Dissecção|Abertura|Introdução|Conexão|Punção|Drenagem|Dilatação|Limpeza|Lubrificação|Monitorização|Retirada|Otoscopia|Rinoscopia|Oroscopia|Antissepsia|Laringoscopia|Intubação|Pré-oxigenação|Sutura|Avaliação)(?![\p{L}])|^Aspiração de/u, PR_MASC = /^(?:Desbridamento|Curativo (?!anterior)|Enfaixamento|Exame)/;
 const prPassado = s => PR_FEM.test(s) ? `Realizada ${minusc(s)}` : PR_MASC.test(s) ? `Realizado ${minusc(s)}` : /^(?:Refluxo|Retorno|Ressalto) /.test(s) ? `Houve ${minusc(s)}` : s;
 const prVale = (f, p, c) => !f[4] || f[4](p, c), prOps = (f, p) => f[3].filter(o => o !== 'Prepúcio reposicionado' || p.sexo !== 'F');
+// "a, b e c". Ponto e vírgula quando a vírgula mudaria o sentido (item com vírgula dentro, "não", "sem" ou "se"); vírgula antes do último "e" quando um dos dois últimos já tem "e"
+const prLista = (a, solto) => { const i = a.slice(0, -1), s = !solto && i.some(x => /, |\b(?:não|sem|se)\b/.test(x)) ? ';' : a.slice(-2).some(x => / e /.test(x)) ? ',' : ''; return i.length ? `${i.join(`${s || ','} `)}${s} e ${a[a.length - 1]}` : a[0] || ''; };
 function prFrases(f, p, c) { const [k, , tipo, , , , mol, tr] = f, v = c[k]; if (!prVale(f, p, c)) return []; const m = s => mol ? mol.replace('{}', () => s) : s;
   if (tipo === 'M') return prOps(f, p).filter(o => v.includes(o)).map(o => prNome(arroba(p, o)));
-  if (tipo === 'J') { const l = prOps(f, p).filter(o => v.includes(o)); return l.length ? [prNome(m(arroba(p, k === 'ori' ? l.join('; ') : mol ? lista(l) : l.join(', '))))] : []; }
+  if (tipo === 'J') { const l = prOps(f, p).filter(o => v.includes(o)); return l.length ? [prNome(m(arroba(p, k === 'ori' ? prLista(l) : mol ? lista(l) : l.join(', '))))] : []; }
   if (tipo === 'S') return prOps(f, p).includes(v) ? [tr && tr[v] || prNome(m(arroba(p, v)))] : [];
   if (tipo === 'a') return linhas(v).map(prNome); return tx(v) ? [prNome(m(semPt(v)))] : []; }
 const prSec = (d, s) => d.campos.filter(f => f[5] === s);
-const prJunta = (d, s, p, c) => prSec(d, s).flatMap(f => { const l = prFrases(f, p, c); return s === 'tec' && f[2] !== 'a' ? l.map(prPassado) : l; });
+// Itens de uma seção. t: texto sem o ponto final | l: digitado, entra como foi escrito | r: 1 tem rótulo com dois-pontos, 0 não tem, nulo serve com os dois | so: fica em frase própria
+const prItens = (d, s, p, c) => prSec(d, s).flatMap(f => { const v = c[f[0]], r = !/: /.test(f[6] || '') ? 0 : f[2] === 'n' ? null : 1;
+  if (f[2] === 'a' || (f[2] === 't' && !f[6])) return prVale(f, p, c) ? String(v || '').split('\n').map(tx).filter(Boolean).map(t => ({ t, l: 1 })) : [];
+  return prFrases(f, p, c).map(t => ({ t: t.replace(/\.$/, ''), r, so: f[0] === 'ori' || /[,;.] /.test(t) || (r && f[2] === 'J' && v.length > 1) })); });
+const prFecha = s => !s || /[.!?…]$/.test(s) ? s : `${s.replace(/[;,]$/, '')}.`, prMin = t => /^Cormack/.test(t) ? t : minusc(t);
+// Costura os itens em frase: vírgula, "e" antes do último, maiúscula só no começo. Começa outra frase onde a vírgula mudaria o sentido:
+// depois de "sem", "não" ou "falta" ("Sem osso exposto, sangramento ativo" negaria os dois) e entre achado solto e campo com rótulo. corrido: uma frase só, com ponto e vírgula
+function prCostura(l, corrido) { const fr = [];
+  for (const x of l) { const u = fr[fr.length - 1], a = u && u[u.length - 1], r = u && u.map(y => y.r).find(y => y != null);
+    if (!u || x.l || a.l || x.so || a.so || (x.r != null && r != null && x.r !== r) || (/(?:^|\s)(?:sem|não|falta)\s/i.test(a.t) && !/^sem\s/i.test(x.t))) fr.push([x]); else u.push(x); }
+  return prFecha(fr.reduce((s, u) => { const v = u[0], sep = !s ? '' : /[.!?…]$/.test(s) ? ' ' : (v.l ? /^\p{Ll}/u.test(v.t) : corrido) ? '; ' : '. ', min = sep === '; ' || (!s && corrido);
+    return s + sep + (v.l ? v.t : prLista(u.map((x, k) => k || min ? prMin(x.t) : x.t), 1)); }, '')); }
 const prLocal = (d, p, c) => prSec(d, 'loc').filter(f => tx(c[f[0]]) && (f[2] !== 'S' || f[3].includes(c[f[0]]))).map(f => (f[6] || '{}').replace('{}', () => semPt(c[f[0]]))).join(', ');
 function prCons(p, c) { if (c.cq === PR_EMERG) return 'Consentimento não obtido: emergência.'; if (!c.cq) return '';
   const ex = ['o procedimento', 'os riscos', 'as alternativas'].filter(x => c.cex.includes(x)), r = c.cq === 'Responsável', quem = r ? `Responsável${tx(c.cvin) ? ` (${semPt(c.cvin)})` : ''}` : 'Paciente';
-  return [ex.length ? `${quem} ${r ? 'orientado(a)' : ado(p, 'orientad')} sobre ${lista(ex)}.` : `${quem}: orientação ${NI}.`, tx(c.cris) ? `Riscos citados: ${semPt(c.cris)}.` : '', c.cfo ? `Consentimento ${c.cfo}.` : `Consentimento: ${NI}.`].filter(Boolean).join(' '); }
+  return [`${quem} ${r ? 'orientado(a)' : ado(p, 'orientad')}${ex.length ? ` sobre ${lista(ex)}` : ''}.`, tx(c.cris) ? `Riscos citados: ${semPt(c.cris)}.` : '', c.cfo ? `Consentimento ${c.cfo}.` : ''].filter(Boolean).join(' '); }
 const prDrogas = (d, c) => PR_DROGA.filter(x => d.dr.includes(x[2]) && c.dr.includes(x[1]));
-function prAnest(d, p, c) { const l = prDrogas(d, c), g = Object.keys(PR_GRUPO).map(k => { const y = l.filter(x => x[2] === k); return y.length ? `${PR_GRUPO[k]}: ${y.map(x => `${x[1]}, ${semPt(c['ds_' + x[0]]) || '[dose não informada]'}`).join('; ')}.` : ''; }).filter(Boolean), t = tx(c.antTxt) ? [prNome(c.antTxt)] : [];
-  return c.dr.includes(PR_SEMAN) && !g.length && !t.length ? `${PR_SEMAN}.` : [...g, ...t].join(' '); }
+// [medicações por grupo, o que foi digitado]
+function prAnest(d, p, c) { const l = prDrogas(d, c), g = Object.keys(PR_GRUPO).map(k => { const y = l.filter(x => x[2] === k); return y.length ? `${PR_GRUPO[k]}: ${prLista(y.map(x => [x[1], semPt(c['ds_' + x[0]])].filter(Boolean).join(', ')))}.` : ''; }).filter(Boolean), t = prFecha(tx(c.antTxt));
+  return [c.dr.includes(PR_SEMAN) && !g.length && !t ? `${PR_SEMAN}.` : g.join(' '), t]; }
 // "Sem intercorrências" só com o botão Nenhuma marcado e nada descrito
-function prInt(d, p, c) { const l = d.int.filter(x => c.int.includes(x)).map(prNome), t = linhas(c.intTxt).map(prNome); return l.length || t.length ? [...l, ...t].join(' ') : c.int.includes(PR_NENH) ? 'Sem intercorrências.' : ''; }
-const prQuando = c => `${lerD(c.data) ? brD(lerD(c.data)) : '[data não informada]'}, ${/^\d{2}:\d{2}$/.test(c.hora) ? horaD(c.hora) : '[hora não informada]'}`;
-function prGerar(p, c, i, q) { const d = this, j = s => prJunta(d, s, p, c).join(' '), tec = prJunta(d, 'tec', p, c), mat = j('mat');
-  return parag([`DESCRIÇÃO DE PROCEDIMENTO: ${d.nome.toUpperCase()}`, [`Paciente: ${p.ini || '[iniciais não informadas]'}, ${idadeTxt(p)}, sexo ${p.sexo === 'M' ? 'masculino' : p.sexo === 'F' ? 'feminino' : NI}`, `Alergias: ${alergiaTxt(mescla(p).p).replace(/^nega alergias$/, 'nega')}`, `Data e hora: ${prQuando(c)}`, prSec(d, 'loc').length ? `Local: ${prLocal(d, p, c) || NI}` : ''].filter(Boolean).join('\n'),
-    secD('INDICAÇÃO', j('ind')), secD('CONSENTIMENTO', prCons(p, c)), secD('ANESTESIA OU SEDAÇÃO', prAnest(d, p, c)), secD('TÉCNICA', tec.map((x, k) => `${k + 1}. ${x}`).join('\n')), secD('ACHADOS', j('ach')), mat ? secD('MATERIAL', mat) : '', secD('INTERCORRÊNCIAS', prInt(d, p, c)), secD('CONDIÇÃO AO FINAL', j('fim')), secD('ORIENTAÇÕES', j('ori')),
-    `Realizado por: ${tx(q.nome) || NI}${c.func ? `, ${arroba({}, c.func)}` : ''}, CRM ${tx(q.crm) || NI}${tx(i.sup) ? `\nSupervisionado por: ${tx(i.sup)}` : ''}`]); }
+const prIntL = (d, p, c) => prItens(d, 'int', p, c).filter(x => x.l || x.t !== PR_NENH);
+function prInt(d, p, c) { const l = prIntL(d, p, c); return l.length ? prCostura(l) : c.int.includes(PR_NENH) ? 'Sem intercorrências.' : ''; }
+// Término antes do início só vale se a pessoa marcar que terminou no dia seguinte. Sem isso, o texto leva só o início
+const prMinu = s => /^\d{2}:\d{2}$/.test(s || '') ? s.slice(0, 2) * 60 + +s.slice(3) : null;
+const prAntes = c => prMinu(c.hora) != null && prMinu(c.horaF) != null && prMinu(c.horaF) < prMinu(c.hora);
+function prHoras(c) { const i = prMinu(c.hora) != null ? horaD(c.hora) : '', f = prMinu(c.horaF) != null ? horaD(c.horaF) : ''; if (!f || (prAntes(c) && !c.virada)) return i; if (!i) return `término ${f}`;
+  const m = prMinu(c.horaF) - prMinu(c.hora) + (prAntes(c) ? 1440 : 0), h = Math.floor(m / 60); return `${i}–${f}${prAntes(c) ? ' do dia seguinte' : ''}${m ? ` (duração: ${[h && `${h} h`, m % 60 && `${m % 60} min`].filter(Boolean).join(' ')})` : ''}`; }
+const prQuando = (c, h = prMinu(c.hora) != null ? horaD(c.hora) : '') => [lerD(c.data) && brD(lerD(c.data)), h].filter(Boolean).join(', ');
+function prGerar(p, c, i, q) { const d = this, j = s => prCostura(prItens(d, s, p, c)), se = (t, v) => v ? secD(t, v) : '', li = (t, v) => v ? `${t}: ${v}` : '', [g, t] = prAnest(d, p, c);
+  return parag([`DESCRIÇÃO DE PROCEDIMENTO: ${d.nome.toUpperCase()}`, [li('Paciente', [p.ini, String(p.idade).trim() && idadeTxt(p), p.sexo && `sexo ${p.sexo === 'M' ? 'masculino' : 'feminino'}`].filter(Boolean).join(', ')), `Alergias: ${alergiaTxt(mescla(p).p).replace(/^nega alergias$/, 'nega')}`, li('Data e hora', prQuando(c, prHoras(c))), li('Local', prLocal(d, p, c))].filter(Boolean).join('\n'),
+    se('INDICAÇÃO', j('ind')), se('CONSENTIMENTO', prCons(p, c)), se('ANESTESIA OU SEDAÇÃO', g + (g && t ? /^\p{Ll}/u.test(t) ? '\n' : ' ' : '') + t), se('TÉCNICA', prItens(d, 'tec', p, c).map((x, k) => `${k + 1}. ${prFecha(x.l ? x.t : prPassado(x.t))}`).join('\n')), se('ACHADOS', j('ach')), se('MATERIAL', j('mat')), se('INTERCORRÊNCIAS', prInt(d, p, c)), se('CONDIÇÃO AO FINAL', j('fim')), se('ORIENTAÇÕES', j('ori')),
+    [li('Realizado por', [tx(q.nome), c.func && arroba({}, c.func), tx(q.crm) && `CRM ${tx(q.crm)}`].filter(Boolean).join(', ')), li('Supervisionado por', tx(i.sup))].filter(Boolean).join('\n')]); }
+// Versão curta: um parágrafo para a evolução, só com o que foi marcado ou escrito. Consentimento, material, alergia e assinatura ficam na completa
+function prCurta(p, c) { const d = this, it = s => prItens(d, s, p, c), j = (s, r) => { const l = it(s); return (l.length && l[0].l ? `${r}: ` : '') + prCostura(l); }, lo = prLocal(d, p, c), ind = prCostura(it('ind'), 1), tec = prCostura(it('tec').map(x => x.l ? x : { ...x, t: x.t.replace(/^Foram usados: /, 'Uso de ') }), 1), int = prIntL(d, p, c), fim = prCostura(it('fim'), 1), [g, t] = prAnest(d, p, c);
+  // sem desbridamento marcado nem escrito, a frase não diz que houve. "em" só antes de local que aceita: "à direita" e texto com maiúscula vão entre parênteses
+  return [(d.rota === 'curativo' && !/desbrid/i.test(tec) ? 'Curativo' : d.nome) + (lo ? /^(?!(?:à|às|ao|no|na|nos|nas|em)\s)[\p{Ll}\d]/u.test(lo) ? ` em ${lo}` : ` (${lo})` : '') + (ind ? `; indicação: ${ind}` : '.'),
+    g, t && `Anestesia ou sedação: ${t}`, tec && `Técnica: ${tec}`, j('ach', 'Achados'), int.length ? `Intercorrências: ${prCostura(int, 1)}` : prInt(d, p, c), /^destino:/.test(fim) ? cap(fim) : fim && `Ao final: ${fim}`, j('ori', 'Orientações')].filter(Boolean).join(' '); }
 
 // ---------- o que falta e avisos ----------
-function prFalta(p, c, i, q) { const d = this, s = k => !prJunta(d, k, p, c).length, pri = k => `dc-${(prSec(d, k)[0] || [])[0]}`;
+function prFalta(p, c, i, q) { const d = this, s = k => !prItens(d, k, p, c).length, pri = k => `dc-${(prSec(d, k)[0] || [])[0]}`;
   return [[!p.ini, 'Iniciais do paciente', ''], [!lerD(c.data), 'Data', 'dc-data'], [!c.hora, 'Hora', 'dc-hora'], [prSec(d, 'loc').length && !prLocal(d, p, c), 'Local', pri('loc')], [s('ind'), 'Indicação', 'dc-ind'], [!c.cq, 'Consentimento', 'dc-cq'], [prCom(c) && !c.cex.includes('os riscos'), 'Riscos explicados', 'dc-cex'], [prCom(c) && !c.cfo, 'Consentimento verbal ou por escrito', 'dc-cfo'],
-    [!prAnest(d, p, c), 'Anestesia ou sedação', 'dc-dr'], ...prDrogas(d, c).map(x => [!tx(c['ds_' + x[0]]), `Dose de ${x[1]}`, `dc-ds_${x[0]}`]), [s('tec'), 'Técnica', pri('tec')], [s('ach'), 'Achados', pri('ach')], ...d.chave.map(([k, t, fn]) => [fn ? !fn(c) : k === 'tubo' ? !c.tubo && !tx(c.tuboO) : !(Array.isArray(c[k]) ? c[k].length : tx(c[k])), t, `dc-${k === 'guia' ? 'pass' : k === 'conf' && d.rota === 'cateter' ? 'ach' : k}`]),
+    [!prAnest(d, p, c).join(''), 'Anestesia ou sedação', 'dc-dr'], ...prDrogas(d, c).map(x => [!tx(c['ds_' + x[0]]), `Dose de ${x[1]}`, `dc-ds_${x[0]}`]), [s('tec'), 'Técnica', pri('tec')], [s('ach'), 'Achados', pri('ach')], ...d.chave.map(([k, t, fn]) => [fn ? !fn(c) : k === 'tubo' ? !c.tubo && !tx(c.tuboO) : !(Array.isArray(c[k]) ? c[k].length : tx(c[k])), t, `dc-${k === 'guia' ? 'pass' : k === 'conf' && d.rota === 'cateter' ? 'ach' : k}`]),
     [!prInt(d, p, c), 'Intercorrências', 'dc-int'], [s('fim'), 'Condição ao final', 'dc-fim'], [s('ori'), 'Orientações', 'dc-ori'], [!tx(q.nome), 'Nome de quem fez', 'dq-nome'], [!tx(q.crm), 'CRM com UF', 'dq-crm']]; }
 function prAlertas(p, c, i, q, h) { const l = [], a = alergiaTxt(mescla(p).p);
   if (!p.alSt) l.push([2, 'Alergia não perguntada: vai como não informada.']); else if (p.alSt === 'sim') l.push([2, `Alergia: ${a}. Confira com anestésico, antisséptico, látex e curativo.`]);
   if (lerD(c.data) > h || (lerD(c.data) && c.hora && isoD(h) === c.data && c.hora > `${String(h.getHours()).padStart(2, '0')}:${String(h.getMinutes()).padStart(2, '0')}`)) l.push([2, 'Data ou hora no futuro. Confira.']);
+  if (prAntes(c) && !c.virada) l.push([2, 'Término antes do início: o texto leva só a hora de início. Confira, ou marque que terminou no dia seguinte.']);
   if (menorD(p) && c.cq === 'Paciente') l.push([2, 'Menor de 18 anos: registre a orientação e o consentimento do responsável.']);
   if (c.int.includes(PR_NENH) && linhas(c.intTxt).length) l.push([2, 'Você marcou "Nenhuma" e descreveu uma intercorrência. O texto leva só a descrição.']);
   if (c.dr.includes(PR_SEMAN) && tx(c.antTxt)) l.push([2, 'Você marcou "Sem anestesia" e escreveu outra. O texto leva só o que está escrito.']);
@@ -5519,12 +5546,12 @@ function prAlertas(p, c, i, q, h) { const l = [], a = alergiaTxt(mescla(p).p);
   if (this.rota === 'corpo' && c.res.includes('Não retirado') && c.como.length) l.push([1, 'Você marcou "Não retirado" e um método. O texto diz o que foi usado na tentativa.']);
   if (this.rota === 'luxacao' && c.int.includes('Redução sem sucesso') && c.ach.includes('Redução confirmada na radiografia')) l.push([2, 'Redução confirmada e sem sucesso ao mesmo tempo. Confira.']);
   if (c.func === 'intern@' && !tx(i.sup)) l.push([2, 'Interno sem supervisor informado.']); return l; }
-function prReg(p, c) { const lo = prLocal(this, p, c), x = semPt(prInt(this, p, c)).replace(/^Sem intercorrências$/, 'nenhuma'); return `${this.nome} em ${prQuando(c)}${lo ? `, ${lo}` : ''}. Intercorrências: ${x ? minusc(x) : NI}.`; }
+function prReg(p, c) { const lo = prLocal(this, p, c), x = semPt(prInt(this, p, c)).replace(/^Sem intercorrências$/, 'nenhuma'), h = prQuando(c); return `${this.nome}${h ? ` em ${h}` : ''}${lo ? `, ${lo}` : ''}.${x ? ` Intercorrências: ${minusc(x)}.` : ''}`; }
 const PR_CONF = [['fe', 'Só está no texto o que foi feito', 'cem'], ['la', 'Lado, local e hora certos', 'cfm1638'], ['do', 'Doses e quantidades conferidas', ''], ['co', 'Consentimento igual ao que aconteceu', 'cem cfmTcle'], ['id', 'Quem fez e quem supervisionou identificados', 'cfm1638']];
 const PR_NOTAS = [['O prontuário traz data, hora, os procedimentos feitos e quem fez cada um.', 'cfm1638'], ['No papel, letra legível, assinatura e CRM.', 'cfm1638'], ['A recomendação do CFM pede termo escrito nos procedimentos invasivos mais complexos. Este texto não substitui o termo.', 'cfmTcle'], ['As etapas e os materiais dos botões são conhecimento geral, sem fonte lida. São opções de registro, não roteiro de técnica.', '']];
 
 // ---------- monta os campos de cada modelo ----------
-PROCS.forEach(d => { const dg = PR_DROGA.filter(x => d.dr.includes(x[2])), f = [['data', 'Data', 'D'], ['hora', 'Hora', 'h'], ['agora', '', 'A'], ...d.ini];
+PROCS.forEach(d => { const dg = PR_DROGA.filter(x => d.dr.includes(x[2])), f = [['data', 'Data', 'D'], ['hora', 'Hora', 'h'], ['horaF', 'Término (opcional)', 'h'], ['virada', '', 'V'], ['agora', '', 'A'], ...d.ini];
   f.push(['indTxt', 'Outra indicação ou detalhe', 't', '', , 'ind'], ['aba', '', 'B', , , 'ind'],
     ['cq', 'Quem foi orientado', 'S', ['Paciente', 'Responsável', PR_EMERG], , 'cons'], ['cvin', 'Vínculo do responsável', 't', 'Ex.: mãe', (p, c) => c.cq === 'Responsável', 'cons'], ['cex', 'Explicado', 'J', ['o procedimento', 'os riscos', 'as alternativas'], (p, c) => prCom(c), 'cons'], ['cris', 'Riscos citados (opcional)', 't', 'Os que você falou', (p, c) => prCom(c), 'cons'], ['cfo', 'Consentimento', 'S', ['verbal', 'por escrito'], (p, c) => prCom(c), 'cons'],
     ['dr', 'Medicação', 'M', [...dg.map(x => x[1]), PR_SEMAN], , 'an'], ...dg.map(([k, l]) => ['ds_' + k, `${cap(l)}: dose e via`, 't', '', (p, c) => c.dr.includes(l), 'an']), ['antTxt', 'Outra, com dose, ou técnica', 't', 'Ex.: bloqueio digital', , 'an'],
@@ -5535,7 +5562,7 @@ PROCS.forEach(d => { const dg = PR_DROGA.filter(x => d.dr.includes(x[2])), f = [
   // na tela e no texto, cada seção junta o que é dela, na ordem em que foi declarado acima
   d.campos = [...f.filter(x => !x[5]), ...PR_SECOES.flatMap(([s, t]) => { const l = f.filter(x => x[5] === s); return l.length ? [['h', t, 'H'], ...l] : []; })];
   VAZIOD[d.rota] = Object.fromEntries(f.filter(x => !['A', 'B'].includes(x[2])).map(x => [x[0], ['M', 'J'].includes(x[2]) ? [] : '']));
-  Object.assign(d, { id: 'pr' + cap(d.rota), clin: 1, proc: 1, ver: '2026-12-25.p1', conduta: '', alarme: [], perg: [], f: 'cfm1638 cem cfmTcle l15378', chk: [['f', 'Fontes conferidas'], ['d', 'Opções e texto conferidos'], ['a', 'Avisos e campos conferidos']], gerar: prGerar, falta: prFalta, alertas: prAlertas, reg: prReg, conf: PR_CONF, notas: PR_NOTAS });
+  Object.assign(d, { id: 'pr' + cap(d.rota), clin: 1, proc: 1, ver: '2026-12-25.p1', conduta: '', alarme: [], perg: [], f: 'cfm1638 cem cfmTcle l15378', chk: [['f', 'Fontes conferidas'], ['d', 'Opções e texto conferidos'], ['a', 'Avisos e campos conferidos']], gerar: prGerar, curta: prCurta, falta: prFalta, alertas: prAlertas, reg: prReg, conf: PR_CONF, notas: PR_NOTAS });
 });
 
 
@@ -5656,10 +5683,10 @@ ENCS.forEach(d => { VAZIOD[d.rota] = Object.fromEntries(d.campos.filter(x => !/^
 const enVelho = c => { const v = c && c.encaminhamento; if (!v || typeof v !== 'object' || c.especialista) return c; const s = x => typeof x === 'string' ? x : ''; return { ...c, especialista: { dest: s(v.dest), prio: { ele: 'eletivo', pri: 'prioritário', urg: 'urgente' }[v.prio] || '', perg: s(v.perg), espTxt: s(v.mot) } }; };
 
 // ===== TELAS DE DOCUMENTOS =====
-// DOCMEM guarda, por aba e só na memória, o que foi digitado: i = identificadores do documento, t = texto editado, k = conferência.
+// DOCMEM guarda, por aba e só na memória, o que foi digitado: i = identificadores do documento, t = texto editado, k = conferência, v = versão do texto do procedimento, '' completa ou 'curta'.
 // c = campos do modelo: vão para o aparelho junto do paciente, sem trecho que pareça identificador.
 const DOCMEM = new Map();
-const docDe = id => DOCMEM.get(id) || DOCMEM.set(id, { i: {}, c: docNovo(), t: {}, k: {} }).get(id);
+const docDe = id => DOCMEM.get(id) || DOCMEM.set(id, { i: {}, c: docNovo(), t: {}, k: {}, v: {} }).get(id);
 const docC = id => { const d = DOCMEM.get(id); return d && JSON.stringify(d.c) !== JSON.stringify(VAZIOD) ? d.c : null; };
 const docTem = id => { const d = DOCMEM.get(id); return !!(d && (docC(id) || Object.values(d.i).some(v => tx(v)) || Object.keys(d.t).length)); };
 const docPoda = () => { for (const id of DOCMEM.keys()) if (!L.some(x => x.id === id)) DOCMEM.delete(id); };
@@ -5667,8 +5694,9 @@ const docPoda = () => { for (const id of DOCMEM.keys()) if (!L.some(x => x.id ==
 let MEDICO = { nome: '', crm: '', rqe: '', contato: '', end: '', cidade: '' };
 const TUDOD = [...DOCS, ...PROCS, ...ENCS], docM = () => TUDOD.find(x => x.rota === rota()[1]);
 const docPartes = d => { const m = docDe(at.id); return [P, m.c[d.rota], m.i, MEDICO, new Date()]; };
-const docAuto = d => d.gerar(...docPartes(d));
-const docTxt = d => { const e = docDe(at.id).t[d.rota]; return e ? e.t : docAuto(d); };
+const docV = d => docDe(at.id).v[d.rota] || '', docK = d => d.rota + docV(d); // cada versão guarda a sua edição
+const docAuto = d => d[docV(d) || 'gerar'](...docPartes(d));
+const docTxt = d => { const e = docDe(at.id).t[docK(d)]; return e ? e.t : docAuto(d); };
 const docPresa = d => { if (!d.trava) return []; const c = docDe(at.id).c[d.rota], l = d.trava(P, c); return l.length && c.ciente !== l.map(x => x[0]).join('|') ? l : []; };
 const tagD = f => `<small class="fo ${f ? '' : 'geral'}">${f ? esc(lista(gfIds(f).map(i => DCF[i][0]))) : 'conhecimento geral'}</small>`;
 const itemD = ([t, f]) => `<li>${esc(t)} ${tagD(f)}</li>`;
@@ -5697,10 +5725,10 @@ const docMed = () => `<details ${MEDICO.nome && MEDICO.crm && MEDICO.contato && 
 // ---------- parte que muda enquanto digita ----------
 let docFaltaOn = false; document.addEventListener('toggle', e => { if (e.target.classList && e.target.classList.contains('docFalta')) docFaltaOn = e.target.open; }, true);
 function docAvisos(d) { const a = docPartes(d), f = d.falta(...a).filter(x => x[0]), al = d.alertas(...a);
-  return `${avG(al)}${f.length ? `<details class="av docFalta" ${docFaltaOn ? 'open' : ''}><summary>${f.length === 1 ? 'Falta 1 item' : `Faltam ${f.length} itens`}</summary><ul>${f.map(([, t, id]) => `<li>${id ? `<button class="btn lk" data-a="docIr" data-v="${id}">${esc(t)}</button>` : `<a class="btn lk" href="#paciente">${esc(t)}</a>`}</li>`).join('')}</ul><p>No texto sai em branco ou como ${NI}.</p></details>` : ''}`; }
-function docSaida(d) { const m = docDe(at.id), e = m.t[d.rota], pr = docPresa(d), velho = e && e.a !== docAuto(d); if (d.trava && !pr.length && !d.trava(P, m.c[d.rota]).length) m.c[d.rota].ciente = '';
-  return `${pr.length ? `<div class="av g"><b>Leia antes de liberar o texto</b><ul>${pr.map(itemD).join('')}</ul><button class="btn" data-a="docCiente">Li e assumo: liberar o texto</button></div>` : `<div class="av" id="docVelho" ${velho ? '' : 'hidden'}>Os dados mudaram depois que você editou o texto. A sua edição foi mantida.<div class="row"><button class="btn" data-a="docRefaz">Refazer com os dados de agora</button></div></div><textarea id="docTxt" class="out" aria-label="Texto do documento">${esc(docTxt(d))}</textarea><p class="sua">Você pode editar aqui. Nome, CPF e o texto editado não são salvos: somem ao recarregar.</p><div class="row"><button class="btn p" data-a="copiar" data-v="#docTxt">Copiar</button><button class="btn" data-a="docImprime">Imprimir</button></div><div id="docMsg" role="status"></div><div class="row"><button class="btn" data-a="docReg">Registrar no prontuário</button></div>`}`; }
-const docRefresca = () => { const d = docM(), a = $('#docAv'); if (!d || !a) return; a.innerHTML = docAvisos(d); const s = $('#docOut'), t = $('#docTxt'); if (t && !docPresa(d).length) { t.value = docTxt(d); const e = docDe(at.id).t[d.rota]; $('#docVelho').hidden = !(e && e.a !== docAuto(d)); } else s.innerHTML = docSaida(d); altura(); };
+  return `${avG(al)}${f.length ? `<details class="av docFalta" ${docFaltaOn ? 'open' : ''}><summary>${f.length === 1 ? 'Falta 1 item' : `Faltam ${f.length} itens`}</summary><ul>${f.map(([, t, id]) => `<li>${id ? `<button class="btn lk" data-a="docIr" data-v="${id}">${esc(t)}</button>` : `<a class="btn lk" href="#paciente">${esc(t)}</a>`}</li>`).join('')}</ul><p>${d.proc ? 'Não aparece no texto.' : `No texto sai em branco ou como ${NI}.`}</p></details>` : ''}`; }
+function docSaida(d) { const m = docDe(at.id), e = m.t[docK(d)], pr = docPresa(d), velho = e && e.a !== docAuto(d); if (d.trava && !pr.length && !d.trava(P, m.c[d.rota]).length) m.c[d.rota].ciente = '';
+  return `${pr.length ? `<div class="av g"><b>Leia antes de liberar o texto</b><ul>${pr.map(itemD).join('')}</ul><button class="btn" data-a="docCiente">Li e assumo: liberar o texto</button></div>` : `<div class="av" id="docVelho" ${velho ? '' : 'hidden'}>Os dados mudaram depois que você editou o texto. A sua edição foi mantida.<div class="row"><button class="btn" data-a="docRefaz">Refazer com os dados de agora</button></div></div>${d.curta ? `<div class="seg campo" role="group" aria-label="Versão do texto">${[['', 'Versão completa'], ['curta', 'Versão curta']].map(([v, t]) => `<button data-a="prVersao" data-v="${v}" aria-pressed="${docV(d) === v}">${t}</button>`).join('')}</div>${docV(d) ? '<p class="sua">Um parágrafo para a evolução. Alergia, consentimento, material e assinatura saem só na completa.</p>' : ''}` : ''}<textarea id="docTxt" class="out" aria-label="Texto do documento">${esc(docTxt(d))}</textarea><p class="sua">Você pode editar aqui. Nome, CPF e o texto editado não são salvos: somem ao recarregar.</p><div class="row"><button class="btn p" data-a="copiar" data-v="#docTxt">Copiar</button><button class="btn" data-a="docImprime">Imprimir</button></div><div id="docMsg" role="status"></div><div class="row"><button class="btn" data-a="docReg">Registrar no prontuário</button></div>`}`; }
+const docRefresca = () => { const d = docM(), a = $('#docAv'); if (!d || !a) return; a.innerHTML = docAvisos(d); if ($('#prVira')) $('#prVira').innerHTML = prVira(docDe(at.id).c[d.rota]); const s = $('#docOut'), t = $('#docTxt'); if (t && !docPresa(d).length) { t.value = docTxt(d); const e = docDe(at.id).t[docK(d)]; $('#docVelho').hidden = !(e && e.a !== docAuto(d)); } else s.innerHTML = docSaida(d); altura(); };
 const cartoesD = () => `<div class="cards">${DOCS.map(f => `<a href="#documentos-${f.rota}"><span><b>${esc(f.nome)}</b><span class="sua">${esc(f.sub)}</span></span>${val(f) ? '<span class="selo ok">validada</span>' : '<span class="selo">revisar</span>'}</a>`).join('')}</div>`;
 const docQuem = () => temPac() ? `<p class="docQ">Paciente desta aba: <b>${esc(P.ini || 'sem iniciais')}, ${esc(idadeTxt(P))}</b>, ${esc(queixaAba(P))}</p>` : '<div class="av">Esta aba está em branco. O documento sai só com o que você digitar aqui.</div>';
 function vDocumentos(r) { const d = [...DOCS, ...ENCS].find(x => x.rota === r), pr = PROCS.find(x => x.rota === r); if (r === 'procedimentos') return vProcs(); if (/^encaminhamentos?$/.test(r)) return vEncs(); if (pr) return vProc(pr);
@@ -5733,7 +5761,7 @@ const ACOES_D = {
   docVolta: () => { const c = docDe(at.id).c.recusa, a = modeloDe(P).alarme; c.volta = [...linhas(c.volta), ...a.filter(x => !linhas(c.volta).includes(x))].join('\n'); $('#dc-volta').value = c.volta; docMexeu(); return 0; },
   docChk: (v, b) => { const k = docDe(at.id).k; k[v] = !k[v]; b.dataset.s = k[v] ? 'p' : ''; pressiona(b, k[v]); return 0; },
   docCiente: () => { const d = docM(), c = docDe(at.id).c[d.rota]; c.ciente = d.trava(P, c).map(x => x[0]).join('|'); agenda(); $('#docOut').innerHTML = docSaida(d); altura(); return 0; },
-  docRefaz: () => { delete docDe(at.id).t[docM().rota]; $('#docOut').innerHTML = docSaida(docM()); altura(); return 0; },
+  docRefaz: () => { delete docDe(at.id).t[docK(docM())]; $('#docOut').innerHTML = docSaida(docM()); altura(); return 0; },
   docIr: v => { const e = document.getElementById(v); if (!e) return 0; const x = e.closest('details'); if (x) x.open = true; e.scrollIntoView({ block: 'center' }); if (e.matches('input,textarea')) e.focus({ preventScroll: true }); return 0; },
   docLembra: (v, b) => { if (C.medico) delete C.medico; else C.medico = { ...MEDICO }; salvarC(); pressiona(b, !!C.medico); return 0; },
   docImprime: () => { const d = docM(), x = docBarra(d); $('#docMsg').innerHTML = x; if (x) { faixa(); return 0; } imprime($('#docTxt').value); return 0; },
@@ -5752,10 +5780,13 @@ const CAMPO2 = {
   D: (k, l, o, c) => `<label>${esc(l)}${docIn(`dc-${k}`, 'd', c[k], '')}</label>`,
   X: (k, l, o, c) => { const v = TRAZ[o](P); return v && !c[o].includes(v) ? `<div class="campo"><button class="btn" data-a="enTraz" data-v="${o}">${esc(l)}</button></div>` : ''; },
   N: (k, l, o, c) => +(c[k] || 1) < o ? `<div class="campo"><button class="btn" data-a="enMais">${esc(l)}</button></div>` : '',
+  V: (k, l, o, c) => `<div id="prVira">${prVira(c)}</div>`,
   A: () => '<div class="campo"><button class="btn" data-a="prAgora">Usar data e hora de agora</button></div>',
-  B: () => { const h = prDaAba(); return h.length ? campoD('Da aba Paciente, se for o motivo', `<div class="chips">${h.map(x => `<button class="chip" data-a="prAba" data-v="${esc(x)}" aria-pressed="${docDe(at.id).c[docM().rota].indTxt.includes(x)}">${esc(cap(x))}</button>`).join('')}</div>`) : ''; },
+  B: () => { const h = prDaAba(); return h.length ? campoD('Da aba Paciente, se for o motivo', `<div class="chips">${h.map(x => `<button class="chip" data-a="prAba" data-v="${esc(x)}" aria-pressed="${prMotivos(docDe(at.id).c[docM().rota]).some(y => semAcento(y) === semAcento(x))}">${esc(cap(x))}</button>`).join('')}</div>`) : ''; },
 };
+const prVira = c => prAntes(c) ? campoD('Término antes do início', `<div class="chips"><button class="chip" data-a="prUm" data-g="virada" data-v="sim" aria-pressed="${!!c.virada}">Terminou no dia seguinte</button></div>`) : '';
 const TRAZ = { res: resumoD, exm: examesD, fez: condD };
+const prMotivos = c => c.indTxt.split(', ').filter(Boolean);
 const prDaAba = () => { const m = mescla(P).p; return [...new Set([tx(m.qp), ...hipLista(m)].map(semPt).filter(Boolean))].slice(0, 6); };
 const listaD = l => l.map(f => `<a href="#documentos-${f.rota}"><span><b>${esc(f.nome)}</b><span class="sua">${esc(f.sub)}</span></span>${val(f) ? '<span class="selo ok">validada</span>' : '<span class="selo">revisar</span>'}</a>`).join('');
 const procCartao = () => `<div class="cards procC"><a href="#documentos-procedimentos"><span><b>Descrição de procedimento</b><span class="sua">Sutura, dreno, acesso central, intubação e mais ${PROCS.length - 4}</span></span></a></div>`;
@@ -5765,18 +5796,19 @@ const vEncs = () => `<h1>Encaminhamento</h1><p class="sua">Escolha para onde vai
 const procQuem = () => `<div class="g2 docG"><label class="larg">Quem fez${docIn('dq-nome', 't', MEDICO.nome, 'Seu nome')}</label><label class="larg">CRM com UF${docIn('dq-crm', 't', MEDICO.crm, '')}</label><label class="larg">Quem supervisionou, se houve${docIn('di-sup', 't', docDe(at.id).i.sup || '', 'Nome e CRM')}</label></div><div class="chips campo"><button class="chip" data-a="docLembra" aria-pressed="${!!C.medico}">Lembrar meu nome e CRM neste aparelho</button></div>`;
 function vProc(d) { const k = docDe(at.id).k;
   return `<div class="cab"><h1>${esc(d.nome)}</h1><p id="selo">${selo(d)}</p></div>${duas(`${docQuem()}
-<p class="sua">Só entra no texto o que você marcar ou escrever. O que ficar em branco sai como ${NI}.</p>${docCampos(d)}${procQuem()}`, `<div id="docAv">${docAvisos(d)}</div>
+<p class="sua">Só entra no texto o que você marcar ou escrever. O que ficar em branco não aparece. Só a alergia não perguntada sai como ${NI}.</p>${docCampos(d)}${procQuem()}`, `<div id="docAv">${docAvisos(d)}</div>
 <h2>Conferir antes de copiar</h2><div class="chips">${d.conf.map(([c, t, f]) => `<button class="chip tri chk" data-a="docChk" data-v="${d.rota}.${c}" data-s="${k[`${d.rota}.${c}`] ? 'p' : ''}" aria-pressed="${!!k[`${d.rota}.${c}`]}"><span>${esc(t)} ${tagD(f)}</span></button>`).join('')}</div>
 <h2 id="docTexto">Texto para o prontuário</h2><div id="docOut">${docSaida(d)}</div>`, `<h2>Bom saber</h2><ul>${d.notas.map(itemD).join('')}</ul>
 <h2>Fontes</h2>${fonteD(d.f)}<h2>Validação</h2><div id="val">${valHtml(d)}</div>${AVISO}`)}<div class="doca"><a class="btn" href="#documentos-procedimentos">Voltar</a><button class="btn p" data-a="ir" data-v="docTexto">Ir para o texto</button></div>`; }
 const docRedes = () => { agenda(); desenhar(); return 0; };
 const ACOES_P = {
+  prVersao: v => { docDe(at.id).v[docM().rota] = v; desenhar(); return 0; },
   prUm: (v, b) => { const c = docDe(at.id).c[docM().rota], k = b.dataset.g; c[k] = c[k] === v ? '' : v; return docRedes(); },
   prVar: (v, b) => { const c = docDe(at.id).c[docM().rota], k = b.dataset.g; let l = alterna(c[k], v); if (l.includes(v)) { const so = [PR_NENH, PR_SEMAN]; l = l.filter(x => x === v || !(so.includes(v) || so.includes(x) || PR_OPOE.some(g => g.includes(v) && g.includes(x)))); } c[k] = l; return docRedes(); },
   prAgora: () => { const c = docDe(at.id).c[docM().rota], h = new Date(); c.data = isoD(h); c.hora = `${String(h.getHours()).padStart(2, '0')}:${String(h.getMinutes()).padStart(2, '0')}`; return docRedes(); },
   enTraz: k => { const c = docDe(at.id).c[docM().rota], v = TRAZ[k](P); c[k] = [tx(c[k]), v].filter(Boolean).join('\n'); return docRedes(); },
   enMais: () => { const c = docDe(at.id).c[docM().rota]; c.nt = String(Math.min(4, +(c.nt || 1) + 1)); return docRedes(); },
-  prAba: v => { const c = docDe(at.id).c[docM().rota], l = c.indTxt.split(', ').filter(Boolean); c.indTxt = alterna(l, v).join(', '); return docRedes(); },
+  prAba: v => { const c = docDe(at.id).c[docM().rota], l = prMotivos(c), r = l.filter(x => semAcento(x) !== semAcento(v)); c.indTxt = (r.length < l.length ? r : [...l, l.length ? v : cap(v)]).join(', '); return docRedes(); },
 };
 
 // ===== DIÁRIO DE PLANTÃO =====
@@ -6684,7 +6716,7 @@ document.addEventListener('input', e => { const t = e.target, d = t.dataset;
   if (d.doc) { docDigita(t); return; }
   if (d.dia) { diaDigita(t); return; }
   if (t.id === 'diaTxt') { DRA.res = { a: diaResumo(diaLe(), 0), t: t.value }; return; }
-  if (t.id === 'docTxt') { docDe(at.id).t[docM().rota] = { a: docAuto(docM()), t: t.value }; topo(); return; }
+  if (t.id === 'docTxt') { docDe(at.id).t[docK(docM())] = { a: docAuto(docM()), t: t.value }; topo(); return; }
   agenda();
   if (/^o-/.test(t.id)) { const x = (U.saida || []).find(y => 'o-' + y[0] === t.id); if (x) x[2] = t.value; return; }
   if (t.id === 'rxTexto' || t.id === 'rxUni') { U.rxEd[t.id] = { a: receitaTexto(P, t.id === 'rxUni' ? 'unidade' : 'alta'), t: t.value }; return; }
