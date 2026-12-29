@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="pt-BR"><head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-qK382HJuNf+DH/NfGhUscloaNloAA3V7DCMrVPJmfk8='; style-src 'unsafe-inline'; img-src 'self' data:; manifest-src 'self'; connect-src https://iuqydqrhcwqqtifggipk.supabase.co; worker-src 'self'; base-uri 'none'; form-action 'none'"><meta name="referrer" content="no-referrer"><title>Direto ao Plantão</title><link rel="icon" href="favicon.ico"><link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png"><link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png"><link rel="manifest" href="manifest.webmanifest">
+<html lang="pt-BR"><head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-DQohj7g4GG3Fo1XffdDoHBm9VGNwg9CaPko1TiTwUk8='; style-src 'unsafe-inline'; img-src 'self' data:; manifest-src 'self'; connect-src https://iuqydqrhcwqqtifggipk.supabase.co; worker-src 'self'; base-uri 'none'; form-action 'none'"><meta name="referrer" content="no-referrer"><title>Direto ao Plantão</title><link rel="icon" href="favicon.ico"><link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png"><link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png"><link rel="manifest" href="manifest.webmanifest">
 <meta name="claude:search" content="Direto ao Plantão: assistente de plantão médico em português. Busca fichas por queixa (Ctrl+K), mantém vários pacientes abertos em abas, monta anamnese, evolução e passagem de plantão com chips, calcula escores e doses por peso com a conta aberta, gera rascunho de receita ao lado da ficha e tem atendimento rápido do paciente grave com cronômetro e calculadoras de bomba, eletrólitos e gasometria. Gera atestado, declaração, pedido de exame, relatório de transferência, termo de recusa, seis tipos de encaminhamento e descrição de doze procedimentos. Tem diário de plantão por iniciais, com resumo copiável. Tema claro no computador e escuro no celular.">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#0b0f16"><meta name="application-name" content="Direto ao Plantão"><meta name="apple-mobile-web-app-title" content="Plantão"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes">
 <style>/* Só aparência: nenhuma regra clínica depende deste arquivo.
@@ -348,6 +348,13 @@ body.imp #folha{display:block;margin:0;font:11.5pt/1.35 "Times New Roman",Times,
 @media(min-width:1080px){.siT th:first-child{width:22%}.siT.um{table-layout:auto}.siT.um tbody th{width:260px}.siB{grid-template-columns:auto auto 1fr;justify-content:start}.siB.dois{margin-left:22%;padding-left:6px}.siF{grid-template-columns:1fr 1fr}}
 /* Aviso de versão nova, por cima só do cabeçalho */
 #novaV{position:fixed;z-index:6;top:max(6px,env(safe-area-inset-top));left:50%;transform:translateX(-50%);width:max-content;max-width:calc(100vw - 28px);padding:8px 16px;border-radius:14px;background:var(--ink);color:var(--bg);font-size:15px;font-weight:600;line-height:1.3;text-align:center;box-shadow:var(--sombraG)}
+/* ---------- prévia do PDF: a folha é sempre branca com letra preta, nos dois temas ---------- */
+#pdD{width:100vw;height:100dvh;max-width:none;max-height:none;margin:0;padding:0;border:0;border-radius:0;background:var(--bg)}#pdD[open]{display:grid;grid-template-rows:auto minmax(0,1fr) auto}
+.pdC,.pdB{background:var(--card);padding:10px 14px}.pdC{display:flex;align-items:center;gap:10px;padding-top:max(10px,env(safe-area-inset-top));border-bottom:1px solid var(--linha)}.pdC h2{flex:1;margin:0}.pdB{border-top:1px solid var(--linha);padding-bottom:max(10px,env(safe-area-inset-bottom));max-height:46vh;overflow:auto}.pdB p{margin:0 0 4px}.pdB .row{margin:6px 0 0}
+.pdR{overflow:auto;padding:12px 14px}.pdE{max-width:720px;margin:0 auto 14px}.pdE [type=file]{position:absolute;opacity:0;width:1px;height:1px}.pdE .btn:focus-within{outline:2px solid var(--eletrico);outline-offset:2px}.pdLg{max-height:48px;max-width:120px;background:#fff}
+#pdFol{overflow-x:auto;-webkit-user-select:none;user-select:none}#pdFol svg{display:block;width:100%;height:auto;max-width:720px;margin:0 auto 14px;background:#fff;border:1px solid var(--borda);font-family:Helvetica,Arial,"Liberation Sans",sans-serif;fill:#000;stroke:none}#pdFol text{white-space:pre}#pdFol.z svg{width:max(720px,100%);max-width:none}
+.pdI{display:flex;align-items:center;gap:8px;padding:8px 0;border-bottom:1px solid var(--linha)}.pdI>span{flex:1;overflow-wrap:anywhere}.pdI .sua{display:block}
+@media(min-width:1080px){#pdD[open]{grid-template-columns:minmax(0,1fr)}.pdR{display:grid;grid-template-columns:380px minmax(0,1fr);gap:20px;align-items:start}.pdE{margin:0;position:sticky;top:0}.pdB{display:flex;align-items:center;gap:20px;justify-content:space-between}#pdMsg{flex:1}.pdB>.row{flex:none}}
 /* ===== MODO REMOÇÃO: tela própria, uma mão, alvo grande. Usa as cores e as peças do estilo.css ===== */
 body:is([data-modo=remocao],[data-modo=escolha])>:is(header,nav,#abas,#sub,#faixa){display:none!important}
 body:not([data-modo=remocao])>:is(#rmTopo,#rmNav){display:none}
@@ -6640,8 +6647,8 @@ const enVelho = c => { const v = c && c.encaminhamento; if (!v || typeof v !== '
 const DOCMEM = new Map();
 const docDe = id => DOCMEM.get(id) || DOCMEM.set(id, { i: {}, c: docNovo(), t: {}, k: {}, v: {} }).get(id);
 const docC = id => { const d = DOCMEM.get(id); return d && JSON.stringify(d.c) !== JSON.stringify(VAZIOD) ? d.c : null; };
-const docTem = id => { const d = DOCMEM.get(id); return !!(d && (docC(id) || Object.values(d.i).some(v => tx(v)) || Object.keys(d.t).length)); };
-const docPoda = () => { for (const id of DOCMEM.keys()) if (!L.some(x => x.id === id)) DOCMEM.delete(id); };
+const docTem = id => { const d = DOCMEM.get(id); return !!(d && (docC(id) || Object.values(d.i).some(v => tx(v)) || Object.keys(d.t).length)) || pdTem(id); };
+const docPoda = () => { for (const id of DOCMEM.keys()) if (!L.some(x => x.id === id)) DOCMEM.delete(id); pdPoda(); };
 // Quem assina: só vai para o aparelho se a pessoa pedir. Não é dado de paciente
 let MEDICO = { nome: '', crm: '', rqe: '', contato: '', end: '', cidade: '' };
 const TUDOD = [...DOCS, ...PROCS, ...ENCS], docM = () => TUDOD.find(x => x.rota === rota()[1]);
@@ -6679,12 +6686,12 @@ let docFaltaOn = false; document.addEventListener('toggle', e => { if (e.target.
 function docAvisos(d) { const a = docPartes(d), f = d.falta(...a).filter(x => x[0]), al = d.alertas(...a);
   return `${avG(al)}${f.length ? `<details class="av docFalta" ${docFaltaOn ? 'open' : ''}><summary>${f.length === 1 ? 'Falta 1 item' : `Faltam ${f.length} itens`}</summary><ul>${f.map(([, t, id]) => `<li>${id ? `<button class="btn lk" data-a="docIr" data-v="${id}">${esc(t)}</button>` : `<a class="btn lk" href="#paciente">${esc(t)}</a>`}</li>`).join('')}</ul><p>${d.proc ? 'Não aparece no texto.' : `No texto sai em branco ou como ${NI}.`}</p></details>` : ''}`; }
 function docSaida(d) { const m = docDe(at.id), e = m.t[docK(d)], pr = docPresa(d), velho = e && e.a !== docAuto(d); if (d.trava && !pr.length && !d.trava(P, m.c[d.rota]).length) m.c[d.rota].ciente = '';
-  return `${pr.length ? `<div class="av g"><b>Leia antes de liberar o texto</b><ul>${pr.map(itemD).join('')}</ul><button class="btn" data-a="docCiente">Li e assumo: liberar o texto</button></div>` : `<div class="av" id="docVelho" ${velho ? '' : 'hidden'}>Os dados mudaram depois que você editou o texto. A sua edição foi mantida.<div class="row"><button class="btn" data-a="docRefaz">Refazer com os dados de agora</button></div></div>${d.curta ? `<div class="seg campo" role="group" aria-label="Versão do texto">${[['', 'Versão completa'], ['curta', 'Versão curta']].map(([v, t]) => `<button data-a="prVersao" data-v="${v}" aria-pressed="${docV(d) === v}">${t}</button>`).join('')}</div>${docV(d) ? '<p class="sua">Um parágrafo para a evolução. Alergia, consentimento, material e assinatura saem só na completa.</p>' : ''}` : ''}<textarea id="docTxt" class="out" aria-label="Texto do documento">${esc(docTxt(d))}</textarea><p class="sua">Você pode editar aqui. Nome, CPF e o texto editado não são salvos: somem ao recarregar.</p><div class="row"><button class="btn p" data-a="copiar" data-v="#docTxt">Copiar</button><button class="btn" data-a="docImprime">Imprimir</button></div><div id="docMsg" role="status"></div><div class="row"><button class="btn" data-a="docReg">Registrar no prontuário</button></div>`}`; }
+  return `${pr.length ? `<div class="av g"><b>Leia antes de liberar o texto</b><ul>${pr.map(itemD).join('')}</ul><button class="btn" data-a="docCiente">Li e assumo: liberar o texto</button></div>` : `<div class="av" id="docVelho" ${velho ? '' : 'hidden'}>Os dados mudaram depois que você editou o texto. A sua edição foi mantida.<div class="row"><button class="btn" data-a="docRefaz">Refazer com os dados de agora</button></div></div>${d.curta ? `<div class="seg campo" role="group" aria-label="Versão do texto">${[['', 'Versão completa'], ['curta', 'Versão curta']].map(([v, t]) => `<button data-a="prVersao" data-v="${v}" aria-pressed="${docV(d) === v}">${t}</button>`).join('')}</div>${docV(d) ? '<p class="sua">Um parágrafo para a evolução. Alergia, consentimento, material e assinatura saem só na completa.</p>' : ''}` : ''}<textarea id="docTxt" class="out" aria-label="Texto do documento">${esc(docTxt(d))}</textarea><p class="sua">Você pode editar aqui. Nome, CPF e o texto editado não são salvos: somem ao recarregar.</p><div class="row"><button class="btn p" data-a="copiar" data-v="#docTxt">Copiar</button><button class="btn" data-a="docImprime">Imprimir</button>${d.proc ? '' : '<button class="btn" data-a="pdAbre" data-v="#docTxt">Exportar PDF</button>'}</div><div id="docMsg" role="status"></div><div class="row"><button class="btn" data-a="docReg">Registrar no prontuário</button></div>`}`; }
 const docRefresca = () => { const d = docM(), a = $('#docAv'); if (!d || !a) return; a.innerHTML = docAvisos(d); if ($('#prVira')) $('#prVira').innerHTML = prVira(docDe(at.id).c[d.rota]); const s = $('#docOut'), t = $('#docTxt'); if (t && !docPresa(d).length) { t.value = docTxt(d); const e = docDe(at.id).t[docK(d)]; $('#docVelho').hidden = !(e && e.a !== docAuto(d)); } else s.innerHTML = docSaida(d); altura(); };
 const cartoesD = () => `<div class="cards">${DOCS.map(f => `<a href="#documentos-${f.rota}"><span><b>${esc(f.nome)}</b><span class="sua">${esc(f.sub)}</span></span>${val(f) ? '<span class="selo ok">validada</span>' : '<span class="selo">revisar</span>'}</a>`).join('')}</div>`;
 const docQuem = () => temPac() ? `<p class="docQ">Paciente desta aba: <b>${esc(P.ini || 'sem iniciais')}, ${esc(idadeTxt(P))}</b>, ${esc(queixaAba(P))}</p>` : '<div class="av">Esta aba está em branco. O documento sai só com o que você digitar aqui.</div>';
 function vDocumentos(r) { const d = [...DOCS, ...ENCS].find(x => x.rota === r), pr = PROCS.find(x => x.rota === r); if (r === 'procedimentos') return vProcs(); if (/^encaminhamentos?$/.test(r)) return vEncs(); if (pr) return vProc(pr);
-  if (!d) return `<h1>Documentos</h1><p class="sua">Saem do paciente da aba. Você completa, confere e assina.</p>${docQuem()}<div class="cardsJ">${diaCartao()}${procCartao()}${encCartao()}${cartoesD()}</div>${AVISO}`;
+  if (!d) return `<h1>Documentos</h1><p class="sua">Saem do paciente da aba. Você completa, confere e assina.</p>${docQuem()}${pdLista()}<div class="cardsJ">${diaCartao()}${procCartao()}${encCartao()}${cartoesD()}</div>${AVISO}`;
   const k = docDe(at.id).k;
   return `<div class="cab"><h1>${esc(d.nome)}</h1><p id="selo">${selo(d)}</p></div>
 <div class="c1"><div>${docQuem()}<h2>Para que serve</h2><ul>${d.serve.map(itemD).join('')}</ul><section class="nao docNao"><h2>Não serve para</h2><ul>${d.nao.map(itemD).join('')}</ul></section>
@@ -6705,7 +6712,7 @@ function imprime(txt) { tiraFolha(); const f = document.createElement('pre'); f.
   setTimeout(() => { const m = $('#docMsg'); if (!imprimiu) { tiraFolha(); if (m) m.innerHTML = '<div class="av">Este visualizador não deixa imprimir. Abra o arquivo do app direto no navegador, ou copie o texto e cole em um editor.</div>'; } else if (m) m.innerHTML = ''; }, 800); }
 // Mesma regra da cópia: identificador no prontuário ou conflito nos dados trava a saída
 function docBarra(d) { const l = identificador(P), c = d.clin ? conflitos() : []; return l.length ? `<div class="av g bloq" role="alert">Impressão bloqueada. Retire o identificador dos dados de ${esc(nomePac(at))}:<ul>${tiraHtml(l, 1)}</ul></div>` : c.length ? `<div class="av g bloq" role="alert">Impressão bloqueada. Resolva antes o conflito nos dados. <button class="btn lk" data-a="irConf">Resolver</button></div>` : sincPreso('#docTxt') ? '<div class="av g bloq" role="alert">Impressão bloqueada. Este paciente tem duas versões: escolha antes qual fica. <button class="btn lk" data-a="siVer" data-v="">Comparar</button></div>' : ''; }
-const docMexeu = () => { agenda(); topo(); docRefresca(); };
+const docMexeu = () => { agenda(); topo(); docRefresca(); pdPinta(); };
 const ACOES_D = {
   docSeg: (v, b) => { docDe(at.id).c[docM().rota][b.dataset.g] = v; agenda(); desenhar(); return 0; },
   docVar: (v, b) => { const c = docDe(at.id).c[docM().rota], k = b.dataset.g; c[k] = alterna(c[k], v); pressiona(b, k === 'fora' ? !c[k].includes(v) : c[k].includes(v)); docMexeu(); return 0; },
@@ -7986,6 +7993,159 @@ document.addEventListener('focusout', e => { const t = e.target; if (!t.dataset 
 // "Próximo" do teclado passa para o sinal seguinte
 document.addEventListener('keydown', e => { const t = e.target; if (e.key !== 'Enter' || !t.dataset || !/^sv\./.test(t.dataset.rm || '')) return; const l = [...document.querySelectorAll('.rmSv input')], x = l[l.indexOf(t) + 1]; e.preventDefault(); if (x) x.focus(); else t.blur(); });
 
+// ===== PDF NO APARELHO =====
+// Sem tela e sem rede. pdFolhas decide onde cada trecho cai; a prévia (pdSvg) e o arquivo (pdBytes) saem dessa mesma lista, por isso são iguais.
+// Medidas em pontos, a partir do canto de cima da folha A4. Fontes padrão do PDF: não precisam ir dentro do arquivo.
+const PMM = 72 / 25.4, PLA = 595.28, PAL = 841.89, PCORPO = 11, PENTRE = 1.36, PLADO = 20 * PMM;
+// Larguras oficiais da Helvetica e da Helvetica-Bold, caracteres 32 a 255 (milésimos do corpo)
+const PLARG = ['278 278 355 556 556 889 667 191 333 333 389 584 278 333 278 278 556 556 556 556 556 556 556 556 556 556 278 278 584 584 584 556 1015 667 667 722 722 667 611 778 722 278 500 667 556 833 722 778 667 778 722 667 611 722 667 944 667 667 611 278 278 278 469 556 333 556 556 500 556 556 278 556 556 222 222 500 222 833 556 556 556 556 333 500 278 556 500 722 500 500 500 334 260 334 584 350 556 350 222 556 333 1000 556 556 333 1000 667 333 1000 350 611 350 350 222 222 333 333 350 556 1000 333 1000 500 333 944 350 500 667 278 333 556 556 556 556 260 556 333 737 370 556 584 333 737 333 400 584 333 333 333 556 537 278 333 333 365 556 834 834 834 611 667 667 667 667 667 667 1000 722 667 667 667 667 278 278 278 278 722 722 778 778 778 778 778 584 778 722 722 722 722 667 667 611 556 556 556 556 556 556 889 500 556 556 556 556 278 278 278 278 556 556 556 556 556 556 556 584 611 556 556 556 556 500 556 500', '278 333 474 556 556 889 722 238 333 333 389 584 278 333 278 278 556 556 556 556 556 556 556 556 556 556 333 333 584 584 584 611 975 722 722 722 722 667 611 778 722 278 556 722 611 833 722 778 667 778 722 667 611 722 667 944 667 667 611 333 278 333 584 556 333 556 611 556 611 556 333 611 611 278 278 556 278 889 611 611 611 611 389 556 333 611 556 778 556 556 500 389 280 389 584 350 556 350 278 556 500 1000 556 556 333 1000 667 333 1000 350 611 350 350 278 278 500 500 350 556 1000 333 1000 556 333 944 350 500 667 278 333 556 556 556 556 280 556 333 737 370 556 584 333 737 333 400 584 333 333 333 611 556 278 333 333 365 556 834 834 834 611 722 722 722 722 722 722 1000 722 667 667 667 667 278 278 278 278 722 722 778 778 778 778 778 584 778 722 722 722 722 667 667 611 556 556 556 556 556 556 889 556 556 556 556 556 278 278 278 278 611 611 611 611 611 611 611 584 611 611 611 611 611 556 611 556'].map(s => s.split(' ').map(Number));
+const P1252 = '€\u0081‚ƒ„…†‡ˆ‰Š‹Œ\u008dŽ\u008f\u0090‘’“”•–—˜™š›œ\u009džŸ';
+// O que a Helvetica não tem e a fonte Symbol tem: [código, largura]
+const PSIMB = { '−': [45, 549], '≤': [163, 549], '≥': [179, 549], '≠': [185, 549], '≈': [187, 549], '→': [174, 987], '←': [172, 987], '↑': [173, 603], '↓': [175, 603], '∞': [165, 713], '√': [214, 549], 'α': [97, 631], 'β': [98, 549], 'γ': [103, 411], 'δ': [100, 494], 'Δ': [68, 612], 'μ': [109, 576] };
+const pdCod = c => { const n = c.codePointAt(0); if (n >= 32 && n < 127 || n >= 160 && n < 256) return n; const i = P1252.indexOf(c); return i >= 0 && n > 159 ? 128 + i : 0; };
+// Só trocas que não mudam o sentido. Expoente e fração não entram: 10⁵ viraria 105
+const pdLimpa = s => String(s).normalize('NFC').replace(/\r/g, '').replace(/\t/g, '    ').replace(/[\u2000-\u200a\u202f\u00a0]/g, ' ').replace(/[\u200b-\u200f\u2060\ufeff\ufe0e\ufe0f\u00ad]/g, '').replace(/[\u2010\u2011]/g, '-').replace(/[₀-₉]/g, c => '₀₁₂₃₄₅₆₇₈₉'.indexOf(c));
+// Caractere sem desenho no PDF: quem chama segura a exportação e mostra qual é
+const pdRuins = s => [...new Set([...pdLimpa(s)].filter(c => c !== '\n' && !pdCod(c) && !PSIMB[c]))];
+const pdMede = (s, b, tam) => { let t = 0; for (const c of s) t += PSIMB[c] ? PSIMB[c][1] : PLARG[b ? 1 : 0][pdCod(c) - 32] || 0; return t * tam / 1000; };
+// Quebra na palavra; palavra maior que a linha quebra na letra
+function pdQuebra(s, b, tam, larg) { const r = []; let l = '';
+  for (const w of s.match(/ *[^ ]+/g) || []) { if (pdMede(l + w, b, tam) <= larg) { l += w; continue; } if (l) r.push(l); l = l ? w.trimStart() : w; while (pdMede(l, b, tam) > larg) { let k = 1; while (pdMede(l.slice(0, k + 1), b, tam) <= larg) k++; r.push(l.slice(0, k)); l = l.slice(k); } }
+  return [...r, l]; }
+
+const PDDATA = /^[^\n]*, (?:1º|\d{1,2}) de \p{L}+ de \d{4}\.$/gmu, PDTIT = /^(?=.*\p{Lu}{4})[\p{Lu}\d(),ª -]+$/u, PDSEC = /^(?=.*\p{Lu}{4})[\p{Lu}\d(),ª -]+(?:, (?:às|aferidos|\[).*)?$|^PRIORIDADE: |^Uso \p{Ll}+$|^Outros itens$/u;
+// d: { txt, rx: é receita, cab: { nome, linhas, logo: { u, w, h } } ou null, sup e inf: margens em mm }
+function pdFolhas(d) {
+  const larg = PLA - 2 * PLADO, fim = PAL - d.inf * PMM - 14, alt = t => t * PENTRE;
+  // ---------- cabeçalho, igual em todas as folhas ----------
+  const cabIt = []; let topo = d.sup * PMM;
+  if (d.cab) { const g = d.cab.logo, k = g ? Math.min(45 * PMM / g.w, 20 * PMM / g.h) : 0, lw = g ? g.w * k : 0, lh = g ? g.h * k : 0, x = PLADO + (g ? lw + 12 : 0), w = larg - (x - PLADO);
+    const ls = [...pdQuebra(pdLimpa(d.cab.nome), 1, 13, w).map(t => [t, 1, 13]), ...d.cab.linhas.flatMap(l => pdQuebra(pdLimpa(l), 0, 9.5, w)).map(t => [t, 0, 9.5])], h = ls.reduce((s, l) => s + alt(l[2]), 0), hc = Math.max(h, lh);
+    if (g) cabIt.push({ img: 1, x: PLADO, y: topo + (hc - lh) / 2, w: lw, h: lh }); let y = topo + (hc - h) / 2;
+    ls.forEach(([t, b, tam]) => { cabIt.push({ t, b, tam, x: g ? x : x + (w - pdMede(t, b, tam)) / 2, y: y + tam }); y += alt(tam); });
+    topo += hc + 8; cabIt.push({ r: 1, x: PLADO, y: topo, w: larg }); topo += 16; }
+  // ---------- corpo: pedaços que não se separam ----------
+  const txt = pdLimpa(d.txt).trim(), dt = [...txt.matchAll(PDDATA)].pop(), corpo = (dt ? txt.slice(0, dt.index) : txt).trim(), ass = dt ? txt.slice(dt.index) : '', un = []; let tit = 0;
+  corpo.split(/\n(?: *\n)+/).filter(Boolean).forEach((bl, ib) => {
+    const cru = bl.split('\n'), eTit = !tit && ib < 2 && cru.length === 1 && PDTIT.test(bl), ls = []; if (eTit) tit = 1;
+    cru.forEach((l, i) => { const m = /^( *)((?:\d+\.|-) )?/.exec(l), t = l.trim(), b = eTit || PDSEC.test(t) || !!(d.rx && /^\d+\. /.test(t)), tam = eTit ? 14 : PCORPO, x0 = pdMede(m[1], 0, tam), x1 = x0 + (m[2] ? pdMede(m[2], b, tam) : 0);
+      // a segunda linha em diante alinha com o texto, depois do número ou do traço
+      const q = pdQuebra(t, b, tam, larg - x1); q.forEach((s, j) => ls.push({ t: s, b, tam, x: PLADO + (eTit ? (larg - pdMede(s, b, tam)) / 2 : j ? x1 : x0), cola: j ? q.length < 4 || j === 1 : i > 0 && (m[1].length > 1 || PDSEC.test(cru[i - 1].trim())) })); });
+    let u = null; ls.forEach((l, i) => { if (!u || !(l.cola || ls.length <= 8)) un.push(u = { ls: [], antes: i ? 0 : ib ? 9 : 0 }); u.ls.push(l); }); });
+  const altU = u => u.ls.reduce((s, l) => s + alt(l.tam), 0), fs = [[]]; let y = topo;
+  const nova = () => { fs.push([]); y = topo; }, poe = u => { const f = fs[fs.length - 1], h = altU(u) + (f.length ? u.antes : 0); if (f.length && y + h > fim) { nova(); return poe(u); } if (f.length) y += u.antes; u.y = y; f.push(u); y += altU(u); };
+  un.forEach(poe);
+  // ---------- assinatura no pé da última folha, com espaço para o carimbo digital ----------
+  const as = []; let ha = 0; if (ass) { let meio = 1; ass.split('\n').forEach((l, i) => { if (!l.trim()) { ha += i === 1 ? 62 : alt(PCORPO) * 0.7; if (as.length > 1) meio = 0; return; } pdQuebra(l.trimEnd(), 0, PCORPO, larg).forEach(t => { as.push({ t, b: PDSEC.test(t), tam: PCORPO, x: PLADO + (meio ? (larg - pdMede(t, 0, PCORPO)) / 2 : 0), dy: ha + PCORPO }); ha += alt(PCORPO); }); });
+    if (y + 14 + ha > fim) { const f = fs[fs.length - 1], u = f.length > 1 && topo + altU(f[f.length - 1]) + 14 + ha <= fim && f.pop(); nova(); if (u) poe(u); } } // a assinatura nunca vai sozinha para outra folha
+  return fs.map((f, i) => [...cabIt, ...f.flatMap(u => { let q = u.y; return u.ls.map(l => { const z = { ...l, y: q + l.tam }; q += alt(l.tam); return z; }); }), ...(i === fs.length - 1 ? as.map(l => ({ ...l, y: fim - ha + l.dy })) : []), ...(fs.length > 1 ? [(t => ({ t, b: 0, tam: 9, x: (PLA - pdMede(t, 0, 9)) / 2, y: fim + 12 }))(`Página ${i + 1} de ${fs.length}`)] : [])]); }
+// Régua para achar a margem do papel timbrado: uma linha a cada 5 mm, número a cada 10
+function pdRegua(sup, inf) { const it = [], tx1 = (t, x, y, b, tam = 9) => it.push({ t, b, tam, x, y }), linha = (mm, w, x = 0) => it.push({ r: 1, x: x * PMM, y: mm * PMM, w: w * PMM });
+  for (let m = 5; m < 297; m += 5) { linha(m, m % 10 ? 8 : 14); if (!(m % 10)) tx1(String(m), 15 * PMM, m * PMM + 3, 0); }
+  linha(sup, 180, 25); tx1(`Aqui começa o texto: ${sup} mm do alto`, 30 * PMM, sup * PMM + 12, 1); linha(297 - inf, 180, 25); tx1(`Aqui termina o texto: ${inf} mm do pé`, 30 * PMM, (297 - inf) * PMM - 5, 1);
+  ['Página de teste da margem', 'Imprima em 100%, sem "ajustar à página", no papel timbrado.', 'Os números à esquerda são milímetros a partir do alto da folha.', 'Veja em que número o timbre de cima acaba e some 5: é a margem de cima.', 'No pé, a margem é 297 menos o número onde o timbre de baixo começa, mais 5.'].forEach((t, i) => tx1(t, 30 * PMM, 140 * PMM + i * 18, !i, i ? 11 : 14)); return [it]; }
+
+// ---------- saídas ----------
+const pdN = v => +v.toFixed(2), pdX = s => s.replace(/[&<>"]/g, c => `&#${c.charCodeAt(0)};`);
+const pdSvg = (f, i, logo) => `<svg viewBox="0 0 ${PLA} ${PAL}" role="img" aria-label="Página ${i + 1}"><rect width="100%" height="100%" fill="#fff"/>${f.map(e => e.img ? `<image href="${logo.u}" x="${pdN(e.x)}" y="${pdN(e.y)}" width="${pdN(e.w)}" height="${pdN(e.h)}"/>` : e.r ? `<path d="M${pdN(e.x)} ${pdN(e.y)}h${pdN(e.w)}" stroke="#000" stroke-width=".6"/>` : e.t.trim() ? `<text x="${pdN(e.x)}" y="${pdN(e.y)}" font-size="${e.tam}"${e.b ? ' font-weight="700"' : ''} textLength="${pdN(pdMede(e.t, e.b, e.tam))}" lengthAdjust="spacingAndGlyphs">${pdX(e.t)}</text>` : '').join('')}</svg>`;
+// Cada letra da cadeia é um byte. Título sem dado de paciente: ele aparece fora do documento
+function pdBytes(fs, titulo, logo) {
+  const o = [], data = new Date().toISOString().replace(/\D/g, '').slice(0, 14), escP = s => s.replace(/[\\()]/g, '\\$&'), fluxo = (cab, s) => `<<${cab}/Length ${s.length}>>\nstream\n${s}\nendstream`, por = t => escP([...t].map(c => String.fromCharCode(pdCod(c))).join(''));
+  const texto = e => { let s = '', f = ''; for (const p of e.t.match(new RegExp(`[${Object.keys(PSIMB).join('')}]+|[^${Object.keys(PSIMB).join('')}]+`, 'g')) || []) { const z = PSIMB[p[0]] ? 'F3' : e.b ? 'F2' : 'F1'; if (z !== f) s += `/${f = z} ${e.tam} Tf `; s += `(${z === 'F3' ? escP([...p].map(c => String.fromCharCode(PSIMB[c][0])).join('')) : por(p)}) Tj `; } return `BT 1 0 0 1 ${pdN(e.x)} ${pdN(PAL - e.y)} Tm ${s}ET`; };
+  o[1] = '<</Type/Catalog/Pages 2 0 R/Lang(pt-BR)/ViewerPreferences<</DisplayDocTitle true/PrintScaling/None>>>>'; o[2] = `<</Type/Pages/Count ${fs.length}/Kids[${fs.map((f, i) => `${8 + 2 * i} 0 R`).join(' ')}]>>`;
+  ['Helvetica', 'Helvetica-Bold'].forEach((n, i) => { o[3 + i] = `<</Type/Font/Subtype/Type1/BaseFont/${n}/Encoding/WinAnsiEncoding>>`; }); o[5] = '<</Type/Font/Subtype/Type1/BaseFont/Symbol>>';
+  o[6] = `<</Title(${por(titulo)})/Producer(${por('Direto ao Plantão')})/CreationDate(D:${data}Z)>>`;
+  o[7] = logo ? fluxo(`/Type/XObject/Subtype/Image/Width ${logo.w}/Height ${logo.h}/ColorSpace/DeviceRGB/BitsPerComponent 8/Filter/DCTDecode`, atob(logo.u.split(',')[1])) : 'null';
+  fs.forEach((f, i) => { o[8 + 2 * i] = `<</Type/Page/Parent 2 0 R/MediaBox[0 0 ${PLA} ${PAL}]/Resources<</Font<</F1 3 0 R/F2 4 0 R/F3 5 0 R>>${logo ? '/XObject<</L 7 0 R>>' : ''}>>/Contents ${9 + 2 * i} 0 R>>`;
+    o[9 + 2 * i] = fluxo('', f.map(e => e.img ? `q ${pdN(e.w)} 0 0 ${pdN(e.h)} ${pdN(e.x)} ${pdN(PAL - e.y - e.h)} cm /L Do Q` : e.r ? `.6 w ${pdN(e.x)} ${pdN(PAL - e.y)} m ${pdN(e.x + e.w)} ${pdN(PAL - e.y)} l S` : texto(e)).join('\n')); });
+  let s = '%PDF-1.4\n%\xe2\xe3\xcf\xd3\n'; const pos = []; for (let i = 1; i < o.length; i++) { pos[i] = s.length; s += `${i} 0 obj\n${o[i]}\nendobj\n`; }
+  const x = s.length; s += `xref\n0 ${o.length}\n0000000000 65535 f \n${pos.slice(1).map(v => `${String(v).padStart(10, '0')} 00000 n \n`).join('')}trailer\n<</Size ${o.length}/Root 1 0 R/Info 6 0 R>>\nstartxref\n${x}\n%%EOF\n`;
+  return Uint8Array.from(s, c => c.charCodeAt(0)); }
+
+// ===== EXPORTAR EM PDF =====
+// A prévia é uma janela por cima da tela. O arquivo é montado aqui (pdf.js) e nunca passa pela rede. Ao fechar a janela, some da memória.
+// CHT: timbrados, e CHG: lista dos PDFs que a pessoa pediu para guardar. Só neste aparelho, fora da sincronização. O arquivo guardado fica no banco das fotos, na chave 'doc|' + paciente.
+const CHT = 'plantao.timbres', CHG = 'plantao.docs.aqui';
+let PD = null; // { alvo, id: aba, abre: timbrado aberto, ed: formulário do hospital, erro, arq: { n, b } exportado, guardado }
+const pdT = () => ({ l: [], sel: 'nome', sup: 45, inf: 20, ...ler(loc, CHT) }), pdTPoe = t => { try { localStorage.setItem(CHT, JSON.stringify(t)); return true; } catch { return false; } };
+const pdRx = () => /^#rx/.test(PD.alvo), pdAlta = () => PD.alvo === '#rxTexto';
+const pdTitulo = () => pdRx() ? pdAlta() ? 'Receita' : 'Prescrição na unidade' : docM().enc && docM().rota !== 'contrarreferencia' ? 'Encaminhamento' : docM().nome;
+// Só o tipo e a data. Nem o tipo de encaminhamento entra: "psicologia" no nome do arquivo já conta algo do paciente
+const pdNome = () => `${semAcento(pdTitulo()).replace(/ /g, '-')}-${isoD(new Date())}.pdf`;
+const pdRxTxt = () => editado(U.rxEd[PD.alvo.slice(1)], receitaTexto(P, pdAlta() ? 'alta' : 'unidade'));
+// Receita no papel: nome completo no lugar das iniciais. Idade, peso e alergia só saem se foram informados
+function pdRxFolha(t, i) { const l = t.split('\n'), m = /^Paciente: [^,]*, (.*)$/.exec(l[0]); if (!m) return t; const id = m[1].split(', ').filter(x => !x.includes('[')).join(', '); l.splice(0, 1, `Paciente: ${ou(i.nome)}`, `CPF: ${ou(i.cpf, '___.___.___-__')}${id ? `   ${/^\d/.test(id) ? 'Idade: ' : ''}${id}` : ''}`); return l.filter(x => x !== `Alergias: ${NI}`).join('\n'); }
+function pdDados() { const t = pdT(), h = t.l.find(x => x.id === t.sel), so = t.sel === 'cont', d = pdRx() ? null : docM(), i = docDe(at.id).i, adm = d && d.rota === 'comparecimento' && docDe(at.id).c.comparecimento.ass === 'adm';
+  const txt = d ? docTxt(d) : parag([pdAlta() ? 'RECEITA MÉDICA' : 'PRESCRIÇÃO NA UNIDADE', pdRxFolha(pdRxTxt(), i), assinaMed(MEDICO, new Date())]);
+  const cab = so ? null : h ? { nome: h.nome, linhas: linhas(h.dados), logo: h.logo } : tx(MEDICO.nome) && !adm ? { nome: tx(MEDICO.nome), linhas: [[tx(MEDICO.crm) && `CRM: ${tx(MEDICO.crm)}`, tx(MEDICO.rqe) && `RQE: ${tx(MEDICO.rqe)}`].filter(Boolean).join('   ')].filter(Boolean) } : null;
+  return { txt, rx: !d, cab, sup: so ? t.sup : 14, inf: so ? t.inf : 14 }; }
+// ---------- o que segura a exportação ----------
+// As mesmas travas da cópia, na mesma ordem
+const pdTrava = () => { const d = pdRx() ? null : docM(); if (d && docPresa(d).length) return '<div class="av g bloq" role="alert">Exportação bloqueada. Leia antes o aviso que libera o texto.</div>'; return travaDe(d ? docTxt(d) : pdRxTxt(), 0, PD.alvo, 'Exportação', 'exporte'); };
+// Só do PDF: letra que o arquivo não sabe desenhar e, na receita, item que ainda tem [aviso do app] no lugar da dose
+function pdErros(d) { const r = pdRuins([d.txt, d.cab && d.cab.nome, ...(d.cab ? d.cab.linhas : [])].join('\n')), c = d.rx ? [...new Set(d.txt.match(/\[[^\]\n]*\]/g) || [])] : [];
+  return [...(r.length ? [`O PDF não consegue escrever: ${r.join(' ')}. Volte e troque no texto.`] : []), ...(c.length ? [`A receita ainda tem aviso do app no texto: ${c.join(' ')}. Volte e resolva o item antes de exportar.`] : [])]; }
+const pdFalta = () => (pdRx() ? [...faltaPac({}, docDe(at.id).i).slice(0, 2), ...faltaMed(MEDICO)] : docM().falta(...docPartes(docM()))).filter(x => x[0]).map(x => x[1]);
+function pdAv(d) { const e = pdErros(d), f = pdFalta(), dc = pdRx() ? null : docM(), ed = dc && docDe(at.id).t[docK(dc)], l = dc ? dc.alertas(...docPartes(dc)).filter(x => x[0] > 1) : tx(docDe(at.id).i.nome) || tx(docDe(at.id).i.cpf) ? alComum(P, docDe(at.id).i) : [];
+  return `${e.map(x => `<div class="av g" role="alert">${esc(x)}</div>`).join('')}${avG(l)}${ed && ed.a !== docAuto(dc) ? '<div class="av">Os dados mudaram depois que você editou o texto. Sai a sua edição.</div>' : ''}${f.length ? `<div class="av">Falta: ${esc(lista(f))}.</div>` : ''}${/(^|[^_])_{4,20}(?!_)|_\/_|_\._/m.test(d.txt) ? '<div class="av">Há espaço em branco (____) na folha. Depois da assinatura digital não dá para completar: preencha antes, ou imprima e complete à mão.</div>' : ''}`; }
+// ---------- orientação ----------
+function pdAssina() { const d = pdRx() ? null : docM(), a = d && d.rota === 'atestado', adm = d && d.rota === 'comparecimento' && docDe(at.id).c.comparecimento.ass === 'adm';
+  return `<p><b>Assine o PDF no VIDaaS${a ? '' : ' ou no gov.br'} e envie o arquivo assinado.</b> <span class="sua">${a ? 'Atestado assinado no gov.br não vale: a Lei 14.063/2020 (art. 13) exige ICP-Brasil, como o VIDaaS.' : adm ? 'Quem assina é a pessoa do setor administrativo.' : 'O CFM pede ICP-Brasil, como o VIDaaS (Resolução 2.299/2021, art. 4º).'}</span></p>`; }
+
+// ---------- janela ----------
+const pdEl = () => { let d = $('#pdD'); if (d) return d; document.body.insertAdjacentHTML('beforeend', '<dialog id="pdD" aria-labelledby="pdH"></dialog>'); d = $('#pdD'); d.addEventListener('close', () => { PD = null; d.innerHTML = ''; });
+  d.addEventListener('input', e => { const k = { 'pd-sup': ['sup', 5, 120], 'pd-inf': ['inf', 5, 80] }[e.target.id]; if (!k) return; const v = num(e.target.value), ok = v >= k[1] && v <= k[2]; $('#pdMg').innerHTML = ok ? '' : `<div class="av g">Use de ${k[1]} a ${k[2]} mm. Vale a margem anterior.</div>`; if (ok && !pdTPoe({ ...pdT(), [k[0]]: v })) $('#pdMg').innerHTML = PDCHEIO; pdPinta(); });
+  d.addEventListener('change', e => { if (e.target.id === 'pd-logo') pdLogo(e.target); }); d.addEventListener('toggle', e => { if (e.target.id === 'pdTb' && PD) PD.abre = e.target.open; }, true); return d; };
+const PDCHEIO = '<div class="av g" role="alert">O aparelho recusou guardar: falta espaço. Nada foi salvo.</div>';
+const pdNomeT = t => t.sel === 'cont' ? 'só o conteúdo' : (t.l.find(x => x.id === t.sel) || { nome: 'só meu nome' }).nome;
+function pdTimbre() { const t = pdT(), h = t.l.find(x => x.id === t.sel), e = PD.ed;
+  if (e) return `<label>Nome do hospital<input id="pd-nome" value="${esc(e.nome)}" autocomplete="off"></label><label class="campo">Endereço, telefone, CNPJ: um por linha<textarea id="pd-dados">${esc(e.dados)}</textarea></label><div class="row"><label class="btn">${e.logo ? 'Trocar o logo' : 'Escolher o logo'}<input type="file" accept="image/*" id="pd-logo"></label>${e.logo ? `<img class="pdLg" src="${e.logo.u}" alt="Logo escolhido"><button class="btn lk" data-a="pdSemLogo">Tirar o logo</button>` : ''}</div><div id="pdMg">${PD.erro || ''}</div><div class="row"><button class="btn p" data-a="pdSalvaH">Salvar timbrado</button><button class="btn" data-a="pdEdita" data-v="">Cancelar</button></div>`;
+  return `<div class="chips">${[['nome', 'Só meu nome'], ...t.l.map(x => [x.id, x.nome]), ['cont', 'Só o conteúdo']].map(([v, n]) => `<button class="chip" data-a="pdSel" data-v="${v}" aria-pressed="${v === t.sel || (v === 'nome' && !h && t.sel !== 'cont')}">${esc(n)}</button>`).join('')}</div>
+${t.sel === 'cont' ? `<p class="sua">Para papel já timbrado: a folha sai sem cabeçalho, com o espaço livre que você marcar.</p><div class="g2"><label>Margem de cima (mm)<input id="pd-sup" ${dec} value="${n(t.sup)}"></label><label>Margem de baixo (mm)<input id="pd-inf" ${dec} value="${n(t.inf)}"></label></div><div id="pdMg"></div><div class="campo"><button class="btn" data-a="pdTeste">Página de teste para medir</button></div>` : ''}
+<div class="row">${h ? `<button class="btn" data-a="pdEdita" data-v="${h.id}">Editar ${esc(h.nome)}</button><button class="btn lk" data-a="pdTiraH" data-v="${h.id}">Excluir</button>` : ''}<button class="btn" data-a="pdEdita" data-v="novo">Novo hospital</button></div><p class="sua">Logo, dados e margens ficam só neste aparelho e não sincronizam.</p>`; }
+const pdMsg = () => { const a = PD.arq; return !a ? '' : `<p role="status">Gerado: <b>${esc(a.n)}</b>, nos downloads deste aparelho.</p>${pdAssina()}${PD.guardado ? '<p class="sua">Cópia guardada em Documentos, só neste aparelho, até você apagar o arquivo, apagar o paciente ou sair da conta.</p>' : '<button class="btn lk" data-a="pdGuarda">Guardar uma cópia neste aparelho</button>'}`; };
+const pdPode = () => { try { return navigator.canShare({ files: [new File(['x'], 'x.pdf', { type: 'application/pdf' })] }); } catch { return false; } };
+function pdDesenha() { const d = pdEl(), y = d.querySelector('.pdR'), s = y ? y.scrollTop : 0, i = docDe(at.id).i;
+  d.innerHTML = `<div class="pdC"><h2 id="pdH">Prévia: ${esc(pdTitulo())}</h2><button class="btn" data-a="pdFecha">Voltar e corrigir</button></div><div class="pdR"><div class="pdE"><div id="pdAv"></div>
+${pdRx() ? `<p class="sua">O nome completo e o CPF vão só no papel. Não são gravados.</p><div class="g2 docG"><label class="larg">Nome completo do paciente${docIn('di-nome', 't', i.nome || '')}</label><label>CPF${docIn('di-cpf', 'n', i.cpf || '')}</label></div>${docMed()}` : ''}
+<details id="pdTb" ${PD.abre ? 'open' : ''}><summary>Timbrado: ${esc(pdNomeT(pdT()))}</summary>${pdTimbre()}</details></div><div id="pdFol"></div></div>
+<div class="pdB"><div id="pdMsg" aria-live="polite">${pdMsg()}</div><div class="row"><button class="btn p" data-a="pdExporta">Exportar PDF</button>${pdPode() ? '<button class="btn" data-a="pdManda">Abrir em outro app</button>' : ''}<button class="btn" data-a="pdZoom" aria-pressed="${!!PD.z}">${PD.z ? 'Folha inteira' : 'Ampliar'}</button></div></div>`;
+  if (!d.open) d.showModal(); pdPinta(); d.querySelector('.pdR').scrollTop = s; }
+// Só a folha e os avisos: o campo que está sendo digitado não perde o foco. Mudou algo: o arquivo gerado antes não é mais este
+function pdPinta() { if (!PD) return; if (PD.id !== at.id) { $('#pdD').close(); return; } const d = pdDados(), f = pdFolhas(d), h = f.map((x, i) => pdSvg(x, i, d.cab && d.cab.logo)).join(''), a = pdAv(d); if (PD.arq && PD.h !== h) { PD.arq = null; PD.guardado = 0; $('#pdMsg').innerHTML = pdMsg(); } PD.h = h; PD.er = pdErros(d).length; $('#pdFol').innerHTML = h; $('#pdFol').classList.toggle('z', !!PD.z); $('#pdAv').innerHTML = a; $('#pdD [data-a=pdExporta]').disabled = !!PD.er; const m = $('#pdD [data-a=pdManda]'); if (m) m.disabled = !!PD.er; }
+// Gera na hora, com as travas conferidas de novo: outro aparelho ou outra janela pode ter mudado o paciente
+function pdGera() { const x = pdTrava(); if (x) { const { alvo } = PD; $('#pdD').close(); pdBarra(alvo, x); return null; } pdPinta(); if (!PD || PD.er) return null; if (!PD.arq) { const d = pdDados(); PD.arq = { n: pdNome(), b: pdBytes(pdFolhas(d), pdTitulo(), d.cab && d.cab.logo) }; } return PD.arq; }
+const pdBaixa = (b, n) => { const a = document.createElement('a'), u = URL.createObjectURL(new Blob([b], { type: 'application/pdf' })); a.href = u; a.download = n; document.body.append(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(u), 20000); };
+const pdBarra = (alvo, h) => { const b = $(`#v [data-a=pdAbre][data-v="${alvo}"]`), pai = b && b.closest('.row'); document.querySelectorAll('.bloq').forEach(x => x.remove()); if (pai) pai.insertAdjacentHTML('afterend', h); faixa(); };
+// Refazer a imagem tira localização e transparência: o PDF recebe JPEG sobre fundo branco
+async function pdLogo(t) { const f = t.files[0]; if (!f || !PD) return; const e = PD.ed; pdLeH(); PD.erro = ''; let u = ''; try { const im = new Image(); im.src = await new Promise((ok, nao) => { const r = new FileReader(); r.onload = () => ok(r.result); r.onerror = nao; r.readAsDataURL(f); }); await im.decode(); const k = Math.min(1, 700 / Math.max(im.naturalWidth, im.naturalHeight)), c = Object.assign(document.createElement('canvas'), { width: Math.max(1, Math.round(im.naturalWidth * k)), height: Math.max(1, Math.round(im.naturalHeight * k)) }), x = c.getContext('2d'); x.fillStyle = '#fff'; x.fillRect(0, 0, c.width, c.height); x.drawImage(im, 0, 0, c.width, c.height); u = c.toDataURL('image/jpeg', 0.92); e.logo = { u, w: c.width, h: c.height }; } catch { PD && (PD.erro = '<div class="av g" role="alert">Não consegui abrir esta imagem. Use PNG ou JPG.</div>'); } if (PD && PD.ed === e) pdDesenha(); }
+const pdLeH = () => { if ($('#pd-nome')) Object.assign(PD.ed, { nome: $('#pd-nome').value, dados: $('#pd-dados').value }); };
+
+// ---------- cópias que a pessoa pediu para guardar ----------
+const pdG = () => ler(loc, CHG) || {}, pdTem = id => !!pdG()[id], pdGPoe = g => localStorage.setItem(CHG, JSON.stringify(g));
+const pdMuda = (id, fn) => rmFoto('readwrite', s => { const q = s.get('doc|' + id); q.onsuccess = () => { const l = fn(q.result || []); if (l.length) s.put(l, 'doc|' + id); else s.delete('doc|' + id); PDL = l; }; return q; }).then(() => { const g = pdG(); if (PDL.length) g[id] = PDL.map(({ n: a, h }) => ({ n: a, h })); else delete g[id]; if (Object.keys(g).length) pdGPoe(g); else localStorage.removeItem(CHG); });
+let PDL = [];
+// Paciente que saiu do aparelho, por qualquer caminho, leva junto os PDFs dele
+const pdPoda = () => { if (PD && PD.id !== at.id) $('#pdD').close(); const ids = Object.keys(pdG()); if (!ids.length) return; const vivo = new Set([...L, ...leAparelho().l].map(x => x.id)); ids.filter(i => !vivo.has(i)).forEach(i => pdMuda(i, () => []).catch(() => {})); };
+const pdLista = () => { const l = pdG()[at.id]; return l ? `<section><h2>PDFs guardados neste aparelho</h2>${l.map((x, i) => `<div class="pdI"><span><b>${esc(x.n)}</b><span class="sua">${new Date(x.h).toLocaleString('pt-BR', { dateStyle: 'short', timeStyle: 'short' })}</span></span><button class="btn" data-a="pdGBaixa" data-v="${i}">Baixar</button><button class="btn lk" data-a="pdGTira" data-v="${i}">Apagar</button></div>`).join('')}<p class="sua">Só deste paciente e só neste aparelho. Somem quando você apaga o paciente ou sai da conta.</p></section>` : ''; };
+
+const ACOES_PD = {
+  pdAbre: v => { if ($('#pdD') && $('#pdD').open) return 0; PD = { alvo: v, id: at.id }; const x = pdTrava(); if (x) { PD = null; pdBarra(v, x); return 0; } document.querySelectorAll('.bloq').forEach(e => e.remove()); pdDesenha(); return 0; },
+  pdFecha: () => { $('#pdD').close(); return 0; }, pdZoom: (v, b) => { PD.z = !PD.z; pressiona(b, PD.z); b.textContent = PD.z ? 'Folha inteira' : 'Ampliar'; $('#pdFol').classList.toggle('z', PD.z); $('#pdFol').scrollIntoView(); return 0; },
+  pdExporta: () => { const a = pdGera(); if (a) { pdBaixa(a.b, a.n); $('#pdMsg').innerHTML = pdMsg(); } return 0; },
+  pdManda: () => { const a = pdGera(); if (a) navigator.share({ files: [new File([a.b], a.n, { type: 'application/pdf' })] }).catch(e => { if (e.name !== 'AbortError' && PD) $('#pdMsg').innerHTML = '<div class="av g" role="alert">Este aparelho não deixou abrir em outro app. Use Exportar PDF.</div>'; }); return 0; },
+  pdTeste: () => { const t = pdT(); pdBaixa(pdBytes(pdRegua(t.sup, t.inf), 'Página de teste da margem'), 'pagina-de-teste-da-margem.pdf'); return 0; },
+  pdSel: v => { pdTPoe({ ...pdT(), sel: v }); pdDesenha(); return 0; },
+  pdEdita: v => { const h = pdT().l.find(x => x.id === v); PD.erro = ''; PD.ed = v ? { id: '', nome: '', dados: '', logo: null, ...h } : null; pdDesenha(); return 0; },
+  pdSemLogo: () => { pdLeH(); PD.ed.logo = null; pdDesenha(); return 0; },
+  pdSalvaH: () => { pdLeH(); const e = PD.ed, t = pdT(); if (!tx(e.nome)) PD.erro = '<div class="av g" role="alert">Escreva o nome do hospital.</div>'; else { const h = { ...e, id: e.id || idNovo(), nome: tx(e.nome), dados: linhas(e.dados).join('\n') }; if (pdTPoe({ ...t, l: e.id ? t.l.map(x => x.id === h.id ? h : x) : [...t.l, h], sel: h.id })) { PD.ed = null; PD.erro = ''; } else PD.erro = PDCHEIO; } pdDesenha(); return 0; },
+  pdTiraH: (v, b) => { if (!b.dataset.ok) { b.dataset.ok = 1; b.textContent = 'Toque de novo para excluir'; return 0; } const t = pdT(); pdTPoe({ ...t, l: t.l.filter(x => x.id !== v), sel: 'nome' }); pdDesenha(); return 0; },
+  pdGuarda: (v, b) => { const a = PD.arq, { id } = PD; b.disabled = true; at.s = 1; pend = true; salvar(); pdMuda(id, l => [...l, { n: a.n, h: Date.now(), b: a.b }]).then(() => { agenda(); topo(); if (PD && PD.arq === a) { PD.guardado = 1; $('#pdMsg').innerHTML = pdMsg(); } }, () => { if (PD) $('#pdMsg').insertAdjacentHTML('afterbegin', PDCHEIO); }); return 0; },
+  pdGBaixa: v => { const { id } = at; rmFoto('readonly', s => s.get('doc|' + id)).then(l => { const x = (l || [])[+v]; if (x) pdBaixa(x.b, x.n); }).catch(() => {}); return 0; },
+  pdGTira: (v, b) => { if (!b.dataset.ok) { b.dataset.ok = 1; b.textContent = 'Toque de novo'; return 0; } pdMuda(at.id, l => l.filter((x, i) => i !== +v)).then(() => { topo(); desenhar(); }, () => { b.textContent = 'Não apagou. Tente de novo'; }); return 0; },
+};
+addEventListener('hashchange', () => { const d = $('#pdD'); if (d && d.open) d.close(); });
+
 // ===== TELAS =====
 const INI = /^(\p{Lu}\.){0,5}$/u; // iniciais: letra e ponto, até 5
 const CONTEUDO = '2026-12-24.2'; // mude ao revisar o conteúdo: as validações antigas voltam a "revisar"
@@ -8235,7 +8395,7 @@ function rxRes() { const r = montarReceita(P), tem = P.rx.length;
   const it = i => { const off = P.rxOff.includes(i.id), k = i.id + ':' + i.d, kd = i.ctx + ':' + i.d; return `<div class="item ${off ? 'off' : ''}"><b>${i.d ? esc(DR[i.d].nome) : 'Sem opção automática segura: definir manualmente'}</b><div class="sua">Para ${esc(lista(i.inds))}${i.juntou ? '. Um item só para as duas condições' : ''}</div>${alItem(r, i)}${i.cand.length > 1 || !i.d ? `<label>Trocar por<select data-troca="${i.id}" ${i.d ? '' : 'disabled'}>${i.cand.map(c => `<option value="${c.o.d}" ${c.o.d === i.d ? 'selected' : ''} ${c.motivo ? 'disabled' : ''}>${esc(DR[c.o.d].nome)}${c.motivo ? `, excluído: ${esc(c.motivo)}` : ''}</option>`).join('')}</select></label>` : ''}
 ${i.cand.filter(c => c.motivo).map(c => `<div class="av g">${esc(DR[c.o.d].nome)} fora: ${esc(c.motivo)}.</div>`).join('')}${off || !i.d ? '' : `${i.retido ? `<div class="av g">${esc(i.motivo)}</div>` : ''}${i.base != null ? `<label>Duração em dias${i.fx ? ` (fonte: ${i.fx[0]} a ${i.fx[1]})` : ''}<input data-dias="${esc(kd)}" id="dias-${esc(kd)}" ${dec} value="${i.dias}"></label>${(i.fx ? i.dias < i.fx[0] || i.dias > i.fx[1] : i.dias !== i.base) ? `<div class="av">Duração diferente da fonte (${i.fx ? `${i.fx[0]} a ${i.fx[1]}` : i.base} dias).</div>` : ''}` : ''}<label>Na receita (editável)<textarea data-rx="${esc(k)}" data-auto="${esc(itemTexto(i))}" id="rx-${esc(k)}">${esc(textoEditado(P, i) ?? itemTexto(i))}</textarea></label>
 <div class="sua confere"><p><b>Dose máxima:</b> ${esc(i.max || 'não informada na fonte')}</p>${i.dur ? `<p><b>Duração na fonte:</b> ${esc(i.dur)}</p>` : ''}${i.nota ? `<p><b>Nota:</b> ${esc(i.nota)}</p>` : ''}<p><b>Fonte:</b> ${esc(fontes(i.f))}</p></div>${i.conta && i.conta.length ? `<details open><summary>Conta</summary><div class="conta"><ol>${i.conta.map(l => `<li>${esc(l)}</li>`).join('')}</ol>${i.notaCalc ? `<p class="sua" style="margin:8px 0 0">${esc(i.notaCalc)}</p>` : ''}</div></details>` : ''}`}<button class="btn lk" data-a="offRx" data-v="${i.id}">${off ? 'Devolver à receita' : 'Retirar'}</button></div>`; };
-  const saida = (id, tit, ctx) => `<h3>${tit}</h3><textarea id="${id}" class="out" aria-label="${tit}">${esc(editado(U.rxEd[id], receitaTexto(P, ctx)))}</textarea><div class="row"><button class="btn p" data-a="copiar" data-v="#${id}">Copiar ${ctx === 'alta' ? 'receita' : 'prescrição'}</button></div>`, temAlta = !r.semAlta.length && (r.alta.length || P.rxExtra.some(e => e.trim()));
+  const saida = (id, tit, ctx) => `<h3>${tit}</h3><textarea id="${id}" class="out" aria-label="${tit}">${esc(editado(U.rxEd[id], receitaTexto(P, ctx)))}</textarea><div class="row"><button class="btn p" data-a="copiar" data-v="#${id}">Copiar ${ctx === 'alta' ? 'receita' : 'prescrição'}</button><button class="btn" data-a="pdAbre" data-v="#${id}">Exportar PDF</button></div>`, temAlta = !r.semAlta.length && (r.alta.length || P.rxExtra.some(e => e.trim()));
   return `${tem ? `<div class="rxItens"><div id="alertas">${alertasRx(r)}</div>
 ${r.unidade.length ? `<h2>Fazer na unidade</h2>${r.unidade.map(it).join('')}` : ''}<h2>Receita de alta</h2>${r.semAlta.length ? r.semAlta.map(m => `<div class="av g">Sem receita de alta: ${esc(m)}.</div>`).join('') : r.alta.map(it).join('') || '<p class="sua">Sem item de alta com fonte para esta condição.</p>'}
 ${P.rxExtra.map((x, i) => `<div class="item"><label>Item adicionado por você, sem checagem automática<textarea data-extra="${i}" id="extra-${i}">${esc(x)}</textarea></label><button class="btn lk" data-a="delExtra" data-v="${i}">Retirar</button></div>`).join('')}<button class="btn" data-a="addExtra">Adicionar outro item</button>
@@ -8281,11 +8441,14 @@ let tCert; const calma = () => { clearTimeout(tCert); const b = $('#apagar'); b.
 function topo() { const tem = temPac(), b = $('#apagar'); b.hidden = !tem; $('#quem').textContent = tem ? `${P.ini || 'sem iniciais'}, ${String(P.idade) ? idadeTxt(P) : 'sem idade'}` : 'nenhum paciente aberto'; pintaAbas(); }
 // Sem escolha gravada: claro no computador, escuro no celular
 function noite() { const h = document.documentElement; if (C.noite != null) h.dataset.theme = C.noite ? 'dark' : 'light'; const d = h.dataset.theme || (DESK.matches ? 'light' : 'dark'); $('#noite').textContent = d === 'dark' ? 'Claro' : 'Noite'; $('meta[name=theme-color]').content = d === 'dark' ? '#0b0f16' : '#f6f7f9'; return d; }
-async function copiar(txt, b, el, soTexto, alvo = '') { const l = alvo === '#docTxt' ? identificador(P) : alvo === '#diaTxt' ? diaId(diaLe(), txt) : soTexto ? achaIdent(txt, P.lib) : bloqueado(txt), pai = b.closest('.row') || b, ant = pai.nextElementSibling; if (ant && ant.classList.contains('bloq')) ant.remove();
-  if (l.length) { pai.insertAdjacentHTML('afterend', `<div class="av g bloq" role="alert">Cópia bloqueada. Retire o identificador${soTexto ? '' : ` de ${esc(nomePac(at))}`} e copie de novo:<ul>${tiraHtml(l, 1)}</ul></div>`); faixa(); return; }
-  const cf = conflitosDe(alvo); if (cf.length) { pai.insertAdjacentHTML('afterend', `<div class="av g bloq" role="alert">Cópia bloqueada. Resolva antes o conflito nos dados:<ul>${cf.map(c => `<li>${esc(c.rot)}: ${esc(c.chip)} × ${esc(c.texto)}</li>`).join('')}</ul><button class="btn lk" data-a="irConf">Resolver</button></div>`); faixa(); return; }
-  if (sincPreso(alvo)) { pai.insertAdjacentHTML('afterend', '<div class="av g bloq" role="alert">Cópia bloqueada. Este paciente tem duas versões: escolha antes qual fica. <button class="btn lk" data-a="siVer" data-v="">Comparar</button></div>'); return; }
-  if (/^#rx/.test(alvo)) { const g = gravesRx(P); if (g.length && P.rxCiente !== g.join('|')) { pai.insertAdjacentHTML('afterend', `<div class="av g bloq" role="alert">Cópia travada por alerta grave:<ul>${g.map(t => `<li>${esc(t)}</li>`).join('')}</ul><button class="btn" data-a="rxCiente">Li e assumo: liberar a cópia</button></div>`); return; } }
+// O que segura a saída de um texto: identificador, conflito, duas versões ou alerta grave. A cópia e o PDF usam a mesma trava
+function travaDe(txt, soTexto, alvo, oq = 'Cópia', faz = 'copie') { const l = alvo === '#docTxt' ? identificador(P) : alvo === '#diaTxt' ? diaId(diaLe(), txt) : soTexto ? achaIdent(txt, P.lib) : bloqueado(txt);
+  if (l.length) return `<div class="av g bloq" role="alert">${oq} bloqueada. Retire o identificador${soTexto ? '' : ` de ${esc(nomePac(at))}`} e ${faz} de novo:<ul>${tiraHtml(l, 1)}</ul></div>`;
+  const cf = conflitosDe(alvo); if (cf.length) return `<div class="av g bloq" role="alert">${oq} bloqueada. Resolva antes o conflito nos dados:<ul>${cf.map(c => `<li>${esc(c.rot)}: ${esc(c.chip)} × ${esc(c.texto)}</li>`).join('')}</ul><button class="btn lk" data-a="irConf">Resolver</button></div>`;
+  if (sincPreso(alvo)) return `<div class="av g bloq" role="alert">${oq} bloqueada. Este paciente tem duas versões: escolha antes qual fica. <button class="btn lk" data-a="siVer" data-v="">Comparar</button></div>`;
+  if (/^#rx/.test(alvo)) { const g = gravesRx(P); if (g.length && P.rxCiente !== g.join('|')) return `<div class="av g bloq" role="alert">${oq} travada por alerta grave:<ul>${g.map(t => `<li>${esc(t)}</li>`).join('')}</ul><button class="btn" data-a="rxCiente">Li e assumo: liberar a ${oq.toLowerCase()}</button></div>`; }
+  return ''; }
+async function copiar(txt, b, el, soTexto, alvo = '') { const pai = b.closest('.row') || b, ant = pai.nextElementSibling; if (ant && ant.classList.contains('bloq')) ant.remove(); const x = travaDe(txt, soTexto, alvo); if (x) { pai.insertAdjacentHTML('afterend', x); faixa(); return; }
   let ok = false; try { await navigator.clipboard.writeText(txt); ok = true; } catch { const vis = el && !el.hidden, t = vis ? el : Object.assign(document.createElement('textarea'), { value: txt }); if (!vis) document.body.append(t); t.select(); try { ok = document.execCommand('copy'); } catch {} if (!vis) t.remove(); }
   const o = b.dataset.o || (b.dataset.o = b.textContent); if (ok && alvo === '#diaTxt') DRA.cop = txt; b.textContent = ok ? 'Copiado' : 'Não copiou: selecione e copie'; setTimeout(() => { b.textContent = o; }, 1800); }
 // Escore que usa a idade sai do prontuário se a idade mudar
@@ -8294,7 +8457,7 @@ const idadeMudou = () => { ESCORES.forEach(e => { if (e.auto) { delete P.esc[e.i
 const alterna = (l, v) => l.includes(v) ? l.filter(x => x !== v) : [...l, v];
 const pressiona = (b, on) => b.setAttribute('aria-pressed', on);
 const ACOES = {
-  ...ACOES_G, ...ACOES_D, ...ACOES_DIA, ...ACOES_P, ...ACOES_CT, ...ACOES_SI, ...ACOES_RM,
+  ...ACOES_G, ...ACOES_D, ...ACOES_DIA, ...ACOES_P, ...ACOES_CT, ...ACOES_SI, ...ACOES_RM, ...ACOES_PD,
   denG: v => { P.den.g = P.den.g === v ? '' : v; return 1; }, denAl: v => { P.den.al = v; return 1; }, denVo: v => { P.den.vo = v; return 1; }, pesoOk: () => { P.pesoOk = chavePeso(); $('#conta').innerHTML = contaHtml(); },
   naoNome: v => { P.lib = [...P.lib, v]; document.querySelectorAll('.bloq').forEach(x => x.remove()); faixa(); const t = $('#cond'); if (t) salvaCond(t); agenda(); return 0; },
   linha: (v, b) => { const k = b.dataset.g, l = linhas(P[k]); P[k] = alterna(l, v).join('\n'); $('#' + k).value = P[k]; pressiona(b, linhas(P[k]).includes(v)); },
@@ -8340,7 +8503,7 @@ document.addEventListener('input', e => { const t = e.target, d = t.dataset;
   if (t.id === 'q') { U.q = t.value; $('#res').innerHTML = cartoes(achados()); $('#seloT').innerHTML = seloTopo(achados()); $('#v').classList.toggle('digitando', !!U.q); return; }
   if (t.id === 'palQ') { pintaPal(); return; }
   if (d.cond) { salvaCond(t); return; }
-  if (/^(nf|ct)-/.test(t.id)) return;
+  if (/^(nf|ct|pd)-/.test(t.id)) return;
   if (d.doc) { docDigita(t); return; }
   if (d.dia) { diaDigita(t); return; }
   if (d.rm) { rmDigita(t); return; }
@@ -8372,7 +8535,7 @@ if (/Mac/.test(navigator.platform)) $('#abrePal kbd').textContent = '⌘ K';
 DESK.addEventListener('change', () => { noite(); pintaNav(); topo(); });
 if (C.medico) MEDICO = { ...MEDICO, ...C.medico };
 // O sw.js novo assumiu com o app aberto: só avisa, no topo, longe de dose e de texto. Nada recarrega nem é redesenhado. Um toque fecha
-const VERSAO = '21889e5889';
+const VERSAO = '67c76ef173';
 if (navigator.serviceWorker) navigator.serviceWorker.addEventListener('message', e => { if (!e.data || !e.data.versao) return; const a = document.createElement('div'); a.id = 'novaV'; a.setAttribute('role', 'status'); a.onclick = () => a.remove(); document.body.append(a); a.textContent = 'Nova versão carregada.' + (e.data.versao === VERSAO ? '' : ' Ela aparece quando você fechar e abrir o app.'); setTimeout(() => a.remove(), 10000); });
 addEventListener('hashchange', () => desenhar(1)); rmAbre(); siConta(); noite(); desenhar(1); faixa(); mostraAba(); ctTopo(); if (pend) salvar();
 
