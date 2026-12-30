@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="pt-BR"><head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-5ub9d0QLKP+zGODCJB2B5ERL5J75n4JaRLFQhaVX3fw='; style-src 'unsafe-inline'; img-src 'self' data:; manifest-src 'self'; connect-src https://iuqydqrhcwqqtifggipk.supabase.co; worker-src 'self'; base-uri 'none'; form-action 'none'"><meta name="referrer" content="no-referrer"><title>Direto ao Plantão</title><link rel="icon" href="favicon.ico"><link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png"><link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png"><link rel="manifest" href="manifest.webmanifest">
+<html lang="pt-BR"><head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-QdxbfJgWR8618/mMDcvVFVUwQLsVcvUTPt1GjrzXhbQ='; style-src 'unsafe-inline'; img-src 'self' data:; manifest-src 'self'; connect-src https://iuqydqrhcwqqtifggipk.supabase.co; worker-src 'self'; base-uri 'none'; form-action 'none'"><meta name="referrer" content="no-referrer"><title>Direto ao Plantão</title><link rel="icon" href="favicon.ico"><link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png"><link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png"><link rel="manifest" href="manifest.webmanifest">
 <meta name="claude:search" content="Direto ao Plantão: assistente de plantão médico em português. Busca fichas por queixa (Ctrl+K), mantém vários pacientes abertos em abas, monta anamnese, evolução e passagem de plantão com chips, calcula escores e doses por peso com a conta aberta, gera rascunho de receita ao lado da ficha e tem atendimento rápido do paciente grave com cronômetro e calculadoras de bomba, eletrólitos e gasometria. Gera atestado, declaração, pedido de exame, relatório de transferência, termo de recusa, seis tipos de encaminhamento e descrição de doze procedimentos. Tem diário de plantão por iniciais, com resumo copiável. Tema claro no computador e escuro no celular.">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#0b0f16"><meta name="application-name" content="Direto ao Plantão"><meta name="apple-mobile-web-app-title" content="Plantão"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes">
 <style>/* Só aparência: nenhuma regra clínica depende deste arquivo.
@@ -358,6 +358,10 @@ body.imp #folha{display:block;margin:0;font:11.5pt/1.35 "Times New Roman",Times,
 /* ---------- receita aberta ---------- */
 main:has(#lvL){overflow-anchor:none}.lvI{scroll-margin-top:8px}.lvI textarea{min-height:56px;overflow:hidden}.lvS{display:grid;gap:10px;margin:10px 0 4px}
 .lvS button{display:grid;gap:3px;min-height:66px;padding:11px 14px;text-align:left;border:1px solid var(--ac);border-radius:var(--rc);background:var(--acBg);color:var(--ink);line-height:1.3;overflow-wrap:anywhere}.lvS b{font-weight:650}.lvS small{color:var(--sua);font-size:var(--s)}.lvS em{font-style:normal;font-weight:600;color:var(--alerta);font-size:var(--s)}.lvS button:active{background:var(--sup)}
+/* Ventilação básica: só leitura */
+.vt{margin:0 0 8px;background:var(--card);border:1px solid var(--linha);border-radius:var(--rc)}.vt summary{padding:0 14px}.vt ul{list-style:none;margin:0;padding:0}.vt li{margin:0;padding:9px 14px;border-top:1px solid var(--linha);line-height:1.4}
+.vtO{display:block;margin-top:4px}.vtV{display:block;margin-top:3px;font-size:var(--s);line-height:1.35;font-weight:600;color:var(--alerta)}
+.vtP{padding-left:1.4em}.vtP li{line-height:1.4;margin:6px 0}
 /* ===== MODO REMOÇÃO: tela própria, uma mão, alvo grande. Usa as cores e as peças do estilo.css ===== */
 body:is([data-modo=remocao],[data-modo=escolha])>:is(header,nav,#abas,#sub,#faixa){display:none!important}
 body:not([data-modo=remocao])>:is(#rmTopo,#rmNav){display:none}
@@ -421,6 +425,15 @@ body[data-modo=escolha]{display:block}.rmEsc{grid-template-columns:1fr 1fr;max-w
 /* Celular estreito com paciente aberto: sem isto o botão novo encosta no nome do app e na situação da sincronização */
 @media(max-width:389px){#rmIr{min-width:46px;padding:0 8px}header{gap:5px;padding-inline:10px}}
 @media(max-width:359px){header button{padding-inline:4px}header #noite{min-width:46px}header #apagar{max-width:94px}}
+/* Ventilação: cabe numa tela de celular, sem rolar */
+.rmV{line-height:1.25;margin-top:-8px}.rmV .cab{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:2px 8px;padding:0;min-height:0}.rmV h1{font-size:18px;margin:0}.rmV .cab p{margin:0}.rmV .selo{padding:2px 7px;font-size:13px}
+.rmVa{list-style:none;margin:5px 0;padding:4px 10px;background:var(--alertaBg);color:var(--alertaInk);border:1px solid var(--alertaLn);border-radius:var(--rc);font-weight:650;font-size:15px}.rmVa li{margin:0}
+.rmV table{width:100%;margin-top:5px;border-collapse:collapse;background:var(--card);border:1px solid var(--linha);font-size:15px}.rmV :is(th,td){padding:2px 6px;text-align:left;vertical-align:top;border-top:1px solid var(--linha)}.rmV thead th{background:var(--sup);font-size:14px}.rmV td+td{border-left:1px solid var(--linha)}.rmV td{font-weight:680}.rmV tbody th{color:var(--sua);width:1%;white-space:nowrap;font-weight:600}
+.rmV thead th:first-child{width:1%;white-space:nowrap}.rmV sup{font-size:10px;font-weight:500;line-height:0;margin-left:2px;color:var(--ac)}.rmVa sup{color:inherit}
+.rmV table+table{table-layout:fixed;font-size:14.5px}.rmV table+table th:first-child,.rmV table+table td:empty{width:60px}.rmV table+table th:nth-child(2){width:40%}
+@media(max-width:374px){.rmV .rmVa,.rmV table,.rmV ol{font-size:14px}.rmV table+table{font-size:13.5px}.rmV table+table td:empty{width:54px}.rmV :is(th,td){padding:1px 4px}}
+.rmV h2,.rmV section>h2:first-child{margin:7px 0 1px;font-size:16px}.rmV ol{margin:0;padding:0;list-style:none;counter-reset:n;font-size:15.5px;line-height:1.3}.rmV ol li{display:inline;margin:0}.rmV ol li+li::before{content:" · ";color:var(--sua)}
+.rmV section:last-of-type{margin-top:7px;padding:4px 10px 5px;border:1px solid var(--alertaLn);border-radius:var(--rc);background:var(--alertaBg);color:var(--alertaInk)}.rmV section:last-of-type h2{margin-top:0;color:var(--alerta)}.rmV section:last-of-type sup{color:inherit}
 </style></head><body>
 <header><b class="so-m">Direto ao <em>Plantão</em><small id="quem"></small></b><button class="so-d" data-a="paleta" id="abrePal"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg>Buscar condição, sintoma ou escore<kbd>Ctrl K</kbd></button><button class="so-d" data-a="conta" id="ctTopo" hidden>Sincronizar</button><button data-a="rmModo" data-v="remocao" id="rmIr" aria-label="Trocar para o modo Remoção"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 6h12v11H2zM14 10h4l4 4v3h-8M8 8.5v5M5.5 11h5"/><circle cx="6.5" cy="18" r="2"/><circle cx="17.5" cy="18" r="2"/></svg><span>Remoção</span></button><button data-a="noite" id="noite">Noite</button><button class="apagar" data-a="apagar" id="apagar" hidden>Encerrar e apagar</button></header>
 <div id="abas" role="group" aria-label="Pacientes abertos" hidden><div id="abasL"></div><button id="novo" data-a="novaAba" aria-label="Abrir paciente novo">+</button></div>
@@ -6033,6 +6046,176 @@ const RASSG = [['Alvo comum: RASS de −1 a +1', 'sesapr'], ['Sedação profunda
 const VMG = [['FR de 12 a 16 (até 30 na acidose respiratória)', 'vm einVm'], ['PEEP a partir de 5 cmH2O', 'vm einVm'], ['Platô até 30 e pressão de distensão até 15 cmH2O', 'vm einVm'], ['SpO2 de 92% a 96%', 'vm einVm'], ['Lesão cerebral: PaO2 de 80 a 120 e PaCO2 de 35 a 45', 'vm']];
 const ISRG = [['Pré-oxigenar de 3 a 5 min com máscara com reservatório ou bolsa-valva', 'samu'], ['Cabeceira elevada. VNI para pré-oxigenar se PaO2/FiO2 < 150', 'sccm'], ['Hipnótico sempre junto do bloqueador', 'sccm'], ['MACOCHA de 3 ou mais: videolaringoscópio', 'vm'], ['Vasopressor pronto antes de induzir', ''], ['Confirmar com capnografia', 'samu']];
 
+// ===== VENTILAÇÃO BÁSICA: cartões só de leitura, sem tela =====
+// Duas versões do mesmo material: VENTB (completa, em Paciente grave) e VENTR (resumo, nos Cenários da remoção). Mudou um número aqui, confira o outro.
+// Linha: [texto, fontes]. Divergência: { t, f, o: [[texto, fontes]…] }, com o padrão do app em t. Sem t, o app não escolhe.
+const VTCONF = '30/12/2026';
+Object.assign(GF, {
+  incVni: ['InCor 2019', 'InCor HCFMUSP. Ventilação não invasiva na insuficiência cardíaca e no edema agudo de pulmão, ROTCRIT05, 2019', 'https://www.incor.usp.br/onadocs/FISIO/ROTCRIT05.pdf'],
+  vniFm: ['HC-FMUSP 2007', 'Schettino e cols., do HC-FMUSP e de outros serviços. Ventilação não invasiva, III Consenso Brasileiro de Ventilação Mecânica (Rev Bras Ter Intensiva 2007;19(2):246-257)', 'https://criticalcarescience.org/wp-content/uploads/sites/7/articles_xml/1982-4335-rbti-19-02-0245-00019/1982-4335-rbti-19-02-0245-00019.pdf'],
+  icr: ['ICr-HCFMUSP 2020', 'Instituto da Criança HCFMUSP, HU-USP e HC-FMRP. Criança com covid-19, suporte respiratório (Clinics 2020;75:e2353)', 'https://doi.org/10.6061/clinics/2020/e2353'],
+  icrA: ['ICr-HCFMUSP 2020', 'HC-FMRP e Instituto da Criança HCFMUSP. Protocolo pediátrico de covid-19 (Clinics 2020;75:e1894)', 'https://doi.org/10.6061/clinics/2020/e1894'],
+  incPed: ['InCor 2022', 'InCor HCFMUSP. Insuficiência respiratória aguda em pediatria, POP UCE 005, 2022', 'https://www.incor.usp.br/onadocs/_UCE/POP%20UCE%20005%20-%20Abordagem%20da%20insuficiencia%20respiratoria%20aguda%20em%20pediatria%20(1).pdf'],
+  amib24: ['AMIB/SBPT 2024', 'AMIB/SBPT. Orientações práticas em ventilação mecânica, documento completo, 2024', 'https://d1xe7tfg0uwul9.cloudfront.net/amib-portal/wp-content/uploads/2024/09/12100249/Orientacoes-Praticas-de-Ventilacao-Mecanica-Interativo-SET-11-1.pdf'],
+  amib13: ['AMIB/SBPT 2013', 'AMIB/SBPT. Recomendações brasileiras de ventilação mecânica 2013, parte I', 'https://pmc.ncbi.nlm.nih.gov/articles/PMC4103936'],
+  amib13b: ['AMIB/SBPT 2013', 'AMIB/SBPT. Recomendações brasileiras de ventilação mecânica 2013, parte II', 'https://pmc.ncbi.nlm.nih.gov/articles/PMC4188459'],
+  ufmgVni: ['HC-UFMG 2019', 'HC-UFMG/EBSERH. Ventilação mecânica não invasiva, PR 056 v3, 2019', 'https://www.gov.br/ebserh/pt-br/hospitais-universitarios/regiao-sudeste/hc-ufmg/saude/protocolos-assistenciais-hc-ufmg-ebserh/PR_056_Ventilacao_mecanica_nao_invasiva_V03.pdf'],
+  btsNiv: ['BTS/ICS 2016', 'BTS/ICS. Insuficiência respiratória hipercápnica aguda no adulto, 2016 (Thorax 2016;71(Suppl 2):ii1-ii35)', 'https://thorax.bmj.com/content/71/Suppl_2/ii1'],
+  nhsVni: ['NHS Borders e Norfolk', 'NHS Borders, Acute Non-Invasive Ventilation, 2016. O hospital de Norfolk e Norwich usa o mesmo número (CA4051 v7)', 'https://www.rightdecisions.scot.nhs.uk/media/1692/bgh-niv-guidelines-2017-v1.pdf'],
+  slcp: ['Pneumologia do Sri Lanka 2016', 'Sri Lanka College of Pulmonologists. NIV in acute hypercapnic respiratory failure, 2016 (acervo da OMS)', 'https://extranet.who.int/ncdccs/Data/LKA_D1_NIV.pdf'],
+  sbpVni: ['SBP/AMIB', 'AMIB, no site da SBP. Consenso de ventilação mecânica em pediatria: ventilação não invasiva', 'https://www.sbp.com.br/fileadmin/user_upload/2015/02/CONSENSO-VENTILACAO-PULMONAR-MECANICA-EM-PEDIATRIA-VNIPP.pdf'],
+  uftmNeo: ['HC-UFTM 2026', 'HC-UFTM/EBSERH. Ventilação não invasiva no recém-nascido, POP UMULTI.040 v4, 2026', 'https://www.gov.br/hubrasil/pt-br/hospitais-universitarios/regiao-sudeste/hc-uftm/documentos/procedimentos-e-rotinas-operacionais-padrao/pops/pop-hc-uftm-umulti-040-utilizacao-da-ventilacao-nao-invasiva-nos-neonatos-internados-versao-4.pdf'],
+  bvaAmib: ['AMIB 2008', 'Piva e cols. (PUCRS e HCPA), consenso da AMIB. Ventilação mecânica na bronquiolite viral aguda, 2008', 'https://www.sbp.com.br/fileadmin/user_upload/2015/02/VM_na_BVA_Consenso_AMIB-jpiva2008.pdf'],
+  palicc: ['PALICC-2 2023', 'PALICC-2. SDRA na criança, 2023 (Pediatr Crit Care Med)', 'https://doi.org/10.1097/PCC.0000000000003147'],
+  ufgdSd: ['HU-UFGD 2025', 'HU-UFGD/EBSERH. Ventilação mecânica invasiva na SDRA pediátrica, POP.UMULTI.074, 2025', 'https://www.gov.br/hubrasil/pt-br/hospitais-universitarios/regiao-centro-oeste/hu-ufgd/acesso-a-informacao/pops-protocolos-e-processos'],
+});
+const VTFM = ['adt26', 'incVni', 'vniFm', 'icr', 'icrA', 'incPed']; // FMUSP/HC-FMUSP: é o padrão do app quando as fontes divergem
+
+const VENTB = { id: 'gVent', rota: 'ventilacao', ver: '2026-12-30.1', nome: 'Ventilação básica: BiPAP e ventilador', sub: 'Adulto e criança, só leitura', conduta: '', alarme: [], perg: [],
+  sin: 'bipap, cpap, vni, vmni, ventilacao nao invasiva, ventilacao mecanica, ventilador, respirador, parametros do ventilador, ipap, epap, peep, mascara, bilevel, desconforto respiratorio, insuficiencia respiratoria, sdra',
+  av: [['Parâmetro inicial não substitui prescrição nem orientação da Central', ''],
+    ['Máscara do tamanho certo: da ponte do nariz ao queixo, sem apertar os olhos', 'incPed incVni vni'],
+    ['Não sedar em VNI sem via aérea protegida', 'adt26 btsNiv'],
+    ['Criança: a máscara distende o estômago. Risco de vômito e aspiração', 'incPed samu'],
+    ['Criança com bradicardia: sinal grave de hipóxia. Ventilar e oxigenar na hora', 'samu']],
+  // [grupo, título, linhas]
+  b: [
+    ['ad', 'VNI: começar', [
+      ['Cabeceira de 30 a 45°. Explicar, ligar o fluxo e então acoplar a máscara', 'vni'],
+      ['Máscara oronasal primeiro. A nasal vaza mais; a facial total vaza menos e aceita pressão maior', 'incVni'],
+      ['Sem vazamento para os olhos, pele protegida e sem apertar demais', 'incVni btsNiv'],
+      ['Pressões: cada cenário tem as suas, abaixo. Suporte é a IPAP menos a EPAP', 'amib24'],
+      { t: 'SpO2 de 92 a 96%', f: 'vm einVm', o: [['93 a 97% no transporte', 'samu']] },
+      ['Retentor crônico de CO2: SpO2 de 88 a 92%', 'btsNiv bts amib24'],
+      { o: [['12 por minuto', 'nhsVni'], ['16 a 20 por minuto', 'slcp']], q: 'Frequência de backup' },
+      ['CO2 alto: acertar a pressão antes de subir o oxigênio', 'btsNiv'],
+      ['Reavaliar de 30 min a 2 h, com gasometria antes e depois de 1 a 2 h', 'vni ufmgVni amib24']]],
+    ['ad', 'VNI: não usar', [
+      ['Parada, via aérea sem proteção, instabilidade grave ou face alterada', 'adt26'],
+      ['Necessidade de intubação de emergência', 'incVni ufmgVni'],
+      ['Com cautela: agitação, hipotensão leve, vômito que não para, hemorragia digestiva alta, pneumotórax sem dreno, cirurgia recente de via aérea ou digestiva alta, disfunção de vários órgãos ou isolada do VD', 'adt26'],
+      { t: 'Rebaixamento: contraindicação relativa', f: 'incVni', o: [['Não usar com Glasgow abaixo de 12', 'vniFm'], ['Absoluta abaixo de 8; relativa abaixo de 11 com CO2 alto', 'amib24']] }]],
+    ['ad', 'Ventilador: começar', [
+      ['Modo assistido-controlado, a volume ou a pressão', 'samu vm'],
+      { t: 'Volume corrente de 6 a 8 mL/kg do peso predito', f: 'vm amib13', o: [['Começar com 6, faixa de 5 a 8', 'samu']] },
+      ['Frequência de 12 a 16 por minuto', 'vm samu amib13'],
+      { t: 'PEEP a partir de 5 cmH2O', f: 'vm einVm', o: [['3 a 5', 'samu amib13']] },
+      ['FiO2 de 100% no começo e baixar até o alvo de SpO2', 'samu'],
+      ['I:E de 1:2 a 1:3 e fluxo de 40 a 60 L/min', 'samu'],
+      ['Platô até 30 e pressão de distensão até 15 cmH2O', 'vm einVm'],
+      ['Alarme de pressão em 40 cmH2O, com alarmes de desconexão e apneia ligados', 'samu'],
+      ['Transporte: oxigênio para 3 vezes o tempo previsto', 'samu']]],
+    ['ad', 'DPOC', [
+      ['BiPAP se o pH for até 7,35 com CO2 alto', 'amib24 btsNiv'],
+      { t: 'EPAP perto de 6; IPAP até dar 6 a 8 mL/kg e frequência abaixo de 30', f: 'vniFm', o: [['IPAP 13 e EPAP 5', 'vni'], ['IPAP 15, subindo para 20 a 30 em 10 a 30 min; EPAP mínimo de 3', 'btsNiv']] },
+      ['SpO2 de 88 a 92%', 'btsNiv bts amib24'],
+      ['Sonolento pelo CO2: pode tentar, com tudo pronto para intubar. Tem de melhorar em 1 a 2 h', 'ufmgVni'],
+      { t: 'No ventilador: 6 mL/kg, 8 a 12 por minuto, expiração longa (I:E de 1:3 ou mais) e platô abaixo de 30', f: 'amib13', o: [['10 a 15 por minuto', 'btsNiv']] }]],
+    ['ad', 'Edema agudo de pulmão', [
+      { t: 'VNI se a SpO2 for menor que 90%', f: 'adt26', o: [['SpO2 até 92%, ou frequência acima de 25 a 30', 'incVni']] },
+      { t: 'PEEP de 5 a 10 e pressão de suporte de 7 a 18 cmH2O, para 4 a 7 mL/kg', f: 'adt26', o: [['CPAP de pelo menos 10', 'vniFm'], ['EPAP de 5 a 10 com IPAP até 15, ou CPAP de 5 a 10', 'ufmgVni vni amib24']] },
+      ['Congestão sem desconforto: CPAP. Com desconforto: BiPAP', 'incVni'],
+      ['Sentado, com as pernas pendentes', 'adt26']]],
+    ['ad', 'Pneumonia e SDRA', [
+      ['VNI pode ser tentada na pneumonia grave e na SDRA leve, com melhora em 30 min a 2 h. Não atrasar o tubo', 'ufmgVni vni'],
+      { t: 'PEEP de pelo menos 8 cmH2O na VNI', f: 'vniFm', o: [['EPAP 6 e IPAP de 10 a 12', 'amib24']] },
+      { t: 'Evitar VNI com PaO2/FiO2 abaixo de 140', f: 'ufmgVni vni', o: [['Não usar abaixo de 100', 'amib24']] },
+      ['No ventilador: 6 mL/kg (4 a 8), platô até 30, distensão até 15 e PEEP a partir de 5', 'vm'],
+      ['SpO2 de 92 a 96%', 'vm']]],
+    ['ad', 'Asma', [
+      { t: 'VNI só em caso selecionado, grave, junto do tratamento', f: 'vniFm', o: [['Pode na crise moderada e na acentuada', 'ufmgVni vni'], ['Não usar na crise com CO2 alto: intubar', 'btsNiv']] },
+      ['Sem melhora em até 2 h: tubo', 'vniFm ufmgVni vni'],
+      { t: 'No ventilador: 5 a 6 mL/kg, 8 a 12 por minuto e expiração longa', f: 'amib13', o: [['6 a 8 mL/kg', 'vm']] },
+      ['PEEP de 3 a 5, platô abaixo de 35, pico abaixo de 50 e auto-PEEP abaixo de 15', 'amib13'],
+      ['SpO2 acima de 92%', 'amib13']]],
+    ['ad', 'Rebaixamento de consciência', [
+      ['Sem proteção de via aérea: VNI contraindicada', 'adt26'],
+      ['Glasgow até 8: intubar', 'vm'],
+      ['Exceção: DPOC sonolento pelo CO2', 'ufmgVni vni'],
+      ['Pulmão normal no ventilador: PEEP de 5 a 8', 'vm'],
+      { t: 'Lesão cerebral: PaO2 de 80 a 120 e PaCO2 de 35 a 45', f: 'vm', o: [['PaCO2 de 35 a 40', 'amib13b']] }]],
+    ['pd', 'VNI: começar', [
+      ['IPAP de 8 a 12 e EPAP de 4 a 6', 'icr sbpVni'],
+      ['Subir aos poucos, até o alvo de SpO2: IPAP de 2 em 2 e EPAP de 1 em 1', 'icr'],
+      { t: 'SpO2 a partir de 92%', f: 'icr', o: [['94 a 99%', 'samu']] },
+      { q: 'Frequência de backup', o: [['8 a 12 por minuto, com I:E de 1:3', 'sbpVni'], ['20 a 30 por minuto na bronquiolite', 'bvaAmib']] },
+      ['Máscara nasal serve para a maioria. Capacete: de 1 mês a 5 anos', 'sbpVni'],
+      ['Bebê com bronquiolite: pronga ou máscara nasal', 'bvaAmib'],
+      { t: 'Decidir em 30 a 90 min: seguir ou intubar', f: 'icr', o: [['Observar por até 2 h', 'sbpVni'], ['Se piorar em até 6 h, tubo', 'palicc']] }]],
+    ['pd', 'VNI no recém-nascido', [
+      ['Pronga nasal do tamanho da narina: sem forçar e sem folga. Alternar com máscara nasal', 'uftmNeo'],
+      ['CPAP ou PEEP de 5 a 7 cmH2O', 'uftmNeo sbpVni'],
+      { t: 'Dois níveis: IPAP abaixo de 16 e EPAP de 4 a 6', f: 'sbpVni', o: [['PEEP de 5 a 7 e pico pelo tórax que expande', 'uftmNeo']] },
+      ['Frequência de 20 a 30 por minuto e tempo inspiratório de 0,4 a 0,5 s', 'uftmNeo'],
+      ['Se a FC cair, o mais importante é ventilar direito', 'samu']]],
+    ['pd', 'Ventilador: por idade', [
+      ['Até 1 ano: 20 a 30 por minuto', 'samu'],
+      ['Criança maior: 16 a 20 por minuto', 'samu'],
+      ['Volume corrente de 6 a 8 mL/kg do peso predito', 'icr samu palicc'],
+      { t: 'PEEP com pulmão doente: perto de 8 até a idade pré-escolar e de 10 acima de 6 anos', f: 'icr', o: [['3 a 5, ou mais se houver doença pulmonar', 'samu'], ['Na SDRA: 6 a 8 até 2 anos e 8 a 10 depois', 'ufgdSd']] },
+      ['Tempo inspiratório de 0,5 a 1 s e pico de 20 a 30 cmH2O, o menor que expanda o tórax', 'samu'],
+      { t: 'Distensão até 15 e platô abaixo de 30 cmH2O', f: 'icr', o: [['Platô até 28', 'palicc ufgdSd'], ['Platô até 25 até os 2 anos', 'ufgdSd']] },
+      ['FiO2 de 100% no começo e baixar pela SpO2', 'samu'], ['Ficar abaixo de 60% de FiO2', 'icr']]],
+    ['pd', 'Frequência normal da idade', [
+      ['Para comparar. Não é ajuste do ventilador', ''],
+      ['Menor de 1 ano: 30 a 60', 'samu'], ['1 a 3 anos: 24 a 40', 'samu'], ['4 a 5 anos: 22 a 34', 'samu'], ['6 a 12 anos: 18 a 30', 'samu'], ['13 a 18 anos: 12 a 16', 'samu']]],
+    ['pd', 'Bronquiolite', [
+      ['CPAP de 5 a 12 por pronga nasal, sobretudo abaixo de 3 meses', 'bvaAmib'],
+      { t: 'BiPAP: IPAP de 8 a 12, subindo aos poucos', f: 'icr sbpVni', o: [['IPAP de 12 a 18', 'bvaAmib']] },
+      { t: 'No ventilador: frequência baixa, I:E de 1:3 a 1:4 e a menor PEEP possível', f: 'icr', o: [['16 a 24 por minuto, tempo inspiratório de 0,7 a 0,9 s, PEEP de 4 a 6 e pico de 25 a 32', 'bvaAmib']] }]],
+    ['pd', 'Asma e chiado', [
+      ['VNI sem melhora em 1 a 2 h: tubo', 'icrA'],
+      ['No ventilador: frequência baixa, I:E de 1:3 a 1:4 e a menor PEEP possível', 'icr icrA']]],
+    ['pd', 'Pneumonia e SDRA', [
+      { t: 'Volume corrente de 4 a 6 mL/kg, modo a pressão', f: 'icr', o: [['6 a 8, ou 4 a 6 se precisar', 'palicc ufgdSd']] },
+      { t: 'PEEP perto de 10, até 12', f: 'icr', o: [['6 a 8 até 2 anos e 8 a 10 depois', 'ufgdSd']] },
+      { t: 'SpO2 de 93 a 96%', f: 'icr', o: [['92 a 97%; com PEEP acima de 10, de 88 a 92%', 'ufgdSd'], ['92 a 97% no leve e no moderado', 'palicc']] },
+      ['CO2 alto tolerado com pH acima de 7,20', 'icr palicc']]],
+    ['pd', 'Cardiopatia cianótica', [['Alvo de SpO2: a de base da criança, se for conhecida, e o estado clínico', 'samu']]],
+    ['pd', 'Rebaixamento de consciência', [
+      ['Respiração lenta, esforço que diminui e ausculta fraca: falência. Ventilar já', 'incPed'],
+      ['Bolsa-máscara: 1 ventilação a cada 3 s, cada uma em 1 s, só até ver o tórax subir', 'incPed'],
+      ['Ventilar forte demais causa pneumotórax e enche o estômago', 'samu']]],
+  ],
+  pior: ['Piorou: checar nesta ordem', [
+    ['Máscara: tamanho, posição e vazamento, que é das causas mais comuns de falha', 'btsNiv'],
+    ['Circuito: desconexão, vazamento e saída do ar exalado aberta', 'samu btsNiv'],
+    ['Oxigênio: fonte, válvula e quanto resta', 'samu'],
+    ['Secreção: aspirar. No intubado, ver também dobra e mordida do tubo', 'samu'],
+    ['Tórax não sobe na VNI: subir a IPAP. Aparelho não dispara: tirar o vazamento e ajustar a sensibilidade', 'btsNiv'],
+    ['Abdome distendido que atrapalha a ventilação: sonda gástrica', 'samu'],
+    ['Intubado: DOPE. Deslocou, obstruiu, pneumotórax, equipamento', 'samu incPed']]],
+  falha: ['VNI falhou: parar e chamar ajuda', [
+    ['Rebaixou, agitou ou não melhorou a consciência em 30 min', 'ufmgVni incVni'],
+    ['Frequência de 35 ou mais no adulto, ou esforço aumentando', 'ufmgVni'],
+    ['FiO2 acima de 60% para manter a SpO2', 'vniFm ufmgVni'],
+    ['pH caindo ou CO2 subindo', 'ufmgVni'],
+    ['Choque, isquemia ou arritmia ventricular', 'incVni'],
+    ['Vômito, distensão, secreção que não sai ou máscara não tolerada', 'incVni ufmgVni'],
+    ['Sem melhora no prazo: até 2 h no adulto; 30 a 90 min na criança', 'vniFm icr'],
+    ['Criança com frequência cardíaca caindo. FC até 60 com má perfusão, já ventilando bem: RCP', 'samu'],
+    ['O que fazer: parar a VNI, chamar ajuda, ventilar com bolsa-máscara a 100% e preparar a intubação. Não insistir', 'incVni ufmgVni samu']]],
+  falta: ['Frequência de backup da VNI: nenhum número em fonte da FMUSP. No adulto, nem em fonte brasileira', 'IPAP e EPAP na asma do adulto e da criança', 'Limite de vazamento em L/min', 'Pressões da VNI no edema agudo de pulmão da criança', 'Ventilador com tubo no recém-nascido', 'Frequência e tempo inspiratório do ventilador em faixas de idade mais finas que bebê e criança', 'Tamanho de máscara por idade ou peso'],
+  chk: [['f', 'Fontes conferidas'], ['d', 'Parâmetros e alvos conferidos'], ['a', 'Avisos e sinais de falha conferidos']] };
+// Todas as fontes citadas num pedaço do cartão
+const vtIds = x => !x || typeof x === 'string' ? [] : Array.isArray(x) ? x.length === 2 && x.every(y => typeof y === 'string') ? gfIds(x[1]) : x.flatMap(vtIds) : [...gfIds(x.f), ...x.o.flatMap(vtIds)], vtTodas = c => [...new Set(vtIds([c.av, (c.vni || []).map(x => x.slice(1)), c.tab, c.b, c.pior, c.falha]))];
+VENTB.conduta = JSON.stringify([VENTB.av, VENTB.b, VENTB.pior, VENTB.falha]); // entra na conferência da validação: mudou o texto, volta a "revisar"
+TUDOG.push(VENTB);
+
+// Resumo para a ambulância. vni: [quem, pressões, fontes]. tab: [parâmetro, adulto, criança]. O * marca fontes que divergem: o número é o padrão do app
+const VENTR = { id: 'rmVent', ver: '2026-12-30.1', so: 1, nome: 'Ventilação básica', sub: 'Só leitura, adulto e criança', al: 1,
+  av: [['Não substitui prescrição nem a Central', ''], ['Máscara do tamanho certo, sem vazar', 'incPed'], ['Não sedar em VNI sem via aérea protegida', 'adt26'], ['Criança: estômago distende e pode aspirar', 'incPed'], ['Criança com FC caindo: hipóxia grave', 'samu']],
+  vni: [['EAP', 'EPAP 5 a 10, suporte 7 a 18*', 'adt26'], ['DPOC', 'EPAP 6, IPAP para 6 a 8 mL/kg*', 'vniFm'], ['Criança', 'IPAP 8 a 12, EPAP 4 a 6', 'icr sbpVni']],
+  tab: [
+    ['SpO2', [['92 a 96%*', 'vm'], ['DPOC: 88 a 92%', 'btsNiv']], [['92% ou mais*', 'icr'], ['Cianótica: basal', 'samu']]],
+    ['Volume', [['6 mL/kg predito', 'samu']], [['6 a 8 mL/kg predito', 'icr']]],
+    ['FR', [['12 a 16', 'vm']], [['Bebê: 20 a 30', 'samu'], ['Maior: 16 a 20', 'samu']]],
+    ['PEEP', [['5*', 'vm']], [['3 a 5', 'samu'], ['Pulmão doente 8*', 'icr'], ['se > 6 anos: 10*', 'icr']]],
+    ['FiO2', [['100% e baixar', 'samu']], [['100% e baixar', 'samu']]]],
+  b: [['Piorou: checar', [['Máscara', 'btsNiv'], ['Vazamento', 'btsNiv'], ['Circuito', 'samu'], ['Oxigênio', 'samu'], ['Secreção', 'samu'], ['Tubo: DOPE', 'samu']]],
+    ['VNI falhou: parar e chamar ajuda', [['SpO2 não melhora', 'incVni'], ['Rebaixou ou agitou', 'incVni'], ['FR ou esforço subindo', 'ufmgVni'], ['Choque ou arritmia', 'incVni'], ['Vômito ou secreção', 'incVni'], ['FC caindo na criança', 'samu']]]],
+  nao: [], lk: [['c:rmSat', 'Queda de saturação'], ['c:rmIntub', 'Paciente intubado']] };
+
 // ===== TELAS DO PACIENTE GRAVE =====
 // P.gv: valores digitados nas calculadoras. P.cron: cronômetro e horário das medidas. U.gs: escolhas da tela. Tudo por aba.
 const gsNovo = () => ({ vaso: '', seda: '', modo: 'dose', eletro: 'kbaixo', via: '', ecg: '', sint: '', risco: '', tempo: '', cron: '', tors: '' });
@@ -6063,7 +6246,7 @@ const pesoG2 = extra => `<div class="g2">${inp('peso', 'Peso (kg)', dec)}${inp('
 // ---------- tela inicial ----------
 const vGraveIni = () => `<h1>Paciente grave</h1><p class="sua">Só adulto. Toque na síndrome ou na conta.</p>${cronBloco()}<h2>Atendimento</h2>${cartoesG(GRAVES)}
 <h2>Já têm ficha</h2><div class="row acoes">${[['ficha:sepse', 'Sepse'], ['ficha:anafilaxia', 'Anafilaxia'], ['ficha:avc', 'AVC'], ['ficha:dorToracica', 'Dor torácica'], ['ficha:asma', 'Asma']].map(x => irG(x)).join('')}</div>
-<h2>Calculadoras</h2>${cartoesG(GCALC)}${AVISO}`;
+<h2>Calculadoras</h2>${cartoesG(GCALC)}<h2>Leitura rápida</h2>${cartoesG([VENTB])}${AVISO}`;
 
 // ---------- síndrome ----------
 function medG(g, m, i) { const t = P.cron.m[`${g.id}:${m.k}`], c = P.cron; return `<li class="med ${t ? 'ok' : ''}"><button data-a="gvMed" data-v="${g.id}:${m.k}" aria-pressed="${!!t}"><i aria-hidden="true">${t ? '' : i + 1}</i><span class="medT"><b>${esc(m.t)}</b> ${tagG(m.f)}${m.x ? `<span class="mais">${esc(m.x)} ${tagG('')}</span>` : ''}</span><b class="alvo ${m.af ? '' : 'app'}" data-m="${m.a}">${t ? `feito ${horaTxt(t)}${c.t0 && t >= c.t0 ? `, ${Math.floor((t - c.t0) / 60000)} min` : ''}` : `até ${m.a >= 60 ? `${m.a / 60} h` : `${m.a} min`}`}</b></button>${m.l ? irG(m.l, 'btn lk') : ''}</li>`; }
@@ -6160,7 +6343,16 @@ function gasoRes() { const r = gasometria(P.gv, U.gs.cron); if (r.falta) return 
 // ---------- moldura das calculadoras e rota ----------
 const CORPO = { vaso: () => vBomba('vaso'), seda: () => vBomba('seda'), intub: vIntub, eletro: vEletro, gaso: vGaso };
 const vCalcG = c => `<div class="cab"><a class="btn lk" href="#grave">Todo o paciente grave</a><h1>${esc(c.nome)}</h1><p class="sua">${esc(c.sub)}. Só adulto.</p><p id="selo">${selo(c)}</p></div>${P.cron.t0 ? cronBloco() : ''}${duas(...CORPO[c.rota](), `<h2>Fontes</h2>${fonteG(c.f)}<h2>Validação</h2><div id="val">${valHtml(c)}</div>${AVISO}`)}`;
-function vGrave(id) { const g = GRAVES.find(x => x.rota === id), c = GCALC.find(x => x.rota === id); return g ? vSind(g) : c ? vCalcG(c) : vGraveIni(); }
+// ---------- ventilação básica: só leitura ----------
+const vtO = (o, q) => `${q ? `${esc(q)}: ` : ''}${o.map(([t, f]) => `${esc(t)} ${tagG(f)}`).join('; ')}`;
+const vtLi = l => Array.isArray(l) ? `<li>${itemG(l)}</li>` : l.t ? `<li>${itemG([l.t, l.f])}<span class="vtO">Outra fonte: ${vtO(l.o)}</span><small class="vtV">Divergem. ${gfIds(l.f).some(i => VTFM.includes(i)) ? 'Padrão do app: FMUSP' : 'Sem número da FMUSP'}, a validar pelo Nicolas</small></li>` : `<li>${vtO(l.o, l.q)}<small class="vtV">Divergem e não há número da FMUSP. O app não escolhe; a validar pelo Nicolas</small></li>`;
+const vtFontes = c => fonteG(vtTodas(c).join(' ')).replace(/Fontes lidas em [^;]+;/, `Fontes lidas até ${VTCONF};`);
+const vtAb = new Set(); document.addEventListener('toggle', e => { const k = (e.target.dataset || {}).vt; if (k) vtAb[e.target.open ? 'add' : 'delete'](k); }, true); // o que estava aberto continua aberto quando a tela é refeita
+const vtDet = c => g => c.b.filter(x => x[0] === g).map(([, t, l]) => `<details class="vt" data-vt="${g} ${esc(t)}" ${vtAb.has(`${g} ${t}`) ? 'open' : ''}><summary>${esc(t)}</summary><ul>${l.map(vtLi).join('')}</ul></details>`).join('');
+function vVent(c) { const det = vtDet(c); return `<div class="cab"><a class="btn lk" href="#grave">Todo o paciente grave</a><h1>${esc(c.nome)}</h1><p class="sua">${esc(c.sub)}. Não gera conduta, não calcula dose e não entra no prontuário nem na receita.</p><p id="selo">${selo(c)}</p></div>${duas(`<section class="alarmeLista"><h2>Antes de ligar</h2><ul>${c.av.map(l => `<li>${l[1] ? itemG(l) : esc(l[0])}</li>`).join('')}</ul></section><h2>Adulto</h2>${det('ad')}<h2>Criança</h2>${det('pd')}`,
+  `<h2>${esc(c.pior[0])}</h2><ol class="vtP">${c.pior[1].map(vtLi).join('')}</ol><section class="alarmeLista"><h2>${esc(c.falha[0])}</h2>${listaG(c.falha[1])}</section>`,
+  `<h2>Sem fonte: ficou de fora</h2><ul>${c.falta.map(x => `<li>${esc(x)}</li>`).join('')}</ul><h2>Ver também</h2><div class="row acoes">${irG(['intub', 'Volume corrente pela altura, adulto'])}</div><h2>Fontes</h2>${vtFontes(c)}<h2>Validação</h2><div id="val">${valHtml(c)}</div>${AVISO}`)}`; }
+function vGrave(id) { const g = GRAVES.find(x => x.rota === id), c = GCALC.find(x => x.rota === id); return g ? vSind(g) : c ? vCalcG(c) : id === VENTB.rota ? vVent(VENTB) : vGraveIni(); }
 // Refaz só o resultado, sem mexer no campo em que se digita
 function gvRefaz() { const e = $('#gvRes'), id = rota()[1]; if (!e || rota()[0] !== 'grave') return; const g = GRAVES.find(x => x.rota === id); e.innerHTML = g ? drogasG(g) : { vaso: () => bombaRes(VASOG.find(d => d.id === U.gs.vaso)), seda: () => bombaRes(drogaG(U.gs.seda)), intub: intubRes, eletro: eletroRes, gaso: gasoRes }[id](); altura(); }
 // Mexer aqui não envelhece os textos já gerados do paciente
@@ -7497,9 +7689,10 @@ const RMCART = [
     ['Dor e sedação', [['O estímulo dói: analgesia antes, com morfina 2 a 4 mg IV, ou fentanila em bomba, a critério médico', 'adt26'], ['Sedação leve só se a analgesia não bastar', 'adt26']]],
     ['Ajuste do aparelho', [['Modo fixo ou de demanda', 'adt26'], ['Frequência: começar com 70 por minuto', 'adt26'], ['Corrente: começar com 30 mA e subir aos poucos até capturar', 'adt26']]],
     ['Está capturando?', [['Captura elétrica: cada espícula é seguida de um QRS', 'adt26'], ['Captura mecânica: além disso, o pulso femoral bate na frequência programada', 'adt26'], ['Só a captura mecânica garante débito. Conferir o pulso, não só o monitor', '']]]], nao: [['Confiar no monitor sem palpar o pulso femoral', 'adt26'], ['Deixar o transcutâneo como tratamento final: é ponte', 'adt26']], lk: [['c:rmArr', 'Arritmia instável']] },
+  VENTR,
 ];
-RMCART.forEach(c => { c.ver = c.ver || RMVER; c.conduta = JSON.stringify([c.b, c.nao]); c.chk = [['f', 'Fontes conferidas'], ['d', 'Doses e cargas conferidas'], ['a', 'Sequência conferida']]; });
-const rmFontesC = c => [...new Set([...c.b.flatMap(x => x[1]).flatMap(l => Array.isArray(l) ? gfIds(l[1]) : l.b ? (d => [...d.ad, ...d.pd].flatMap(r => gfIds(r.f)))(RMBOL.find(x => x.id === l.b)) : []), ...c.nao.flatMap(x => gfIds(x[1]))])];
+RMCART.forEach(c => { c.ver = c.ver || RMVER; c.conduta = JSON.stringify([c.b, c.nao, ...(c.tab ? [c.av, c.vni, c.tab] : [])]); c.chk = [['f', 'Fontes conferidas'], ['d', 'Doses e cargas conferidas'], ['a', 'Sequência conferida']]; });
+const rmFontesC = c => c.tab ? vtTodas(c) : [...new Set([...c.b.flatMap(x => x[1]).flatMap(l => Array.isArray(l) ? gfIds(l[1]) : l.b ? (d => [...d.ad, ...d.pd].flatMap(r => gfIds(r.f)))(RMBOL.find(x => x.id === l.b)) : []), ...c.nao.flatMap(x => gfIds(x[1]))])];
 
 // ===== MODO REMOÇÃO: dados, contas e textos, sem tela =====
 // Remoção: { id, t0: criada em, e: última edição, fim: encerrada em, edi: [reaberta em], h: { base, orig, saiu, dest, fim }, sv: sinais, inf: infusões, bol: bolus, int: intercorrências, fin: financeiro, ... }
@@ -7872,8 +8065,17 @@ const rmCenT = () => `<div class="cab"><h1>Cenários</h1><p class="sua">Consulta
 const rmPorKg = (r, a, b, un, nome) => { const w = num(r.peso), tr = rmTrava(r, 1); return `<div class="lin"><span>${nome}<small>${rmFx(a, b, n3)} ${un}/kg</small></span><b>${tr ? '<small>informe e confira o peso</small>' : `${rmFx(a * w, b * w, rmQ)} ${un}`}</b></div>`; };
 function rmLinCart(l, r) { if (Array.isArray(l)) return `<li>${itemG(l)}</li>`; if (l.j) return `<li>${rmPorKg(r, l.j[0], l.j[l.j.length - 1], 'J', 'Choque')}</li>`; if (l.v) return `<li>${rmPorKg(r, l.v[0], l.v[1], 'mL', 'Cristaloide')}</li>`; if (l.d) return `<li>${rmPorKg(r, ...l.d)}</li>`;
   const b = RMBOL.find(x => x.id === l.b), t = rmPed(r) ? b.pd : b.ad, ok = rmLinhasB(b, r); return l.n.map(i => t[i]).filter(x => ok.includes(x)).map(x => { const q = rmDoseB(b, x, r); return `<li><div class="lin"><span>${esc(b.nome)}: ${esc(x.i.toLowerCase())} ${tagG(x.f)}<small>${esc(x.via)}${x.kg ? `; ${rmFx(...x.kg, n3)} ${b.un}/kg` : ''}${x.teto ? `; teto ${n3(x.teto)} ${b.un}` : ''}${x.pr ? `; ${esc(x.pr)}` : ''}</small></span><b>${q.trava ? `<small>${esc(q.trava.t)}</small>` : `${q.mg}<br><em>${q.ml}</em>`}</b></div></li>`; }).join(''); }
-function rmCartT(r, id) { const c = RMCART.find(x => x.id === id); if (!c) return rmCenT(); const v = rmVer(r), ped = rmPed(v), pr = (c.b.flatMap(x => (!x[2] || x[2] === (ped ? 'pd' : 'ad')) ? x[1] : []).filter(l => l.b).map(l => l.b)), al = v.alSt === 'sim' ? [...new Set(pr)].flatMap(i => { const b = RMBOL.find(x => x.id === i); return rmAlertas(v, { alP: [], ...b, al: b.al || [], tetos: [], gest: '', kg: 0 }).filter(x => /^Alergia/.test(x[1])); }) : [];
-  return `<div class="cab"><a class="btn lk" href="#remocao-cenarios">Todos os cenários</a><h1>${esc(c.nome)}</h1><p class="sua">${esc(c.sub)}</p><p id="selo">${selo(c)}</p></div>${c.so ? avG([[1, 'Cartão só de leitura: não gera conduta, não calcula dose e não entra no prontuário nem na passagem. O que for feito você registra à parte.'], ...(ped ? [[2, 'Paciente pediátrico: este cartão é só de adulto.']] : [])]) : rmQual(r)}${avG(al.filter((x, i) => al.findIndex(y => y[1] === x[1]) === i))}${c.b.filter(x => !x[2] || x[2] === (ped ? 'pd' : 'ad')).map(([t, l], i) => `<section class="rmCt"><h2>${esc(t)}</h2><ol>${l.map(x => rmLinCart(x, v)).join('')}</ol></section>`).join('')}<section class="nao"><h2>Não fazer</h2>${listaG(c.nao)}</section><div class="row">${c.lk.map(([h, t]) => `<a class="btn" href="#remocao-${{ d: 'droga', b: 'bolus', c: 'cartao' }[h[0]]}-${h.slice(2)}">${esc(t)}</a>`).join('')}</div>${c.so || num(v.peso) ? '' : rmPesoHtml(r)}<details><summary>Fontes</summary>${rmFontes(rmFontesC(c))}<p class="sua">O que está marcado como conhecimento geral não tem fonte lida pelo app: confira ao validar.</p></details><details><summary>Validação</summary><div id="val">${valHtml(c)}</div></details>${RMAVISO()}`; }
+const rmCartLk = c => `<div class="row">${c.lk.map(([h, t]) => `<a class="btn" href="#remocao-${{ d: 'droga', b: 'bolus', c: 'cartao' }[h[0]]}-${h.slice(2)}">${esc(t)}</a>`).join('')}</div>`;
+const rmCartFim = (c, fontes) => `<details><summary>Fontes</summary>${fontes}<p class="sua">O que está marcado como conhecimento geral não tem fonte lida pelo app: confira ao validar.</p></details><details><summary>Validação</summary><div id="val">${valHtml(c)}</div></details>${RMAVISO()}`;
+// Ventilação: adulto e criança lado a lado, numa tela só, seja qual for o paciente da remoção
+function rmVentT(c) { const F = vtTodas(c), s = f => f ? `<sup>${gfIds(f).map(i => F.indexOf(i) + 1).join(',')}</sup>` : '', cel = l => l.map(([t, f]) => `<div>${esc(t)}${s(f)}</div>`).join('');
+  return `<div class="rmV"><div class="cab"><h1>${esc(c.nome)}</h1><p id="selo">${selo(c)}</p></div><ul class="rmVa">${c.av.map(l => `<li>${cel([l]).slice(5, -6)}</li>`).join('')}</ul>
+<table><thead><tr><th>BiPAP</th><th>cmH2O. Suporte: IPAP menos EPAP</th></tr></thead><tbody>${c.vni.map(([q, t, f]) => `<tr><th scope="row">${esc(q)}</th><td>${cel([[t, f]])}</td></tr>`).join('')}</tbody></table>
+<table><thead><tr><td></td><th>Adulto</th><th>Criança</th></tr></thead><tbody>${c.tab.map(([t, a, p]) => `<tr><th scope="row">${esc(t)}</th><td>${cel(a)}</td><td>${cel(p)}</td></tr>`).join('')}</tbody></table>
+${c.b.map(([t, l]) => `<section><h2>${esc(t)}</h2><ol>${l.map(([x, f]) => `<li>${esc(x)}${s(f)}</li>`).join('')}</ol></section>`).join('')}</div>
+<p class="sua">Fontes: ${F.map((i, k) => `${k + 1} ${esc(GF[i][0])}`).join('; ')}.</p><p class="sua">* As fontes divergem: vale o padrão do app, a validar pelo Nicolas. A versão completa, com as outras fontes e cada doença, está em Paciente grave, no modo Plantão.</p><p class="sua">Só leitura: não gera conduta, não calcula dose e não entra no prontuário nem na passagem.</p>${rmCartLk(c)}${rmCartFim(c, vtFontes(c))}`; }
+function rmCartT(r, id) { const c = RMCART.find(x => x.id === id); if (!c) return rmCenT(); if (c.tab) return rmVentT(c); const v = rmVer(r), ped = rmPed(v), pr = (c.b.flatMap(x => (!x[2] || x[2] === (ped ? 'pd' : 'ad')) ? x[1] : []).filter(l => l.b).map(l => l.b)), al = v.alSt === 'sim' ? [...new Set(pr)].flatMap(i => { const b = RMBOL.find(x => x.id === i); return rmAlertas(v, { alP: [], ...b, al: b.al || [], tetos: [], gest: '', kg: 0 }).filter(x => /^Alergia/.test(x[1])); }) : [];
+  return `<div class="cab"><a class="btn lk" href="#remocao-cenarios">Todos os cenários</a><h1>${esc(c.nome)}</h1><p class="sua">${esc(c.sub)}</p><p id="selo">${selo(c)}</p></div>${c.so ? avG([[1, 'Cartão só de leitura: não gera conduta, não calcula dose e não entra no prontuário nem na passagem. O que for feito você registra à parte.'], ...(ped ? [[2, 'Paciente pediátrico: este cartão é só de adulto.']] : [])]) : rmQual(r)}${avG(al.filter((x, i) => al.findIndex(y => y[1] === x[1]) === i))}${c.b.filter(x => !x[2] || x[2] === (ped ? 'pd' : 'ad')).map(([t, l], i) => `<section class="rmCt"><h2>${esc(t)}</h2><ol>${l.map(x => rmLinCart(x, v)).join('')}</ol></section>`).join('')}<section class="nao"><h2>Não fazer</h2>${listaG(c.nao)}</section>${rmCartLk(c)}${c.so || num(v.peso) ? '' : rmPesoHtml(r)}${rmCartFim(c, rmFontes(rmFontesC(c)))}`; }
 
 // Fechamento
 const rmAuto = (r, k) => k === 'An' ? [rmAnam(r), rmCtTxt(r)].filter(Boolean).join('\n\n') : k === 'Pass' ? rmPassagem(r) : k === 'Tur' ? rmTuTxt(rmTurno(rmLe(), rmTu()), rmTu(), rmAqui) : rmRelatorio(r, rmAqui(r.id));
@@ -8660,7 +8862,7 @@ if (/Mac/.test(navigator.platform)) $('#abrePal kbd').textContent = '⌘ K';
 DESK.addEventListener('change', () => { noite(); pintaNav(); topo(); });
 if (C.medico) MEDICO = { ...MEDICO, ...C.medico };
 // O sw.js novo assumiu com o app aberto: só avisa, no topo, longe de dose e de texto. Nada recarrega nem é redesenhado. Um toque fecha
-const VERSAO = '2f18c2e965';
+const VERSAO = '9dce085170';
 if (navigator.serviceWorker) navigator.serviceWorker.addEventListener('message', e => { if (!e.data || !e.data.versao) return; const a = document.createElement('div'); a.id = 'novaV'; a.setAttribute('role', 'status'); a.onclick = () => a.remove(); document.body.append(a); a.textContent = 'Nova versão carregada.' + (e.data.versao === VERSAO ? '' : ' Ela aparece quando você fechar e abrir o app.'); setTimeout(() => a.remove(), 10000); });
 addEventListener('hashchange', () => desenhar(1)); rmAbre(); siConta(); noite(); desenhar(1); faixa(); mostraAba(); ctTopo(); if (pend) salvar();
 
