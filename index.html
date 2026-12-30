@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="pt-BR"><head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-zr/WVURhpQHWIsp2RjzS8Eqk+rQql7Kzauw8p0IrIiE='; style-src 'unsafe-inline'; img-src 'self' data:; manifest-src 'self'; connect-src https://iuqydqrhcwqqtifggipk.supabase.co; worker-src 'self'; base-uri 'none'; form-action 'none'"><meta name="referrer" content="no-referrer"><title>Direto ao Plantão</title><link rel="icon" href="favicon.ico"><link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png"><link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png"><link rel="manifest" href="manifest.webmanifest">
+<html lang="pt-BR"><head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-VuZu8bIzOunzqXLGrV73An5A2MgyIFfX8cSig1TAWX0='; style-src 'unsafe-inline'; img-src 'self' data:; manifest-src 'self'; connect-src https://iuqydqrhcwqqtifggipk.supabase.co; worker-src 'self'; base-uri 'none'; form-action 'none'"><meta name="referrer" content="no-referrer"><title>Direto ao Plantão</title><link rel="icon" href="favicon.ico"><link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png"><link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png"><link rel="manifest" href="manifest.webmanifest">
 <meta name="claude:search" content="Direto ao Plantão: assistente de plantão médico em português. Busca fichas por queixa (Ctrl+K), mantém vários pacientes abertos em abas, monta anamnese, evolução e passagem de plantão com chips, calcula escores e doses por peso com a conta aberta, gera rascunho de receita ao lado da ficha e tem atendimento rápido do paciente grave com cronômetro e calculadoras de bomba, eletrólitos e gasometria. Gera atestado, declaração, pedido de exame, relatório de transferência, termo de recusa, seis tipos de encaminhamento e descrição de doze procedimentos. Tem diário de plantão por iniciais, com resumo copiável. Tema claro no computador e escuro no celular.">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#0b0f16"><meta name="application-name" content="Direto ao Plantão"><meta name="apple-mobile-web-app-title" content="Plantão"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes">
 <style>/* Só aparência: nenhuma regra clínica depende deste arquivo.
@@ -434,6 +434,109 @@ body[data-modo=escolha]{display:block}.rmEsc{grid-template-columns:1fr 1fr;max-w
 @media(max-width:374px){.rmV .rmVa,.rmV table,.rmV ol{font-size:14px}.rmV table+table{font-size:13.5px}.rmV table+table td:empty{width:54px}.rmV :is(th,td){padding:1px 4px}}
 .rmV h2,.rmV section>h2:first-child{margin:5px 0 1px;font-size:16px}.rmV ol{margin:0;padding:0;list-style:none;counter-reset:n;font-size:15.5px;line-height:1.25}.rmV ol li{display:inline;margin:0}.rmV ol li+li::before{content:" · ";color:var(--sua)}
 .rmV section:last-of-type{margin-top:5px;padding:3px 10px 4px;border:1px solid var(--alertaLn);border-radius:var(--rc);background:var(--alertaBg);color:var(--alertaInk)}.rmV section:last-of-type h2{margin-top:0;color:var(--alerta)}.rmV section:last-of-type sup{color:inherit}
+/* ===== CELULAR: escala densa e cartões de leitura rápida. Nada aqui vale a partir de 1080 px: o computador segue só o estilo.css =====
+   Texto 15 px, apoio 13 px, menu 12 px. Toque de 44 px (50 na remoção). Campo com 16 px: abaixo disso o iPhone dá zoom sozinho ao tocar. */
+@media(max-width:1079px){
+:root{--t:15px;--s:13px;--h1:22px;--h2:16px;--h3:14.5px;--num:20px;--alvo:44px;--px:13px;--py:9px;--r:14px;--rc:11px;--g:8px;--ic:20px;--pe:max(8px,calc(env(safe-area-inset-bottom,0px) - 12px));--baixo:calc(60px + var(--pe))}
+[data-modo=remocao]{--alvo:50px;--baixo:calc(64px + var(--pe));--s:13.5px}
+body{line-height:1.42}
+input,select,textarea,label>input,label>select,label>textarea{font-size:16px}
+
+/* topo, abas e menus */
+header{min-height:52px;padding:max(4px,env(safe-area-inset-top)) 14px 4px}
+header b,.marca{font-size:13.5px}header b small{font-size:13px}
+header button{position:relative;min-height:38px;min-width:46px;padding:0 11px;font-size:13.5px;border-color:var(--linha)}header button::after{content:"";position:absolute;inset:-4px 0}@media(max-width:374px){header button{padding:0 5px}}
+#novaV{padding:5px 14px;font-size:13.5px;line-height:1.25}
+.aba button{min-height:44px;padding:3px 11px}.aba b{font-size:14px}.aba small{font-size:13px}.aba .x{min-width:44px;font-size:19px}#novo{width:44px;height:44px;margin-bottom:0;font-size:21px}
+nav,#rmNav{left:12px;right:12px;bottom:var(--pe);padding:4px;border-radius:18px}
+nav a,#rmNav a{min-height:44px;border-radius:14px;font-size:12px;gap:1px;color:var(--sua)}nav a[aria-current],#rmNav a[aria-current]{color:var(--ac)}#rmNav a{min-height:48px}nav svg,#rmNav svg{width:20px;height:20px}
+#rmTopo{min-height:52px;padding:max(4px,env(safe-area-inset-top)) 14px 4px}#rmTopo b{font-size:15.5px}#rmTopo small{font-size:13px}#rmTopo button{position:relative;min-height:40px;min-width:44px;padding:0 12px;font-size:13.5px;border-color:var(--linha)}#rmTopo button::after{content:"";position:absolute;inset:-4px 0}
+
+/* página */
+#v{padding:14px 16px calc(var(--baixo) + 14px)}
+h1{margin-bottom:2px}h2{margin:20px 0 7px}h3{margin:14px 0 6px}p{margin-bottom:8px}ul{padding-left:17px}li{margin:4px 0}
+footer{margin-top:22px;padding-top:10px}
+.doca .btn,.barra .btn{min-height:46px}.doca,.barra{padding-top:12px}
+.busca{min-height:46px;border-radius:13px;margin:8px 0 2px;padding-left:42px;background-position:14px center;background-size:18px}
+.selo{font-size:13px;font-weight:550;padding:2px 8px}#selo{margin:6px 0}
+.av{padding-block:8px;margin:8px 0}.av::before{top:8px}
+textarea{min-height:72px}
+.sw i{font-size:16px}
+.item,.passo,.perg{padding:11px 13px}.item,.perg{margin:8px 0}
+.condV{padding:0 13px}.condV li{padding:9px 0}.condV span+span{margin-top:5px}
+.med>button:not(.btn){min-height:50px;padding:10px 12px}
+.mais,.dils small,.fo{font-size:13px}
+
+/* listas: uma superfície só, linhas finas, sem caixa dentro de caixa */
+.cards{gap:0;margin-top:10px;background:var(--card);border:1px solid var(--linha);border-radius:var(--r);box-shadow:var(--sombra);overflow:hidden}.cards:empty{display:none}
+.t-buscar #res,.t-mais .cards{grid-template-columns:1fr}
+.cards>a,.t-buscar #res>a,.t-mais .cards>a{grid-template-columns:1fr auto auto;justify-items:stretch;align-content:center;min-height:50px;padding:8px 12px 8px 13px;border:0;border-radius:0;box-shadow:none;background:none}
+.cards>a+a,.t-buscar #res>a+a,.t-mais .cards>a+a{border-top:1px solid var(--linha)}
+.cards:has(+.procC){border-bottom:0;border-radius:var(--r) var(--r) 0 0}.procC{margin-top:0;border-radius:0}.procC:not(:has(+.procC)){border-radius:0 0 var(--r) var(--r)}.procC:has(+.procC){border-radius:0}:not(.cards)+.procC{margin-top:10px;border-top-left-radius:var(--r);border-top-right-radius:var(--r)}
+.cards>a::after{content:"";grid-column:3;grid-row:1;width:7px;height:7px;border:solid var(--sua);border-width:1.5px 1.5px 0 0;transform:rotate(45deg);opacity:.7}
+.cards>a b,.t-buscar #res>a b{font-size:var(--t);font-weight:600}.cards .sua{margin-top:1px;text-wrap:pretty}.cards :focus-visible{outline-offset:-3px}
+.cards>:not(a){margin:0;padding:12px 13px}
+
+/* paciente grave no Início: quatro atalhos numa superfície, separados por linha */
+.grav{padding:0;margin-top:12px;overflow:hidden}.grav h2 a{min-height:44px;padding:0 13px;font-size:15px}
+.grav .row{gap:1px;margin:0;border-top:1px solid var(--alertaLn);background:var(--alertaLn)}.grav .btn{min-height:46px;padding:5px 10px;border:0;border-radius:0;box-shadow:none;background:linear-gradient(var(--alertaBg),var(--alertaBg)),var(--card);font-size:14px;font-weight:550;line-height:1.2}
+
+/* ficha: alarmes em coluna única, sem buraco entre linhas */
+.alarmeLista{margin-top:12px}.alarmeLista h2{padding:8px 13px;font-size:15px}.alarmeLista li{padding:8px 13px;font-weight:500}
+.t-ficha .alarmeLista ul{grid-template-columns:1fr;gap:6px;padding:10px 13px 11px}.t-ficha .alarmeLista li{line-height:1.35}.t-ficha .alarmeLista li::before{top:.47em;width:6px;height:6px}
+.t-ficha .alarmeLista :is(.m,.l){grid-column:auto}
+
+.cab{margin-bottom:8px}.cab .seg{margin-top:8px}.g2+label{margin-top:10px}.cab>.btn.lk,#v>.btn.lk:first-child{padding-left:0;margin:-6px 0 -4px}textarea{vertical-align:top}
+/* chip: 38 px à vista e 46 px de toque, sem encostar no vizinho */
+.chip:not(.tri){position:relative;min-width:44px;min-height:calc(var(--alvo) - 6px);padding-block:4px;font-size:14.5px}.chip:not(.tri)::after{content:"";position:absolute;inset:-4px 0}
+.dils .chip:not(.tri),.rmTipo .chip:not(.tri),.g2>.chip:not(.tri){min-height:var(--alvo)}
+.seg button{min-height:var(--alvo)}.g3>label{padding:7px 10px}.g3>label>input{min-height:34px;font-size:20px}
+/* achados ? + −: uma superfície só; o estado marcado pinta a linha */
+.chips:has(>.tri){gap:0;background:var(--card);border:1px solid var(--linha);border-radius:var(--r);overflow:hidden}.chips>.tri{min-height:calc(var(--alvo) + 4px);border:0;border-radius:0;background:none}.chips>.tri+.tri{border-top:1px solid var(--linha)}.chips>.tri:focus-visible{outline-offset:-3px}
+.chips:has(>.tri)+*{margin-top:8px}.chips>.tri[data-s=p]{background:var(--acBg)}.alarme .chips>.tri[data-s=p]{border-color:var(--alertaLn);background:var(--alertaBg)}
+.fo{font-weight:400;color:var(--sua)}
+/* remoção */
+#v:has(>.lr){padding-top:10px}
+.rmCe{gap:8px}.rmCe .btn{min-height:54px;padding:8px 14px}.rmCe b{font-size:15.5px}
+.rmCt li{padding:9px 13px;font-size:15px}.rmCard{min-height:56px;padding:10px 13px;margin:7px 0}
+.rmEsc .btn{min-height:104px}.rmEsc .btn b{font-size:22px}.rmEsc .btn small{font-size:14px}
+.rmFl .btn{min-height:84px;padding:12px 15px}.rmM{min-height:54px;padding:0 15px}.rmM.p{min-height:66px}
+.rmGr .btn,.rmReg .btn{min-height:52px}.rmSv input{font-size:24px;min-height:38px}.rmSv small{font-size:13px}.rmSug .chip:not(.tri){min-height:42px}.rmFa li{margin:0}.rmFa summary{min-height:44px}.rmT small{font-size:13px}.rmT button{min-height:50px}
+}
+
+/* ===== Cartão de leitura rápida (celular). O número é o protagonista; a fonte fica dentro da linha, a um toque ===== */
+.lr{font-size:14px;line-height:1.3}.lr .cab{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:4px 8px}.lr h1{font-size:19px;margin:0}.lr .cab p{margin:0}
+.lr section,.lrA{margin:8px 0 0;background:var(--card);border:1px solid var(--linha);border-radius:var(--r);overflow:hidden}
+#v .lr h2{margin:0}.lr h2{display:flex;align-items:baseline;justify-content:space-between;gap:8px;margin:0;padding:9px 13px 3px;font-size:14px;font-weight:650}.lr h2 small{font-size:13px;font-weight:400;color:var(--sua)}
+.lr summary{display:block;position:relative;min-height:44px;padding:6px 24px 7px 13px;color:var(--ink);font-weight:400}.lr summary::before{content:"";position:absolute;right:13px;top:14px;width:6px;height:6px;border:solid var(--sua);border-width:0 1.5px 1.5px 0;transform:rotate(45deg);opacity:.75}.lr details[open]>summary::before{content:"";transform:rotate(225deg);top:18px}
+.lr summary:focus-visible{outline-offset:-3px}.lr summary::-webkit-details-marker{display:none}
+.lrL{display:grid;gap:0 10px;align-items:baseline}.lr details+details .lrL::before{content:"";position:absolute;left:13px;right:13px;top:0;border-top:1px solid var(--linha)}
+.lrN>i{font-style:normal;font-size:13px;color:var(--sua);line-height:1.35}
+.lrV .lrL{grid-template-columns:54px 82px 1fr}.lrT .lrL,.lrH{grid-template-columns:54px 1fr 1fr}
+.lrL>b:first-child,.lrL>[role=rowheader]{font-weight:550;color:var(--sua);font-size:13.5px}
+.lrH{display:grid;gap:0 10px;padding:8px 24px 0 13px;font-size:13px;font-weight:650;color:var(--ink)}
+.lrX{display:block}.lrX i,.lrX small{font-style:normal;font-size:13px;color:var(--sua);font-weight:400}.lrX small{display:inline-block;white-space:nowrap}.lrX b{font-size:21px;font-weight:650;letter-spacing:-.01em;line-height:1.2;color:var(--ink);white-space:nowrap}
+.lrX.r i{display:block;line-height:1.25}.lrX.m{margin-top:1px}.lrX.m b{font-size:15px;font-weight:600}.lrX.t{grid-column:2/-1;margin-top:2px;font-size:14px;color:var(--ink)}
+.lrD{display:inline-block;width:6px;height:6px;margin-left:5px;border-radius:50%;background:var(--eletrico);vertical-align:.35em}
+.lrF{margin:0 13px 10px;padding:8px 10px;list-style:none;border-radius:9px;background:var(--sup);font-size:13px;line-height:1.35;color:var(--sua)}.lrF li{margin:0}.lrF li+li{margin-top:5px}.lrF b{font-weight:600;color:var(--ink)}
+.lrA{border-color:var(--alertaLn);background:var(--alertaBg)}.lrA ul:not(.lrF){margin:0;padding:0;list-style:none}.lrA ul:not(.lrF) li{position:relative;margin:0;padding-left:13px;line-height:1.4}.lrA ul:not(.lrF) li::before{content:"";position:absolute;left:0;top:.55em;width:5px;height:5px;border-radius:50%;background:var(--alerta)}
+.lrA h2{padding:0 0 3px;color:var(--alerta)}.lrQ{margin:0;padding:0;list-style:none;display:grid;grid-template-columns:repeat(3,auto);justify-content:space-between;gap:3px 10px}.lrQ li{margin:0}.lrA .lrQ{grid-template-columns:1fr 1fr!important}
+.lrP{border-color:var(--linha);background:var(--card)}.lrP h2{color:var(--ink)}.lrP ul.lrQ li{padding-left:0}.lrP ul.lrQ li::before{display:none}.lrP .lrQ{grid-template-columns:repeat(3,auto)!important}.lrG{margin:8px 2px 0;font-size:13px;color:var(--sua)}.lrG .lrD{margin:0 5px 0 0;vertical-align:.12em}
+.lr+.sua{margin-top:10px}
+/* linhas de texto dos outros cartões rápidos: mesma regra, número em destaque e fonte a um toque */
+.lrI summary{display:block;min-height:44px;padding:11px 13px;color:var(--ink);font-weight:400;line-height:1.4}.lrI summary::before{display:none}.lrI summary::-webkit-details-marker{display:none}.lrI summary:focus-visible{outline-offset:-3px}
+.lrI summary b{font-weight:680;font-size:18px;line-height:1;letter-spacing:-.01em;white-space:nowrap}.lrI summary i{display:block;font-style:normal;font-size:13px;line-height:1.3;color:var(--sua)}.lrI summary small{display:block;font-size:13px;color:var(--sua)}
+.lrR{display:flex;align-items:baseline;justify-content:space-between;gap:12px}.lrI .lrR b{flex:none;font-size:20px;font-weight:650;line-height:1.1}.lrI:has(.lrR) summary{padding-block:10px}
+.lrI .lrF p{margin:0}.lrI .lrF p+p{margin-top:5px}.lrI .fo{color:inherit;font-weight:400}
+.lrD.v{background:none;border:1.5px solid var(--sua)}.lrG>span:not(.lrD){display:inline-block;margin-right:12px}
+ul.lrU{list-style:none;margin:0;padding:0}.lrU>li,.t-remocao .rmCt li:has(>.lrI){margin:0;padding:0}.lrU>li+li{border-top:1px solid var(--linha)}
+.lrC{background:var(--card);border:1px solid var(--linha);border-radius:var(--r);overflow:hidden}.lrC .vt{margin:0;border:0;border-radius:0;background:none}.lrC .vt+.vt{border-top:1px solid var(--linha)}.lrC .vt li{padding:0;border-top:0}.lrC .vt li+li{border-top:1px solid var(--linha)}
+.lrC .vt>summary{position:relative;min-height:46px;padding:0 32px 0 13px;color:var(--ink);font-weight:600}.lrC .vt>summary::before{content:"";position:absolute;right:14px;top:17px;width:7px;height:7px;border:solid var(--sua);border-width:0 1.5px 1.5px 0;transform:rotate(45deg)}.lrC .vt[open]>summary{border-bottom:1px solid var(--linha)}.lrC .vt[open]>summary::before{content:"";top:21px;transform:rotate(225deg)}.lrC .vt[open]{background:var(--fundo)}
+.alarmeLista:has(.lrI) li,.nao:has(.lrI) li{padding:0;font-weight:400}.alarmeLista .lrU>li+li{border-top-color:var(--alertaLn)}.alarmeLista:has(.lrI){color:var(--ink)}
+.nao .lrI summary{padding:9px 0 9px 22px}.nao:has(.lrI) li::before{top:.28em}.nao .lrF{margin-inline:0}
+.lrI .lin{gap:10px}.lrI .lin>b{font-size:20px;font-weight:650;color:var(--ink)}.lrI .lin em{font-size:15px;font-weight:500;color:var(--sua)}
+.alarmeLista .lrI summary i,.nao .lrI summary i{display:inline;font-size:inherit;color:inherit}
+.lrI summary:has(>small){display:block}.lrI summary>small:last-of-type{display:inline}
 </style></head><body>
 <header><b class="so-m">Direto ao <em>Plantão</em><small id="quem"></small></b><button class="so-d" data-a="paleta" id="abrePal"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg>Buscar condição, sintoma ou escore<kbd>Ctrl K</kbd></button><button class="so-d" data-a="conta" id="ctTopo" hidden>Sincronizar</button><button data-a="rmModo" data-v="remocao" id="rmIr" aria-label="Trocar para o modo Remoção"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 6h12v11H2zM14 10h4l4 4v3h-8M8 8.5v5M5.5 11h5"/><circle cx="6.5" cy="18" r="2"/><circle cx="17.5" cy="18" r="2"/></svg><span>Remoção</span></button><button data-a="noite" id="noite">Noite</button><button class="apagar" data-a="apagar" id="apagar" hidden>Encerrar e apagar</button></header>
 <div id="abas" role="group" aria-label="Pacientes abertos" hidden><div id="abasL"></div><button id="novo" data-a="novaAba" aria-label="Abrir paciente novo">+</button></div>
@@ -6344,14 +6447,27 @@ function gasoRes() { const r = gasometria(P.gv, U.gs.cron); if (r.falta) return 
 // ---------- moldura das calculadoras e rota ----------
 const CORPO = { vaso: () => vBomba('vaso'), seda: () => vBomba('seda'), intub: vIntub, eletro: vEletro, gaso: vGaso };
 const vCalcG = c => `<div class="cab"><a class="btn lk" href="#grave">Todo o paciente grave</a><h1>${esc(c.nome)}</h1><p class="sua">${esc(c.sub)}. Só adulto.</p><p id="selo">${selo(c)}</p></div>${P.cron.t0 ? cronBloco() : ''}${duas(...CORPO[c.rota](), `<h2>Fontes</h2>${fonteG(c.f)}<h2>Validação</h2><div id="val">${valHtml(c)}</div>${AVISO}`)}`;
+// ---------- cartões de leitura rápida no celular: só apresentação, o texto é o mesmo do computador ----------
+// O número com a unidade fica em destaque. Palavra com dígito (CO2, SpO2) passa inteira e não vira número
+const LRN = /&[^;]+;|\p{L}[\p{L}\d/]*|((?:\d+(?:[.,:/]\d+)*)(?:[ \u00a0]a[ \u00a0]\d+(?:[.,:/]\d+)*)?(?:[ \u00a0]?(?:%|°C?|por minuto|(?:mL|mg|mcg|UI|mEq|J|g|L)(?:\/kg)?(?:\/(?:min|h|dia|dL|mL|L))?|cmH2O|mmHg|mA|cm|min|graus|h|s)(?![\p{L}\d/]))?)(?![\p{L}\dºª])/gu;
+const lrNum = t => esc(t).replace(LRN, (m, n) => n && !/^20\d\d$/.test(n) ? `<b>${n}</b>` : m), lrSo = t => lrNum(t) === `<b>${esc(t)}</b>`;
+// 'Corrente: começar com 30 mA' vira rótulo e texto; '4 a 5 anos: 22 a 34', rótulo e número. Rótulo com número que não é faixa fica no texto
+const lrTx = t => { const [, q, v] = t.match(/^([^:]{2,34}): (.+)$/) || []; return q && lrSo(v) ? `<span class="lrR"><span>${esc(q)}: </span>${lrNum(v)}</span>` : q && !lrNum(q).includes('<b>') ? `<i>${esc(q)}: </i>${lrNum(v)}` : lrNum(t); };
+const lrMk = (f, d) => d ? '<span class="lrD" role="img" aria-label="as fontes divergem"></span>' : f ? '' : '<span class="lrD v" role="img" aria-label="sem fonte lida"></span>';
+const lrI = (k, tx, f, pe, d) => `<details class="lrI" data-vt="l ${esc(k)}" ${vtAb.has('l ' + k) ? 'open' : ''}><summary>${tx}${lrMk(f, d)}</summary><div class="lrF">${pe}</div></details>`;
+const lrLi = l => { if (Array.isArray(l)) return `<li>${lrI(l[0], lrTx(l[0]) + (l[2] ? `<small>${esc(l[2])}</small>` : ''), l[1], l[1] ? esc(gfCurto(l[1])) : 'Conhecimento geral, sem fonte lida pelo app')}</li>`;
+  const o = `<p>Outra fonte: ${vtO(l.o)}</p>`; return `<li>${l.t ? lrI(l.t, lrTx(l.t), l.f, `<p>${esc(gfCurto(l.f))}</p>${o}<p>${vtDiv(l)}</p>`, 1) : lrI(l.q, `${esc(l.q)}: <small>o app não escolhe</small>`, '', `<p>${vtO(l.o)}</p><p>${vtDiv(l)}</p>`, 1)}</li>`; };
+const lrLista = l => `<ul class="lrU">${l.map(lrLi).join('')}</ul>`, listaL = l => DESK.matches ? listaG(l) : lrLista(l);
+const lrLeg = '<p class="lrG"><span>Toque na linha para ver a fonte.</span> <span><span class="lrD"></span>as fontes divergem</span> <span><span class="lrD v"></span>sem fonte lida</span></p>';
 // ---------- ventilação básica: só leitura ----------
 const vtO = (o, q) => `${q ? `${esc(q)}: ` : ''}${o.map(([t, f]) => `${esc(t)} ${tagG(f)}`).join('; ')}`;
-const vtLi = l => Array.isArray(l) ? `<li>${itemG(l)}</li>` : l.t ? `<li>${itemG([l.t, l.f])}<span class="vtO">Outra fonte: ${vtO(l.o)}</span><small class="vtV">Divergem. ${gfIds(l.f).some(i => VTFM.includes(i)) ? 'Padrão do app: FMUSP' : 'Sem número da FMUSP'}, a validar pelo Nicolas</small></li>` : `<li>${vtO(l.o, l.q)}<small class="vtV">Divergem e não há número da FMUSP. O app não escolhe; a validar pelo Nicolas</small></li>`;
+const vtDiv = l => l.t ? `Divergem. ${gfIds(l.f).some(i => VTFM.includes(i)) ? 'Padrão do app: FMUSP' : 'Sem número da FMUSP'}, a validar pelo Nicolas` : 'Divergem e não há número da FMUSP. O app não escolhe; a validar pelo Nicolas';
+const vtLi = l => Array.isArray(l) ? `<li>${itemG(l)}</li>` : l.t ? `<li>${itemG([l.t, l.f])}<span class="vtO">Outra fonte: ${vtO(l.o)}</span><small class="vtV">${vtDiv(l)}</small></li>` : `<li>${vtO(l.o, l.q)}<small class="vtV">${vtDiv(l)}</small></li>`;
 const vtFontes = c => fonteG(vtTodas(c).join(' ')).replace(/Fontes lidas em [^;]+;/, `Fontes lidas até ${VTCONF};`);
 const vtAb = new Set(); document.addEventListener('toggle', e => { const k = (e.target.dataset || {}).vt; if (k) vtAb[e.target.open ? 'add' : 'delete'](k); }, true); // o que estava aberto continua aberto quando a tela é refeita
-const vtDet = c => g => c.b.filter(x => x[0] === g).map(([, t, l]) => `<details class="vt" data-vt="${g} ${esc(t)}" ${vtAb.has(`${g} ${t}`) ? 'open' : ''}><summary>${esc(t)}</summary><ul>${l.map(vtLi).join('')}</ul></details>`).join('');
-function vVent(c) { const det = vtDet(c); return `<div class="cab"><a class="btn lk" href="#grave">Todo o paciente grave</a><h1>${esc(c.nome)}</h1><p class="sua">${esc(c.sub)}. Não gera conduta, não calcula dose e não entra no prontuário nem na receita.</p><p id="selo">${selo(c)}</p></div>${duas(`<section class="alarmeLista"><h2>Antes de ligar</h2><ul>${c.av.map(l => `<li>${l[1] ? itemG(l) : esc(l[0])}</li>`).join('')}</ul></section><h2>Adulto</h2>${det('ad')}<h2>Criança</h2>${det('pd')}`,
-  `<h2>${esc(c.pior[0])}</h2><ol class="vtP">${c.pior[1].map(vtLi).join('')}</ol><section class="alarmeLista"><h2>${esc(c.falha[0])}</h2>${listaG(c.falha[1])}</section>`,
+const vtDet = c => g => c.b.filter(x => x[0] === g).map(([, t, l]) => `<details class="vt" data-vt="${g} ${esc(t)}" ${vtAb.has(`${g} ${t}`) ? 'open' : ''}><summary>${esc(t)}</summary>${DESK.matches ? `<ul>${l.map(vtLi).join('')}</ul>` : lrLista(l)}</details>`).join('');
+function vVent(c) { const det = vtDet(c), cel = !DESK.matches; return `<div class="cab"><a class="btn lk" href="#grave">Todo o paciente grave</a><h1>${esc(c.nome)}</h1><p class="sua">${esc(c.sub)}. Não gera conduta, não calcula dose e não entra no prontuário nem na receita.</p><p id="selo">${selo(c)}</p></div>${duas(`<section class="alarmeLista"><h2>Antes de ligar</h2>${cel ? lrLista(c.av) : `<ul>${c.av.map(l => `<li>${l[1] ? itemG(l) : esc(l[0])}</li>`).join('')}</ul>`}</section>${cel ? lrLeg : ''}<h2>Adulto</h2>${cel ? `<div class="lrC">${det('ad')}</div>` : det('ad')}<h2>Criança</h2>${cel ? `<div class="lrC">${det('pd')}</div>` : det('pd')}`,
+  `<h2>${esc(c.pior[0])}</h2>${cel ? `<div class="lrC">${lrLista(c.pior[1])}</div>` : `<ol class="vtP">${c.pior[1].map(vtLi).join('')}</ol>`}<section class="alarmeLista"><h2>${esc(c.falha[0])}</h2>${listaL(c.falha[1])}</section>`,
   `<h2>Sem fonte: ficou de fora</h2><ul>${c.falta.map(x => `<li>${esc(x)}</li>`).join('')}</ul><h2>Ver também</h2><div class="row acoes">${irG(['intub', 'Volume corrente pela altura, adulto'])}</div><h2>Fontes</h2>${vtFontes(c)}<h2>Validação</h2><div id="val">${valHtml(c)}</div>${AVISO}`)}`; }
 function vGrave(id) { const g = GRAVES.find(x => x.rota === id), c = GCALC.find(x => x.rota === id); return g ? vSind(g) : c ? vCalcG(c) : id === VENTB.rota ? vVent(VENTB) : vGraveIni(); }
 // Refaz só o resultado, sem mexer no campo em que se digita
@@ -8064,19 +8180,33 @@ const rmBoAv = r => { const { id, i, q } = RU.bo, b = RMBOL.find(x => x.id === i
 // Cenários
 const rmCenT = () => `<div class="cab"><h1>Cenários</h1><p class="sua">Consulta rápida, sem internet.</p></div><p><span class="selo">revisar antes de usar</span></p><div class="rmCe">${RMCART.map(c => `<a class="btn ${c.al ? 'al' : ''}" href="#remocao-cartao-${c.id}"><b>${esc(c.nome)}</b><small>${esc(c.sub)}</small></a>`).join('')}</div>${RMAVISO()}`;
 const rmPorKg = (r, a, b, un, nome) => { const w = num(r.peso), tr = rmTrava(r, 1); return `<div class="lin"><span>${nome}<small>${rmFx(a, b, n3)} ${un}/kg</small></span><b>${tr ? '<small>informe e confira o peso</small>' : `${rmFx(a * w, b * w, rmQ)} ${un}`}</b></div>`; };
-function rmLinCart(l, r) { if (Array.isArray(l)) return `<li>${itemG(l)}</li>`; if (l.j) return `<li>${rmPorKg(r, l.j[0], l.j[l.j.length - 1], 'J', 'Choque')}</li>`; if (l.v) return `<li>${rmPorKg(r, l.v[0], l.v[1], 'mL', 'Cristaloide')}</li>`; if (l.d) return `<li>${rmPorKg(r, ...l.d)}</li>`;
-  const b = RMBOL.find(x => x.id === l.b), t = rmPed(r) ? b.pd : b.ad, ok = rmLinhasB(b, r); return l.n.map(i => t[i]).filter(x => ok.includes(x)).map(x => { const q = rmDoseB(b, x, r); return `<li><div class="lin"><span>${esc(b.nome)}: ${esc(x.i.toLowerCase())} ${tagG(x.f)}<small>${esc(x.via)}${x.kg ? `; ${rmFx(...x.kg, n3)} ${b.un}/kg` : ''}${x.teto ? `; teto ${n3(x.teto)} ${b.un}` : ''}${x.pr ? `; ${esc(x.pr)}` : ''}</small></span><b>${q.trava ? `<small>${esc(q.trava.t)}</small>` : `${q.mg}<br><em>${q.ml}</em>`}</b></div></li>`; }).join(''); }
+function rmLinCart(l, r) { if (Array.isArray(l)) return DESK.matches ? `<li>${itemG(l)}</li>` : lrLi(l); if (l.j) return `<li>${rmPorKg(r, l.j[0], l.j[l.j.length - 1], 'J', 'Choque')}</li>`; if (l.v) return `<li>${rmPorKg(r, l.v[0], l.v[1], 'mL', 'Cristaloide')}</li>`; if (l.d) return `<li>${rmPorKg(r, ...l.d)}</li>`;
+  const b = RMBOL.find(x => x.id === l.b), t = rmPed(r) ? b.pd : b.ad, ok = rmLinhasB(b, r); return l.n.map(i => t[i]).filter(x => ok.includes(x)).map(x => { const q = rmDoseB(b, x, r), cel = !DESK.matches, li = h => `<li>${cel ? lrI(b.nome + x.i, h, x.f, x.f ? esc(gfCurto(x.f)) : 'Conhecimento geral, sem fonte lida pelo app') : h}</li>`; return li(`<div class="lin"><span>${esc(b.nome)}: ${esc(x.i.toLowerCase())} ${cel ? '' : tagG(x.f)}<small>${esc(x.via)}${x.kg ? `; ${rmFx(...x.kg, n3)} ${b.un}/kg` : ''}${x.teto ? `; teto ${n3(x.teto)} ${b.un}` : ''}${x.pr ? `; ${esc(x.pr)}` : ''}</small></span><b>${q.trava ? `<small>${esc(q.trava.t)}</small>` : `${q.mg}<br><em>${q.ml}</em>`}</b></div>`); }).join(''); }
 const rmCartLk = c => `<div class="row">${c.lk.map(([h, t]) => `<a class="btn" href="#remocao-${{ d: 'droga', b: 'bolus', c: 'cartao' }[h[0]]}-${h.slice(2)}">${esc(t)}</a>`).join('')}</div>`;
 const rmCartFim = (c, fontes) => `<details><summary>Fontes</summary>${fontes}<p class="sua">O que está marcado como conhecimento geral não tem fonte lida pelo app: confira ao validar.</p></details><details><summary>Validação</summary><div id="val">${valHtml(c)}</div></details>${RMAVISO()}`;
 // Ventilação: adulto e criança lado a lado, numa tela só, seja qual for o paciente da remoção
-function rmVentT(c) { const F = vtTodas(c), s = f => f ? `<sup>${gfIds(f).map(i => F.indexOf(i) + 1).join(',')}</sup>` : '', cel = l => l.map(([t, f]) => `<div>${esc(t)}${s(f)}</div>`).join('');
+function rmVentT(c) { if (!DESK.matches) return rmVentC(c); const F = vtTodas(c), s = f => f ? `<sup>${gfIds(f).map(i => F.indexOf(i) + 1).join(',')}</sup>` : '', cel = l => l.map(([t, f]) => `<div>${esc(t)}${s(f)}</div>`).join('');
   return `<div class="rmV"><div class="cab"><h1>${esc(c.nome)}</h1><p id="selo">${selo(c)}</p></div><ul class="rmVa">${c.av.map(l => `<li>${cel([l]).slice(5, -6)}</li>`).join('')}</ul>
 <table><thead><tr><th>BiPAP</th><th>cmH2O. Suporte: IPAP menos EPAP</th></tr></thead><tbody>${c.vni.map(([q, t, f]) => `<tr><th scope="row">${esc(q)}</th><td>${cel([[t, f]])}</td></tr>`).join('')}</tbody></table>
 <table><thead><tr><td></td><th>Adulto</th><th>Criança</th></tr></thead><tbody>${c.tab.map(([t, a, p]) => `<tr><th scope="row">${esc(t)}</th><td>${cel(a)}</td><td>${cel(p)}</td></tr>`).join('')}</tbody></table>
 ${c.b.map(([t, l]) => `<section><h2>${esc(t)}</h2><ol>${l.map(([x, f]) => `<li>${esc(x)}${s(f)}</li>`).join('')}</ol></section>`).join('')}</div>
 <p class="sua">Fontes: ${F.map((i, k) => `${k + 1} ${esc(GF[i][0])}`).join('; ')}.</p><p class="sua">* As fontes divergem: vale o padrão do app, a validar pelo Nicolas. Todo mL/kg é do peso predito. No BiPAP, o InCor 2026 e o HC-FMUSP 2007 dizem só mL/kg; o predito vem da AMIB/SBPT 2024. A versão completa, com as outras fontes e cada doença, está em Paciente grave, no modo Plantão.</p><p class="sua">Só leitura: não gera conduta, não calcula dose e não entra no prontuário nem na passagem.</p>${rmCartLk(c)}${rmCartFim(c, vtFontes(c))}`; }
+// Celular: mesmo texto do cartão do computador, com o número em destaque. Fonte e divergência ficam dentro da linha, a um toque; o ponto azul diz que há divergência
+const lrPt = t => /\*$/.test(t) ? '<span class="lrD" role="img" aria-label="as fontes divergem"></span>' : '', lrS = t => t.replace(/\*$/, '');
+const lrF = (l, x = '') => `<ul class="lrF">${l.map(([q, t, f]) => `<li><b>${esc([q, lrS(t)].filter(Boolean).join(', '))}:</b> ${f ? gfIds(f).map(i => esc(GF[i][0])).join(', ') : 'sem fonte'}${lrPt(t) ? '. As fontes divergem: vale o padrão do app, a validar pelo Nicolas' : ''}</li>`).join('')}${x}</ul>`;
+const lrDet = (k, cab, l, x) => `<details data-vt="r ${esc(k)}" ${vtAb.has('r ' + k) ? 'open' : ''}><summary>${cab}</summary>${lrF(l, x)}</details>`;
+// 'EPAP 5 a 10' vira rótulo e número. 'IPAP para 6 a 8 mL/kg' é volume, não pressão: fica como texto, sem número grande
+const lrVni = t => lrS(t).split(', ').map(p => { const [, q, v] = p.match(/^(IPAP|EPAP|suporte) (.+)$/) || []; return !q ? `<span class="lrX t">${esc(p)}</span>` : `<span class="lrX r"><i>${esc(cap(q))}</i>${/^\d/.test(v) ? `<b>${esc(v)}</b>` : `<span>${esc(v)}</span>`}</span>`; }).join('');
+const lrCel = l => `<span class="lrN">${l.map(([t]) => { const [, q = '', v, u = ''] = lrS(t).match(/^(.+: |\D+ )?(\d+(?: a \d+)?%?|\S+)(?: (.*))?$/); return `<span class="lrX ${q ? 'm' : ''}">${q ? `<i>${esc(q)}</i>` : ''}<b>${esc(v)}</b>${u ? ` <small>${esc(u)}</small>` : ''}${lrPt(t)}</span>`; }).join('')}</span>`;
+function rmVentC(c) { const nota = '<li>Todo mL/kg é do peso predito. No BiPAP, o InCor 2026 e o HC-FMUSP 2007 dizem só mL/kg; o predito vem da AMIB/SBPT 2024.</li>';
+  return `<div class="lr"><div class="cab"><h1>${esc(c.nome)}</h1><p id="selo">${selo(c)}</p></div><div class="lrA">${lrDet('av', `<ul>${c.av.map(([t]) => `<li>${esc(t)}</li>`).join('')}</ul>`, c.av.map(([t, f]) => ['', t, f]))}</div>
+<section class="lrV"><h2>BiPAP <small>cmH2O. Suporte: IPAP menos EPAP</small></h2>${c.vni.map(([q, t, f]) => lrDet(q, `<div class="lrL"><b>${esc(q)}${lrPt(t)}</b>${lrVni(t)}</div>`, [[q, t, f]], /mL\/kg/.test(t) ? nota : '')).join('')}</section>
+<section class="lrT"><div class="lrH"><span></span><span>Adulto</span><span>Criança</span></div>${c.tab.map(([t, a, p]) => lrDet(t, `<div class="lrL"><b>${esc(t)}</b>${lrCel(a)}${lrCel(p)}</div>`, [...a.map(x => ['Adulto', ...x]), ...p.map(x => ['Criança', ...x])])).join('')}</section>
+<p class="lrG"><span class="lrD"></span>As fontes divergem. Toque na linha para ver a fonte.</p>
+${c.b.map(([t, l], i) => `<div class="lrA ${i ? '' : 'lrP'}">${lrDet(t, `<h2>${esc(t)}</h2><ul class="lrQ">${l.map(([x]) => `<li>${esc(x)}</li>`).join('')}</ul>`, l.map(([x, f]) => ['', x, f]))}</div>`).join('')}</div>
+<p class="sua">Só leitura: não gera conduta, não calcula dose e não entra no prontuário nem na passagem.</p>${rmCartLk(c)}${rmCartFim(c, `<p class="sua">A versão completa, com as outras fontes e cada doença, está em Paciente grave, no modo Plantão.</p>${vtFontes(c)}`)}`; }
 function rmCartT(r, id) { const c = RMCART.find(x => x.id === id); if (!c) return rmCenT(); if (c.tab) return rmVentT(c); const v = rmVer(r), ped = rmPed(v), pr = (c.b.flatMap(x => (!x[2] || x[2] === (ped ? 'pd' : 'ad')) ? x[1] : []).filter(l => l.b).map(l => l.b)), al = v.alSt === 'sim' ? [...new Set(pr)].flatMap(i => { const b = RMBOL.find(x => x.id === i); return rmAlertas(v, { alP: [], ...b, al: b.al || [], tetos: [], gest: '', kg: 0 }).filter(x => /^Alergia/.test(x[1])); }) : [];
-  return `<div class="cab"><a class="btn lk" href="#remocao-cenarios">Todos os cenários</a><h1>${esc(c.nome)}</h1><p class="sua">${esc(c.sub)}</p><p id="selo">${selo(c)}</p></div>${c.so ? avG([[1, 'Cartão só de leitura: não gera conduta, não calcula dose e não entra no prontuário nem na passagem. O que for feito você registra à parte.'], ...(ped ? [[2, 'Paciente pediátrico: este cartão é só de adulto.']] : [])]) : rmQual(r)}${avG(al.filter((x, i) => al.findIndex(y => y[1] === x[1]) === i))}${c.b.filter(x => !x[2] || x[2] === (ped ? 'pd' : 'ad')).map(([t, l], i) => `<section class="rmCt"><h2>${esc(t)}</h2><ol>${l.map(x => rmLinCart(x, v)).join('')}</ol></section>`).join('')}<section class="nao"><h2>Não fazer</h2>${listaG(c.nao)}</section>${rmCartLk(c)}${c.so || num(v.peso) ? '' : rmPesoHtml(r)}${rmCartFim(c, rmFontes(rmFontesC(c)))}`; }
+  return `<div class="cab"><a class="btn lk" href="#remocao-cenarios">Todos os cenários</a><h1>${esc(c.nome)}</h1><p class="sua">${esc(c.sub)}</p><p id="selo">${selo(c)}</p></div>${c.so ? avG([[1, 'Cartão só de leitura: não gera conduta, não calcula dose e não entra no prontuário nem na passagem. O que for feito você registra à parte.'], ...(ped ? [[2, 'Paciente pediátrico: este cartão é só de adulto.']] : [])]) : rmQual(r)}${avG(al.filter((x, i) => al.findIndex(y => y[1] === x[1]) === i))}${c.b.filter(x => !x[2] || x[2] === (ped ? 'pd' : 'ad')).map(([t, l], i) => `<section class="rmCt"><h2>${esc(t)}</h2><ol>${l.map(x => rmLinCart(x, v)).join('')}</ol></section>`).join('')}<section class="nao"><h2>Não fazer</h2>${listaL(c.nao)}</section>${DESK.matches ? '' : lrLeg}${rmCartLk(c)}${c.so || num(v.peso) ? '' : rmPesoHtml(r)}${rmCartFim(c, rmFontes(rmFontesC(c)))}`; }
 
 // Fechamento
 const rmAuto = (r, k) => k === 'An' ? [rmAnam(r), rmCtTxt(r)].filter(Boolean).join('\n\n') : k === 'Pass' ? rmPassagem(r) : k === 'Tur' ? rmTuTxt(rmTurno(rmLe(), rmTu()), rmTu(), rmAqui) : rmRelatorio(r, rmAqui(r.id));
@@ -8863,7 +8993,7 @@ if (/Mac/.test(navigator.platform)) $('#abrePal kbd').textContent = '⌘ K';
 DESK.addEventListener('change', () => { noite(); pintaNav(); topo(); });
 if (C.medico) MEDICO = { ...MEDICO, ...C.medico };
 // O sw.js novo assumiu com o app aberto: só avisa, no topo, longe de dose e de texto. Nada recarrega nem é redesenhado. Um toque fecha
-const VERSAO = 'dc1b65784d';
+const VERSAO = '3be81789cd';
 if (navigator.serviceWorker) navigator.serviceWorker.addEventListener('message', e => { if (!e.data || !e.data.versao) return; const a = document.createElement('div'); a.id = 'novaV'; a.setAttribute('role', 'status'); a.onclick = () => a.remove(); document.body.append(a); a.textContent = 'Nova versão carregada.' + (e.data.versao === VERSAO ? '' : ' Ela aparece quando você fechar e abrir o app.'); setTimeout(() => a.remove(), 10000); });
 addEventListener('hashchange', () => desenhar(1)); rmAbre(); siConta(); noite(); desenhar(1); faixa(); mostraAba(); ctTopo(); if (pend) salvar();
 
