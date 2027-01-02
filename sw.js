@@ -3,7 +3,7 @@
 // PUBLIQUE ENVIANDO O ARQUIVO, sem copiar e colar o texto. Uma quebra de linha
 // depois de "return" já derrubou o app; por isso as linhas daqui são curtas.
 const RAIZ = 'direto-ao-plantao';
-const VERSAO = '102794995e'; // o montar.py troca a cada publicação
+const VERSAO = '0312bcc9a7'; // o montar.py troca a cada publicação
 const CX = RAIZ + '-' + VERSAO;
 const PASTA = new URL('./', self.location).pathname;
 
