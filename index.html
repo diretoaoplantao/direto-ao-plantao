@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="pt-BR"><head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-VuZu8bIzOunzqXLGrV73An5A2MgyIFfX8cSig1TAWX0='; style-src 'unsafe-inline'; img-src 'self' data:; manifest-src 'self'; connect-src https://iuqydqrhcwqqtifggipk.supabase.co; worker-src 'self'; base-uri 'none'; form-action 'none'"><meta name="referrer" content="no-referrer"><title>Direto ao Plantão</title><link rel="icon" href="favicon.ico"><link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png"><link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png"><link rel="manifest" href="manifest.webmanifest">
+<html lang="pt-BR"><head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-5K6lPrL2/we3D4MRIuZsOumKG7E386Njl66R2Dl7RXM='; style-src 'unsafe-inline'; img-src 'self' data:; manifest-src 'self'; connect-src https://iuqydqrhcwqqtifggipk.supabase.co; worker-src 'self'; base-uri 'none'; form-action 'none'"><meta name="referrer" content="no-referrer"><title>Direto ao Plantão</title><link rel="icon" href="favicon.ico"><link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png"><link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png"><link rel="manifest" href="manifest.webmanifest">
 <meta name="claude:search" content="Direto ao Plantão: assistente de plantão médico em português. Busca fichas por queixa (Ctrl+K), mantém vários pacientes abertos em abas, monta anamnese, evolução e passagem de plantão com chips, calcula escores e doses por peso com a conta aberta, gera rascunho de receita ao lado da ficha e tem atendimento rápido do paciente grave com cronômetro e calculadoras de bomba, eletrólitos e gasometria. Gera atestado, declaração, pedido de exame, relatório de transferência, termo de recusa, seis tipos de encaminhamento e descrição de doze procedimentos. Tem diário de plantão por iniciais, com resumo copiável. Tema claro no computador e escuro no celular.">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#0b0f16"><meta name="application-name" content="Direto ao Plantão"><meta name="apple-mobile-web-app-title" content="Plantão"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes">
 <style>/* Só aparência: nenhuma regra clínica depende deste arquivo.
@@ -103,9 +103,10 @@ label{display:block;font-size:var(--s);color:var(--sua)}label>input,label>select
 
 /* ---------- listas de fichas e escores ---------- */
 .cards{display:grid;gap:var(--g);margin-top:14px}
-.cards>a{display:grid;grid-template-columns:1fr auto;gap:4px 12px;align-items:center;min-height:66px;padding:11px 14px;background:var(--card);border:1px solid var(--linha);border-radius:var(--r);box-shadow:var(--sombra);text-decoration:none;color:inherit}
-.cards>a b{display:block;font-weight:650;line-height:1.25;overflow-wrap:break-word}.cards .sua{display:block;line-height:1.3;margin-top:2px}.cards>a:active{background:var(--sup)}
-.t-buscar #res,.t-mais .cards{grid-template-columns:1fr 1fr}.t-buscar #res>a,.t-mais .cards>a{grid-template-columns:1fr;align-content:space-between;justify-items:start}.t-buscar #res>a b{font-size:calc(var(--t) - 1px)}
+:is(.cards,.cR)>a{display:grid;grid-template-columns:1fr auto;gap:4px 12px;align-items:center;min-height:66px;padding:11px 14px;background:var(--card);border:1px solid var(--linha);border-radius:var(--r);box-shadow:var(--sombra);text-decoration:none;color:inherit}
+:is(.cards,.cR)>a b{display:block;font-weight:650;line-height:1.25;overflow-wrap:break-word}.cards .sua{display:block;line-height:1.3;margin-top:2px}:is(.cards,.cR)>a:active{background:var(--sup)}
+.porq{font-weight:500;color:var(--ac)}
+.t-buscar #res,.t-mais .cards{grid-template-columns:1fr 1fr}.t-buscar :is(#res,.cR)>a,.t-mais .cards>a{grid-template-columns:1fr;align-content:space-between;justify-items:start}.t-buscar :is(#res,.cR)>a b{font-size:calc(var(--t) - 1px)}
 .grav{margin:14px 0 0;padding:12px 14px 14px;border:1px solid var(--alertaLn);border-radius:var(--r);background:var(--alertaBg)}
 .grav h2{margin:0}.grav h2 a{display:flex;align-items:center;gap:9px;min-height:44px;color:var(--alertaInk);text-decoration:none}.grav h2 a::before{content:"";width:var(--ic);height:var(--ic);background:var(--alerta);-webkit-mask:var(--i-alarme) center/contain no-repeat;mask:var(--i-alarme) center/contain no-repeat}
 .grav .row{margin:4px 0 0;display:grid;grid-template-columns:1fr 1fr}.grav .btn{border-color:var(--alertaLn);color:var(--alertaInk);padding:8px}
@@ -113,6 +114,15 @@ label{display:block;font-size:var(--s);color:var(--sua)}label>input,label>select
 .selo{display:inline-flex;gap:6px;align-items:center;font-size:var(--s);font-weight:600;line-height:1.25;border-radius:7px;padding:4px 9px;background:var(--avisoBg);color:var(--avisoInk)}
 .selo::before{content:"";flex:none;width:1.05em;height:1.05em;background:currentColor;-webkit-mask:var(--i-atencao) center/contain no-repeat;mask:var(--i-atencao) center/contain no-repeat}
 .selo.ok,.cards .selo.ok{background:var(--fil);color:var(--sobre)}.selo.ok::before{-webkit-mask-image:var(--i-ok);mask-image:var(--i-ok)}
+.cR,.rapS{display:flex}.cR>a:first-child{flex:1;border-radius:var(--r) 0 0 var(--r)}.cards .rap,.usoF .rap{display:flex;align-items:center;flex:none;padding:0 12px;min-height:0;border:1px solid var(--linha);border-left:0;border-radius:0 var(--r) var(--r) 0;background:var(--card);box-shadow:var(--sombra);color:var(--ac);font-size:var(--s);font-weight:600;text-decoration:none}
+#uso:empty{display:none}#uso{margin:10px 0 0}.usoL{display:grid;grid-template-columns:78px 1fr;align-items:center;gap:0 8px}.usoL+.usoL{margin-top:6px}.usoL h2{margin:0;font-size:var(--s);font-weight:500;color:var(--sua)}.usoL>div{display:flex;gap:6px;overflow-x:auto;overscroll-behavior-x:contain;scrollbar-width:none;padding:2px 1px}.usoL>div::-webkit-scrollbar{display:none}
+.usoF{display:flex;flex:none}.usoF>a:first-child{display:flex;align-items:center;min-height:var(--alvo);padding:0 12px;border:1px solid var(--linha);border-radius:var(--rc);background:var(--card);color:inherit;text-decoration:none;white-space:nowrap;font-weight:550}.usoF>a:first-child:not(:last-child){border-radius:var(--rc) 0 0 var(--rc)}.usoF .rap{border-radius:0 var(--rc) var(--rc) 0;box-shadow:none}#uso>.btn{min-height:0;padding:8px 4px;font-size:var(--s);font-weight:500;color:var(--sua)}.digitando #uso{display:none}
+.estrela{display:inline-flex;align-items:center;justify-content:center;width:44px;height:44px;border:0;background:none;color:var(--ac);padding:0}.estrela[aria-pressed=true] svg{fill:currentColor}
+.t-rapida .doca{flex-direction:column;gap:0;margin-top:auto}.t-rapida .doca .row{margin:0;flex-wrap:nowrap}.t-rapida .doca .bloq{order:-1;max-height:46vh;overflow:auto;box-shadow:var(--sombraG)}.t-rapida .rapR>h2{margin-top:14px}.t-rapida .doca .bloq .btn{max-width:none}
+.perf{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:10px 0 0}.perf .chip{padding:4px 6px;text-align:center;line-height:1.15}.perf .chip[aria-pressed=true]::before{display:none!important}
+.pfR{margin:8px 0 0;padding:8px 12px 10px;border:1px solid var(--linha);border-radius:var(--r);background:var(--card);line-height:1.35}.pfR p,#perfil>p{margin:6px 0 0}.pfR ul{padding-left:18px}.pfR .btn.lk{min-height:0;padding:2px 4px}
+.selo.fal{background:transparent;border:1px solid var(--avisoLn);font-weight:500;margin-top:6px}.selo.fal::before{display:none}
+.ren{margin:4px 0 0}.ren .selo{background:transparent;border:1px solid var(--linha);color:var(--sua);font-weight:500}.ren .selo::before{display:none}
 #selo{margin:8px 0}
 
 .topoF{display:flex;flex-wrap:wrap;align-items:center;gap:4px 12px;margin:20px 0 0}.topoF :is(h1,h2){margin:0}.t-fichas .topoF{margin:0 0 4px}.digitando .topoF h2{display:none}
@@ -205,7 +215,7 @@ label{display:block;font-size:var(--s);color:var(--sua)}label>input,label>select
 details summary{min-height:max(44px,var(--alvo));display:flex;align-items:center;gap:8px;cursor:pointer;color:var(--ac);font-weight:600}
 summary::before{content:"+";font-size:1.3em;width:.8em}details[open]>summary::before{content:"−"}.av summary{color:inherit}
 @media(max-width:430px){header button{padding:0 10px}header .apagar{max-width:116px}}
-@media(max-width:374px){.cards>a b{overflow-wrap:anywhere}.seg button{font-size:15px}.g3{grid-template-columns:repeat(2,1fr)}header b{font-size:15px;letter-spacing:0}}
+@media(max-width:374px){:is(.cards,.cR)>a b{overflow-wrap:anywhere}.seg button{font-size:15px}.g3{grid-template-columns:repeat(2,1fr)}header b{font-size:15px;letter-spacing:0}}
 
 /* ---------- paciente grave ---------- */
 .fo{display:inline-block;font-size:var(--s);line-height:1.25;font-weight:600;color:var(--ac)}.fo::before{content:"["}.fo::after{content:"]"}.fo.geral{color:var(--sua);font-weight:400;font-style:italic}
@@ -282,8 +292,9 @@ nav{grid-area:nav;position:static;display:flex;flex-direction:column;gap:2px;pad
 nav a{display:flex;align-items:center;justify-content:flex-start;gap:10px;min-height:33px;padding:0 10px;border-radius:9px;font-size:13.5px;font-weight:500;color:var(--sua)}nav a svg{width:17px;height:17px}
 
 #v{max-width:1480px;padding:18px 20px 24px}
+#perfil{flex:1 1 100%}.perf{max-width:460px}.pfR{max-height:30vh;overflow:auto}.estrela{width:32px;height:32px}#v.t-rapida{max-width:1120px;margin:0}#v.t-rapida .cab{padding-right:0}.t-rapida .doca{display:none}
 h2{margin:20px 0 8px}li{margin:4px 0}.cab h1{margin:0}.cab p{margin:0}
-.cards,.t-mais .cards{grid-template-columns:repeat(auto-fill,minmax(250px,1fr));margin-top:10px}.cards>a,.t-buscar #res>a,.t-mais .cards>a{min-height:54px;padding:10px 13px;grid-template-columns:1fr auto;align-items:start;align-content:start;border-radius:13px}
+.cards,.t-mais .cards{grid-template-columns:repeat(auto-fill,minmax(250px,1fr));margin-top:10px}:is(.cards,.cR)>a,.t-buscar :is(#res,.cR)>a,.t-mais .cards>a{min-height:54px;padding:10px 13px;grid-template-columns:1fr auto;align-items:start;align-content:start;border-radius:13px}
 .selo{font-size:12px;padding:3px 7px}.item textarea{min-height:0}textarea{min-height:64px}
 .chips:has(>.tri){grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:6px}
 .chip{padding:5px 11px}
@@ -302,7 +313,7 @@ details summary{min-height:32px}
 #v.t-buscar{grid-template:"cab cab" auto "c2 c3" minmax(0,1fr)/minmax(0,1fr) 270px}
 #v.t-diario{grid-template:"cab cab cab" auto "c1 c2 c3" minmax(0,1fr) "doca c2 c3" auto/minmax(300px,.9fr) minmax(0,1.3fr) minmax(250px,.7fr)}#v.t-diario .doca{grid-area:doca;justify-self:stretch;align-self:end;padding:10px 0 16px;border-top:1px solid var(--linha)}#v.t-diario .doca .btn.p{flex:1}#v.t-diario .cab{padding-right:0}
 .t-buscar .grav{margin:0 0 4px;display:flex;align-items:center;gap:18px;padding:8px 10px 8px 14px}.grav h2 a{min-height:32px;white-space:nowrap}.grav .row{flex:1;margin:0;display:flex}.grav .row .btn{flex:1 1 auto;padding:4px 10px}
-.t-buscar #res{grid-template-columns:repeat(auto-fill,minmax(250px,1fr))}.t-buscar #res>a b{font-size:var(--t)}.t-buscar #res>a:nth-child(n+19){display:none}.t-buscar .topoF{margin-top:16px}
+.t-buscar #res{grid-template-columns:repeat(auto-fill,minmax(250px,1fr))}.t-buscar :is(#res,.cR)>a b{font-size:var(--t)}.t-buscar #res>:nth-child(n+19){display:none}.t-buscar .topoF{margin-top:16px}
 #v:is(.t-escore,.t-escores):has(.c1){grid-template:"cab cab" auto "c1 c3" minmax(0,1fr)/minmax(0,1.35fr) minmax(330px,1fr)}#v.t-grave:has(.c3):not(:has(.c2)){grid-template:"cab cab" auto "cron tempo" auto "c1 c3" minmax(0,1fr)/minmax(330px,.85fr) minmax(0,1.15fr)}
 .t-escores .cab .seg{width:420px}.t-escore .total{position:static;margin:0 0 10px;box-shadow:var(--sombra)}
 #v:is(.t-nova,.t-editar){display:grid;grid-template-columns:1fr 1fr;gap:0 16px;align-content:start;max-width:1040px;margin:0}#v:is(.t-nova,.t-editar)>:not(.campo){grid-column:1/-1;justify-self:start}
@@ -470,13 +481,15 @@ textarea{min-height:72px}
 /* listas: uma superfície só, linhas finas, sem caixa dentro de caixa */
 .cards{gap:0;margin-top:10px;background:var(--card);border:1px solid var(--linha);border-radius:var(--r);box-shadow:var(--sombra);overflow:hidden}.cards:empty{display:none}
 .t-buscar #res,.t-mais .cards{grid-template-columns:1fr}
-.cards>a,.t-buscar #res>a,.t-mais .cards>a{grid-template-columns:1fr auto auto;justify-items:stretch;align-content:center;min-height:50px;padding:8px 12px 8px 13px;border:0;border-radius:0;box-shadow:none;background:none}
-.cards>a+a,.t-buscar #res>a+a,.t-mais .cards>a+a{border-top:1px solid var(--linha)}
+:is(.cards,.cR)>a,.t-buscar :is(#res,.cR)>a,.t-mais .cards>a{grid-template-columns:1fr auto auto;justify-items:stretch;align-content:center;min-height:50px;padding:8px 12px 8px 13px;border:0;border-radius:0;box-shadow:none;background:none}
+.cards>a+a,.cards>*+.cR,.cards>.cR+a,.t-buscar #res>a+a,.t-buscar #res>*+.cR,.t-buscar #res>.cR+a,.t-mais .cards>a+a{border-top:1px solid var(--linha)}
 .cards:has(+.procC){border-bottom:0;border-radius:var(--r) var(--r) 0 0}.procC{margin-top:0;border-radius:0}.procC:not(:has(+.procC)){border-radius:0 0 var(--r) var(--r)}.procC:has(+.procC){border-radius:0}:not(.cards)+.procC{margin-top:10px;border-top-left-radius:var(--r);border-top-right-radius:var(--r)}
-.cards>a::after{content:"";grid-column:3;grid-row:1;width:7px;height:7px;border:solid var(--sua);border-width:1.5px 1.5px 0 0;transform:rotate(45deg);opacity:.7}
-.cards>a b,.t-buscar #res>a b{font-size:var(--t);font-weight:600}.cards .sua{margin-top:1px;text-wrap:pretty}.cards :focus-visible{outline-offset:-3px}
-.cards>:not(a){margin:0;padding:12px 13px}
+:is(.cards,.cR)>a::after{content:"";grid-column:3;grid-row:1;width:7px;height:7px;border:solid var(--sua);border-width:1.5px 1.5px 0 0;transform:rotate(45deg);opacity:.7}
+:is(.cards,.cR)>a b,.t-buscar :is(#res,.cR)>a b{font-size:var(--t);font-weight:600}.cards .sua{margin-top:1px;text-wrap:pretty}.cards :focus-visible{outline-offset:-3px}
+.cards>:not(a,.cR){margin:0;padding:12px 13px}
 
+.cR>a:first-child{border-radius:0}.cR>a:first-child::after{display:none}.cards .rap{padding:0 13px;border:0;border-left:1px solid var(--linha);border-radius:0;box-shadow:none;background:none}.cards .rap::after{display:none}
+.t-ficha .cab,.t-rapida .cab{position:relative}.estrela{position:absolute;top:-10px;right:0;justify-content:flex-end}:is(.t-ficha,.t-rapida) .cab h1{padding-right:34px}
 /* paciente grave no Início: quatro atalhos numa superfície, separados por linha */
 .grav{padding:0;margin-top:12px;overflow:hidden}.grav h2 a{min-height:44px;padding:0 13px;font-size:15px}
 .grav .row{gap:1px;margin:0;border-top:1px solid var(--alertaLn);background:var(--alertaLn)}.grav .btn{min-height:46px;padding:5px 10px;border:0;border-radius:0;box-shadow:none;background:linear-gradient(var(--alertaBg),var(--alertaBg)),var(--card);font-size:14px;font-weight:550;line-height:1.2}
@@ -1231,6 +1244,54 @@ const FICHAS = [
     conduta: 'Triagem: preferir NEWS, NEWS2, MEWS ou SIRS ao qSOFA.\nLactato e hemoculturas, de preferência antes do antimicrobiano.\nCom choque: antimicrobiano imediato, idealmente em até 1 h do reconhecimento.\nSem choque, sepse provável ou definida: também imediato, idealmente em até 1 h.\nSem choque, sepse possível: investigar rápido; se a suspeita persistir, em até 3 h.\nEscolha conforme foco e protocolo local.\nCristaloide, de preferência balanceado: ao menos 30 mL/kg nas primeiras 3 h se hipoperfusão ou choque.\nSe a hipotensão persistir após o bolus inicial: vasopressor, com PAM inicial de 65 mmHg (60 a 65 se ≥ 65 anos); pode começar em veia periférica. No choque instável, avaliar começar junto com o volume.\nControle do foco, idealmente em até 6 h, e UTI.' },
 ];
 
+// Busca por nome popular, sintoma e abreviação. É só índice: não entra na ficha, na receita nem no detector de identificador.
+// Com acento porque o termo aparece no resultado ("infecção de urina → Cistite aguda").
+const POP = {
+  dorToracica: ['aperto no peito', 'dor no peito', 'pressão no peito', 'peso no peito', 'queimação no peito', 'pontada no peito', 'ataque do coração', 'infarto'],
+  dispneia: ['falta de ar', 'cansaço', 'embolia no pulmão', 'trombo no pulmão', 'coágulo no pulmão', 'TEP'],
+  asma: ['chiado no peito', 'peito chiando', 'chiadeira', 'bronquite', 'bronquite asmática', 'ataque de asma', 'falta de ar com chiado'],
+  pac: ['pneumonia', 'tosse com catarro', 'tosse com febre', 'infecção no pulmão', 'infecção pulmonar', 'pulmão inflamado', 'PAC'],
+  dengue: ['dor atrás dos olhos', 'febre com dor no corpo', 'dor no corpo', 'manchas no corpo com febre', 'mosquito da dengue', 'zika', 'chikungunya'],
+  gea: ['diarreia', 'vômito', 'vômito e diarreia', 'virose', 'virose intestinal', 'intoxicação alimentar', 'dor de barriga', 'barriga solta', 'intestino solto', 'infecção intestinal', 'desidratação', 'sangue nas fezes', 'GEA'],
+  otiteExterna: ['dor de ouvido', 'ouvido inflamado', 'infecção de ouvido', 'ouvido de nadador', 'água no ouvido', 'fungo no ouvido'],
+  oma: ['dor de ouvido', 'ouvido inflamado', 'infecção de ouvido', 'ouvido vazando', 'pus no ouvido', 'OMA'],
+  garganta: ['dor de garganta', 'garganta inflamada', 'garganta inchada', 'infecção de garganta', 'placa na garganta', 'pus na garganta', 'dor para engolir', 'amígdala inflamada', 'amigdalite'],
+  cistite: ['infecção de urina', 'infecção urinária', 'ardência para urinar', 'ardor para urinar', 'dor para urinar', 'dor ao urinar', 'queimação ao urinar', 'xixi ardendo', 'ardência no xixi', 'infecção na bexiga', 'urina com cheiro forte', 'vontade de urinar toda hora', 'ITU'],
+  pielo: ['infecção de urina', 'infecção urinária', 'infecção nos rins', 'infecção no rim', 'rim inflamado', 'dor lombar com febre', 'dor nas costas com febre', 'ITU'],
+  cefaleia: ['dor de cabeça', 'enxaqueca', 'cabeça doendo', 'cabeça latejando', 'dor na cabeça'],
+  lombalgia: ['dor nas costas', 'dor na coluna', 'dor lombar', 'dor na lombar', 'costas travadas', 'coluna travada', 'travou a coluna', 'mau jeito nas costas', 'nervo ciático', 'dor no ciático', 'hérnia de disco', 'bico de papagaio', 'lumbago'],
+  abdome: ['dor na barriga', 'dor abdominal', 'apêndice', 'apêndice inflamado', 'dor no pé da barriga à direita', 'cólica'],
+  fratura: ['osso quebrado', 'quebrou o braço', 'quebrou a perna', 'torceu o pé', 'pé torcido', 'tornozelo torcido', 'torção', 'pancada', 'queda', 'dedo quebrado', 'pulso aberto', 'bateu o joelho', 'pisou em prego', 'tétano'],
+  febreCrianca: ['febre', 'criança com febre', 'bebê com febre', 'febre no bebê', 'febre infantil', 'criança quente'],
+  anafilaxia: ['alergia grave', 'choque anafilático', 'choque alérgico', 'garganta fechando por alergia', 'picada de inseto', 'picada de abelha', 'picada de marimbondo'],
+  avc: ['derrame', 'derrame cerebral', 'boca torta', 'fraqueza de um lado', 'perdeu a força de um lado', 'rosto torto', 'fala enrolada', 'AVC', 'AVE', 'AIT'],
+  sepse: ['infecção grave', 'infecção generalizada', 'infecção no sangue', 'septicemia', 'choque séptico'],
+  ivas: ['gripe', 'gripado', 'resfriado', 'nariz entupido', 'nariz escorrendo', 'coriza', 'espirro', 'espirrando', 'tosse', 'tosse seca', 'sinusite', 'virose respiratória', 'síndrome gripal', 'covid', 'coronavírus'],
+  crupe: ['tosse de cachorro', 'tosse rouca', 'rouquidão', 'laringite', 'barulho ao respirar', 'falta de ar na criança'],
+  bronquiolite: ['chiado no bebê', 'bebê chiando', 'bebê cansado', 'falta de ar no bebê', 'tosse no bebê', 'bebê com catarro no peito', 'VSR'],
+  colicaRenal: ['pedra no rim', 'pedra nos rins', 'cólica de rim', 'dor no rim', 'dor nos rins', 'crise de rim', 'sangue na urina', 'xixi com sangue'],
+  celulite: ['infecção de pele', 'infecção na pele', 'perna vermelha', 'perna inchada e vermelha', 'pele vermelha e quente', 'furúnculo', 'pus na pele', 'ferida infeccionada', 'pé diabético', 'olho inchado', 'isipela'],
+  epistaxe: ['sangramento no nariz', 'sangramento nasal', 'nariz sangrando', 'sangue no nariz', 'sangrando pelo nariz'],
+  hipertensiva: ['pressão alta', 'pico de pressão', 'pressão subiu', 'pressão descontrolada', 'pressão nas alturas', 'pressão 18 por 12', 'pressão 20 por 12'],
+  urticaria: ['alergia', 'alergia na pele', 'alergia a remédio', 'alergia a comida', 'reação alérgica', 'placas vermelhas', 'placas vermelhas na pele', 'coceira', 'coceira no corpo', 'empolado', 'vergões', 'calombos', 'inchaço no rosto', 'lábio inchado'],
+  hipoglicemia: ['açúcar baixo', 'açúcar no sangue baixo', 'glicose baixa', 'glicemia baixa', 'excesso de insulina', 'suor frio e tremor'],
+  convulsao: ['ataque epiléptico', 'epilepsia', 'crise convulsiva', 'se debateu', 'se debatendo', 'virou os olhos', 'mordeu a língua', 'tremedeira', 'febre com convulsão', 'convulsão por febre'],
+  cetoacidose: ['diabetes descompensado', 'diabetes descontrolado', 'açúcar alto', 'glicose alta', 'glicemia alta', 'coma diabético', 'hálito de acetona', 'CAD'],
+  dpoc: ['enfisema', 'bronquite crônica', 'pulmão de fumante', 'falta de ar no fumante', 'chiado no idoso', 'catarro purulento', 'DPOC'],
+  icd: ['água no pulmão', 'coração inchado', 'coração fraco', 'coração grande', 'inchaço nas pernas', 'pernas inchadas', 'falta de ar ao deitar', 'falta de ar deitado', 'ICC'],
+  hipercalemia: ['potássio alto', 'potássio elevado', 'perdeu a diálise', 'faltou à diálise', 'fraqueza nas pernas'],
+  intoxicacao: ['envenenamento', 'tomou veneno', 'veneno de rato', 'chumbinho', 'tomou remédio demais', 'tomou muito remédio', 'overdose', 'produto de limpeza', 'água sanitária', 'bebida adulterada', 'tentativa de suicídio', 'usou droga'],
+  escroto: ['dor no testículo', 'dor no saco', 'saco inchado', 'testículo inchado', 'testículo torcido', 'ovo inchado', 'batida no testículo', 'caxumba no testículo', 'hérnia na virilha'],
+  pelvica: ['dor no pé da barriga', 'dor embaixo da barriga', 'dor no baixo ventre', 'sangramento vaginal', 'sangramento na gravidez', 'gestante sangrando', 'menstruação que não para', 'menstruação aumentada', 'gravidez nas trompas', 'cólica menstrual', 'aborto', 'cisto no ovário', 'infecção no útero', 'mioma'],
+  scaSupra: ['infarto', 'ataque cardíaco', 'infarto com supra', 'IAM com supra'],
+  scaSem: ['princípio de infarto', 'infarto sem supra', 'angina', 'troponina positiva', 'SCA'],
+  aorta: ['aneurisma de aorta', 'aorta rasgada', 'dor rasgando o peito', 'dor nas costas súbita'],
+  sincope: ['desmaio', 'desmaiou', 'perdeu os sentidos', 'apagou', 'quase desmaio', 'queda de pressão', 'queda com perda de consciência'],
+  taqui: ['coração acelerado', 'coração disparado', 'batedeira no peito', 'palpitação', 'arritmia', 'FA', 'TSV'],
+  bradi: ['coração lento', 'pulso lento', 'frequência baixa', 'batimento baixo', 'marca-passo', 'BAV'],
+  glicemia: ['açúcar alto', 'glicose alta', 'glicemia alta', 'diabético internado', 'esquema de insulina', 'correção de insulina'],
+};
+
 // ===== MODELOS DE QUEIXA =====
 // hda: [chave, rótulo, opções, 'm' se aceita várias] | sint: sintomas | alarme: sinais de alarme (perguntar) | exame: achados | hip: hipóteses para VOCÊ escolher
 const INICIO = ['súbito', 'progressivo'];
@@ -1871,9 +1932,18 @@ function escoreLinha(e, resp) { const r = pontuar(e, resp); if (r.falta || (e.pr
   const det = e.it.every(it => it[1][0][0] === 'Não') ? pos.filter(x => x[1][0] === 'Sim').map(x => x[0]).join(', ') || 'nenhum critério presente' : pos.map(x => `${x[0]} ${n(x[1][1])}`).join(', ');
   return e.regra ? `${e.nome}: regra ${r.int[0]} (${det}).` : `${e.nome}: ${n(r.tot)} ${Math.abs(r.tot) === 1 ? 'ponto' : 'pontos'}, ${r.int[0]} (${det}).`; }
 function cockcroft(idade, peso, cr, sexo) { const x = (140 - idade) * peso / (72 * cr), v = sexo === 'F' ? x * 0.85 : x; return { v, L: [`(140 − ${n(idade)}) × ${n(peso)} kg ÷ (72 × ${n(cr)} mg/dL) = ${n(x)} mL/min`, ...(sexo === 'F' ? [`Sexo feminino: × 0,85 = ${n(v)} mL/min`] : [])] }; }
-// Busca sem acento
-function buscar(q, fichas) { const t = semAcento(q).split(/[^a-z0-9]+/).filter(x => x && !['de', 'no', 'na', 'do', 'da', 'com', 'em', 'e'].includes(x)); if (!t.length) return fichas;
-  return fichas.map(f => { const nome = semAcento(f.nome), sin = semAcento(f.sin), sub = semAcento(f.sub), al = semAcento([...f.alarme, ...f.perg].join(' ')); const tem = (txt, w) => (' ' + txt.replace(/[^a-z0-9]+/g, ' ')).includes(' ' + w); let s = 0, tot = 0; t.forEach(w => { const z = tem(nome, w) ? 10 : tem(sin, w) ? 6 : tem(sub, w) ? 4 : tem(al, w) ? 1 : 0; if (z) tot++; s += z; }); const lim = x => x.replace(/[^a-z0-9]+/g, ' ').trim(); if (sin.split(',').some(x => lim(x) === lim(semAcento(q)))) s += 8; return [f, tot === t.length ? s : 0]; }).filter(x => x[1]).sort((a, b) => b[1] - a[1]).map(x => x[0]); }
+// Busca sem acento. O erro de digitação (uma letra a mais, a menos, trocada ou invertida) só entra quando a busca exata não acha nada
+const semLig = q => semAcento(q).split(/[^a-z0-9]+/).filter(x => x && !['de', 'no', 'na', 'do', 'da', 'com', 'em', 'e'].includes(x));
+const quaseIgual = (a, b) => { if (a === b) return true; if (Math.abs(a.length - b.length) > 1) return false; let i = 0, j = 0; while (i < a.length && a[i] === b[i]) i++; while (j < Math.min(a.length, b.length) - i && a.at(-1 - j) === b.at(-1 - j)) j++;
+  const x = a.slice(i, a.length - j), y = b.slice(i, b.length - j); return x.length < 2 && y.length < 2 || x.length === 2 && x === y[1] + y[0]; };
+const casa = (txt, w, erro) => { const l = semAcento(txt).replace(/[^a-z0-9]+/g, ' '); return (' ' + l).includes(' ' + w) || !!erro && w.length > 3 && !/\d/.test(w) && l.split(' ').some(x => x.length > 4 && quaseIgual(w, x)); };
+function buscar(q, fichas) { const t = semLig(q); if (!t.length) return fichas; const lim = x => semAcento(x).replace(/[^a-z0-9]+/g, ' ').trim();
+  const passa = erro => fichas.map(f => { const sin = [f.sin, ...(POP[f.id] || [])].join(','), al = erro ? '' : [...f.alarme, ...f.perg].join(' '); let s = 0, tot = 0; t.forEach(w => { const z = casa(f.nome, w, erro) ? 10 : casa(sin, w, erro) ? 6 : casa(f.sub, w) ? 4 : casa(al, w) ? 1 : 0; if (z) tot++; s += z; }); if (sin.split(',').some(x => lim(x) === lim(q))) s += 8; return [f, tot === t.length ? s : 0]; }).filter(x => x[1]).sort((a, b) => b[1] - a[1]).map(x => x[0]);
+  const r = passa(0); return r.length ? r : passa(1); }
+// Termo popular que trouxe a ficha, para mostrar no resultado. Vazio quando o próprio nome da ficha já casa
+function porque(q, f) { const t = semLig(q), acha = erro => (POP[f.id] || []).filter(x => t.every(w => casa(x, w, erro))).sort((a, b) => a.length - b.length)[0]; return !t.length || t.every(w => casa(f.nome, w, 1)) ? '' : acha(0) || acha(1) || ''; }
+// A palavra só aparece nos sinais de alarme ou nas perguntas: a ficha não é sobre ela ("glaucoma" na asma)
+const soCita = (q, f) => semLig(q).some(w => ![f.nome, f.sin, f.sub, ...(POP[f.id] || [])].some(x => casa(x || '', w, 1)));
 
 // ===== EVOLUÇÃO EM BLOCOS: o mesmo formato no prontuário do Plantão e na anamnese da remoção =====
 // p.sis: achado do exame por sistema, 'p' presente ou 'a' ausente; sem nada, não examinado. p.ev: os outros campos do formato.
@@ -7590,7 +7660,7 @@ function siSoAqui() { const s = siLe(); if (!s || (!s.fora.length && !s.dfora)) 
 const siTx = v => v == null || v === '' || v === false ? '' : typeof v !== 'object' ? String(v) : Array.isArray(v) ? v.map(siTx).filter(Boolean).join('; ') : typeof v.t === 'string' ? v.t : Object.entries(v).map(([k, x]) => [k, siTx(x)]).filter(x => x[1]).map(([k, x]) => `${k}: ${NOMEST[x] || x}`).join('; ');
 const SIMODO = { anamnese: 'Anamnese', evolucao: 'Evolução', ficha: 'Passagem' }, siVal = v => !v ? '' : Object.values(v).map(siTx).filter(Boolean).join('. ');
 // [rótulo, campos do paciente, texto]. Primeiro o que muda dose e segurança. Campo que não está aqui cai em "Outras marcações"
-const SIC = [['Alergia', ['alSt', 'al', 'alTxt'], p => p.alSt ? cap(alergiaTxt(p)) : ''], ['Medicação em uso', ['medSt', 'medTxt', 'emuso'], p => p.medSt === 'nega' ? 'Nega' : p.medSt ? [...p.emuso.map(i => (EMUSO.find(x => x[0] === i) || [i, i])[1]), p.medTxt].filter(Boolean).join(', ') || 'Usa, sem dizer qual' : ''], ['Peso', ['peso'], p => p.peso && `${p.peso} kg`], ['Idade', ['idade', 'un'], p => String(p.idade).trim() && idadeTxt(p)], ['Sexo', ['sexo'], p => ({ F: 'Feminino', M: 'Masculino' })[p.sexo]], ['Gestação', ['gest'], p => ({ sim: 'Sim', nao: 'Não' })[p.gest]], ['Função renal', ['clcr'], p => p.clcr && `ClCr ${p.clcr} mL/min`],
+const SIC = [['Alergia', ['alSt', 'al', 'alTxt'], p => p.alSt ? cap(alergiaTxt(p)) : ''], ['Medicação em uso', ['medSt', 'medTxt', 'emuso'], p => p.medSt === 'nega' ? 'Nega' : p.medSt ? [...p.emuso.map(i => (EMUSO.find(x => x[0] === i) || [i, i])[1]), p.medTxt].filter(Boolean).join(', ') || 'Usa, sem dizer qual' : ''], ['Peso', ['peso'], p => p.peso && `${p.peso} kg`], ['Idade', ['idade', 'un', 'idoso'], p => String(p.idade).trim() ? idadeTxt(p) : p.idoso ? 'Idoso, sem idade' : ''], ['Sexo', ['sexo'], p => ({ F: 'Feminino', M: 'Masculino' })[p.sexo]], ['Gestação', ['gest'], p => ({ sim: 'Sim', nao: 'Não' })[p.gest]], ['Função renal', ['clcr'], p => p.clcr && `ClCr ${p.clcr} mL/min`],
   ['Iniciais', ['ini']], ['Queixa', ['modelo', 'qp', 'tempo'], p => [(MODELOS[p.modelo] || {}).nome, p.qp, p.tempo && `há ${p.tempo}`].filter(Boolean).join(', ')], ['Caracterização', ['hda', 'dor'], p => [siVal(p.hda), p.dor && `Dor ${p.dor} de 10`].filter(Boolean).join('. ')], ['Sintomas e sinais de alarme', ['ach']], ['História', ['hdaTxt']], ['Subjetivo', ['subj']], ['Antecedentes', ['com', 'antTxt']], ['Hábitos', ['hab']], ['Revisão de sistemas', ['rev']],
   ['Sinais vitais', ['vit'], p => [...VIT.map(([k, r, u]) => p.vit[k] && `${r} ${p.vit[k]} ${u}`), p.vit.o2 && (p.vit.o2 === 'O2' ? 'com O2' : 'em ar ambiente')].filter(Boolean).join(', ')], ['Exame físico', ['ex', 'exTxt', 'sis']], ['Funcionalidade, exame por sistemas e conduta', ['ev'], p => [p.ev.func, ...evEF({ ...p, pronto: 1, exTxt: '', ex: {}, sis: {}, vit: {} }), ...evCond({ ...p, conduta: '', plano: '' })].filter(Boolean).join('. ')], ['Exames complementares', ['examesTxt']], ['Escores', ['esc', 'resp'], p => [siVal(p.esc), ...Object.entries(p.resp).filter(([k, r]) => !p.esc[k] && Object.keys(r).length).map(([k, r]) => `${(ESCORES.find(e => e.id === k) || { nome: k }).nome}: ${siPl(Object.keys(r).length, 'critério marcado', 'critérios marcados')}`)].filter(Boolean).join('. ')],
   ['Hipóteses', ['hip', 'hipTxt', 'dx', 'difs']], ['Avaliação', ['aval']], ['Conduta', ['conduta']], ['Plano', ['plano']], ['Passagem de plantão', ['dih', 'interc', 'exPend', 'pend', 'vigiar', 'medCrit']], ['Dengue', ['den'], p => [p.den.g && `Grupo ${p.den.g}`, p.den.al && `sinais de alarme ${p.den.al === 'sim' ? 'presentes' : 'ausentes'}`, p.den.vo && `${p.den.vo === 'sim' ? 'consegue' : 'não consegue'} beber`].filter(Boolean).join(', ')],
@@ -8602,6 +8672,120 @@ const ACOES_LV = {
   lvCiente: () => { P.rlOk = lvGraves().join('|'); document.querySelectorAll('.bloq').forEach(x => x.remove()); agenda(); return 0; },
 };
 
+// ===== PACIENTE ESPECIAL NO TOPO DA FICHA: gestante, idoso, doença renal e alergia =====
+// Os botões só ligam campos que já existem (gestação, idade, doença renal crônica, alergia). Não há regra nem dose aqui: quem troca, ajusta ou bloqueia é o motor, com o que a ficha já traz.
+const DRC = 'doença renal crônica', PERFIS = [['gest', 'Gestante'], ['idoso', 'Idoso'], ['renal', 'Doença renal'], ['alergia', 'Alergia']];
+// Idoso sem idade: o motor calcula com 65 anos e a cópia fica travada até a pessoa ler. Com idade informada, vale a idade (60 anos ou mais)
+novoPaciente = (velho => () => ({ ...velho(), idoso: false }))(novoPaciente);
+const idosoSem = p => !!p.idoso && idadeA(p) == null, pRx = p => idosoSem(p) ? { ...p, idade: '65', un: 'anos' } : p;
+montarReceita = (antes => p => { const r = antes(pRx(p)); if (idosoSem(p)) r.alertas.unshift([2, 'Idade não informada: com Idoso ligado, o app usou 65 anos. Informe a idade.']); return r; })(montarReceita);
+const perfOn = p => { const a = idadeA(p), c = num(p.clcr); return { gest: p.gest === 'sim', idoso: a != null ? a >= 60 : !!p.idoso, renal: rimRuim(p) || (c > 0 && c < 60), alergia: p.alSt === 'sim' }; };
+// Fichas com alternativa ou ajuste já escrito para o perfil, na receita ou no texto. testes/perfil.js varre as respostas e confere
+const PF_ALT = Object.fromEntries(Object.entries({
+  gest: 'dispneia asma pac dengue gea otiteExterna oma garganta cistite pielo cefaleia lombalgia abdome fratura ivas colicaRenal celulite hipertensiva urticaria convulsao cetoacidose icd escroto pelvica taqui',
+  idoso: 'dispneia dengue fratura sepse ivas colicaRenal hipertensiva convulsao cetoacidose pelvica scaSupra scaSem taqui glicemia',
+  renal: 'dispneia pac gea otiteExterna oma garganta cistite pielo lombalgia ivas celulite hipertensiva urticaria hipoglicemia convulsao cetoacidose dpoc icd hipercalemia escroto pelvica scaSupra scaSem taqui glicemia',
+}).map(([k, l]) => [k, l.split(' ')]));
+const PF_RE = { gest: /(?<!não )\bgestantes?\b|\bna gestação\b|\bpuérper[ao]\b/i, idoso: /\bidos[oa]s?\b|\b(?:60|65|75) anos\b/i, renal: /ClCr|\bTFG\b|(?:função|doença|insuficiência|disfunção) renal|renal crônico|\bdiálise\b|hemodiálise|\brim comprometido/i, alergia: /alergi/i };
+const pfFicha = (f, k) => { const re = PF_RE[k]; return [...new Set([...[...f.conduta.split('\n'), ...f.fluxo.map(([q, s, nao]) => `${q} Sim: ${s}${nao ? ` Não: ${nao}` : ''}`)].filter(x => re.test(x)), ...(f.listas || []).flatMap(([t, l]) => (re.test(t) ? l : l.filter(x => re.test(x))).map(x => `${t}: ${x}`))])]; };
+const pfSem = (p, k) => k === 'gest' ? { ...p, gest: 'nao' } : k === 'idoso' ? { ...p, idoso: false, idade: '40', un: 'anos' } : k === 'renal' ? { ...p, clcr: '', com: { ...p.com, [DRC]: 'a' } } : { ...p, alSt: 'nega' };
+const PF_GERAL = /^(?:Gestante: itens|Gestação não|\d+ anos ou mais|Idade não|Alergia referida sem|Alergia não|Função renal não|Creatinina|Sem receita de alta|Medicações)/;
+// O que os perfis ligados mudaram nesta receita: [{ id, ctx, sai, entra, txt, motivo, ks }], e os avisos que só existem por causa deles
+function perfilMuda(p) { const on = perfOn(p), ks = PERFIS.map(x => x[0]).filter(k => on[k]), mapa = r => Object.fromEntries([...r.unidade, ...r.alta].map(i => [i.id, i])), R = montarReceita(p), B = montarReceita(ks.reduce(pfSem, p)), S = Object.fromEntries(ks.map(k => [k, montarReceita(pfSem(p, k))])), A = mapa(R), V = mapa(B), chave = i => i && i.d ? itemTexto(i) : '', m = [];
+  const de = (a, b) => { const l = ks.filter(k => a(S[k]) !== b); return l.length ? l : ks; }; // nenhum muda sozinho: é a soma deles
+  new Set([...Object.keys(V), ...Object.keys(A)]).forEach(id => { const x = V[id], y = A[id]; if (chave(x) === chave(y)) return; const c = x && x.d && y && y.cand.find(z => z.o.d === x.d);
+    m.push({ id, ctx: id.split(':')[0], sai: x && x.d && !(y && y.d === x.d) ? x.d : '', entra: y && y.d && !(x && x.d === y.d) ? y.d : '', dose: x && y && x.d === y.d ? y.d : '', txt: y && y.d ? y.l2 : '', motivo: (c && c.motivo) || '', bloq: !!(x && x.d && y && !y.d), ks: de(r => chave(mapa(r)[id]), chave(y)) }); });
+  const s = R.semAlta.filter(t => !B.semAlta.includes(t)).map(t => ({ semAlta: t, ks: de(r => r.semAlta.includes(t) ? 1 : 0, 1) }));
+  const av = R.alertas.filter(([, t]) => !PF_GERAL.test(t) && !B.alertas.some(z => z[1] === t)).map(([g, t]) => ({ g, t, ks: de(r => r.alertas.some(z => z[1] === t) ? 1 : 0, 1) }));
+  return { on: ks, m, s, av }; }
+
+// ---------- tela: botões e o que mudou. Nada daqui entra na cópia nem no PDF ----------
+function perfilHtml(f) { const on = perfOn(P), ks = PERFIS.filter(x => on[x[0]]), m = U.tg.m; delete U.tg.m;
+  const bt = `<div class="perf" role="group" aria-label="Paciente especial">${PERFIS.map(([k, t]) => `<button class="chip" data-a="perfil" data-v="${k}" aria-pressed="${!!on[k]}">${t}</button>`).join('')}</div>${m ? `<p class="sua" role="status">${esc(m)}</p>` : ''}`; if (!ks.length) return bt;
+  const q = f.rx ? perfilMuda({ ...P, rx: P.rx.includes(f.rx) ? P.rx : [...P.rx, f.rx] }) : { m: [], s: [], av: [] }, nomes = l => l.map(k => PERFIS.find(x => x[0] === k)[1].toLowerCase()).join(' + '), dr = d => esc(DR[d].nome), muda = k => [...q.m, ...q.s, ...q.av].some(x => x.ks.includes(k));
+  const li = [...q.m.map(x => `<li>${x.dose ? `<b>Ajustou</b> ${dr(x.dose)}: ${esc(x.txt)}` : `${x.sai ? `<b>Saiu</b> ${dr(x.sai)}` : ''}${x.entra ? `${x.sai ? '. ' : ''}<b>Entrou</b> ${dr(x.entra)}` : x.bloq ? ', sem substituto na receita' : ''}.`} <span class="sua">${x.ctx === 'alta' ? 'Em casa' : 'Na unidade'}, por ${esc(x.motivo || nomes(x.ks))}.</span></li>`), ...q.s.map(x => `<li><b>Sem receita de alta</b>: ${esc(x.semAlta)}.</li>`), ...q.av.map(x => `<li>${esc(x.t)}</li>`)].join('');
+  const rev = t => `<p><span class="selo">${t}: sem alternativa validada nesta ficha — revisar</span></p>`, sua = t => `<p class="sua">${t}</p>`, ir = (k, t) => f.rx ? ` <button class="btn lk" data-a="rxFalta" data-v="${k}">${t}</button>` : '';
+  const st = ks.map(([k, t]) => k === 'alergia' ? (!P.al.length && !P.alTxt.trim() ? sua('Alergia: marque a quê, abaixo.') : q.m.some(x => x.bloq && x.ks.includes(k)) ? rev(t) : !muda(k) ? sua('Alergia: nenhum item desta receita muda.') : '') : `${!PF_ALT[k].includes(f.id) ? rev(t) : !muda(k) ? sua(`${t}: nada muda com as respostas atuais.`) : ''}${k === 'renal' && !num(P.clcr) ? sua(`Doença renal fica nos antecedentes do paciente. O ajuste de dose depende do ClCr.${ir('clcr', 'Informar o ClCr')}`) : k === 'idoso' && idosoSem(P) ? sua(`Sem idade, valem 65 anos, e a cópia trava até você conferir.${ir('idade', 'Informar a idade')}`) : ''}`).join('');
+  const fi = ks.map(([k, t]) => [t, pfFicha(f, k)]).filter(x => x[1].length).map(([t, l]) => `<details><summary>O que a ficha diz: ${t.toLowerCase()} (${l.length})</summary>${listaHtml(l)}</details>`).join('');
+  return `${bt}<div class="pfR" role="status">${on.alergia ? `<details ${U.tg.al || !P.al.length ? 'open' : ''}><summary>Alergia a: ${esc(lista(P.al.map(i => (ALERGIAS.find(x => x[0] === i) || [i, i])[1]))) || (P.alTxt.trim() ? 'escrita no paciente' : 'marcar')}</summary><div class="chips">${ALERGIAS.map(([i, t]) => chip('al', i, P.al.includes(i), t)).join('')}</div></details>` : ''}${li ? `<ul>${li}</ul>` : ''}${st}${fi}</div>`; }
+const ACOES_PF = { perfil: k => { const on = perfOn(P)[k], g = U.tg; g.al = k === 'alergia' && !on;
+  if (k === 'gest') { if (on) { P.gest = g.gest || ''; if (g.sexo === '') P.sexo = ''; delete g.gest; delete g.sexo; } else if (P.sexo === 'M') g.m = 'O paciente está como sexo masculino. Corrija o sexo para ligar Gestante.'; else { g.gest = P.gest; g.sexo = P.sexo; P.sexo = 'F'; P.gest = 'sim'; } }
+  if (k === 'idoso') { if (idadeA(P) != null) g.m = `Vale a idade informada, ${idadeTxt(P)}. Para mudar, corrija a idade.`; else P.idoso = !P.idoso; }
+  if (k === 'renal') { if (!on) { g.renal = P.com[DRC] || ''; P.com[DRC] = 'p'; } else { if (g.renal) P.com[DRC] = g.renal; else delete P.com[DRC]; delete g.renal; if (perfOn(P).renal) g.m = num(P.clcr) ? `Continua ligado pelo ClCr de ${P.clcr} mL/min.` : 'Continua ligado pelo que está escrito no texto do paciente.'; } }
+  if (k === 'alergia') { if (on) { P.alSt = !P.al.length && !P.alTxt.trim() && g.alSt || ''; delete g.alSt; } else { g.alSt = P.alSt; P.alSt = 'sim'; } } // com alergia marcada, desligar volta a "não perguntado", nunca a "nega"
+  return 1; } };
+
+// ---------- selo "consta na RENAME" (só na tela: nunca entra em itemTexto, receitaTexto nem no PDF) ----------
+// Cada item foi conferido linha a linha no Apêndice A da RENAME 2024 (Portaria GM/MS 6.324/2024): princípio ativo, forma e concentração.
+// 1: todas as formas que o app escreve constam. Expressão: só a forma que casar com nome + apresentação.
+// A vigente é a RENAME 2026 (Portaria GM/MS 12.741/2026). O selo só aparece quando a edição conferida é a vigente:
+// para ligar, conferir `l` na lista de 2026 e trocar `conferida`.
+const RENAME = { conferida: '2024', vigente: '2026', l: {
+  dipirona: /gotas/, paracetamol: 1, sro: 1, ciprofloxacino: 1, cefalexina: 1, ibuprofeno: /50 mg\/mL/, amoxicilina: 1, azitromicina: /500 mg|200 mg\/5 mL/, amoxclav: /500\/125/, ceftriaxona: /frasco-ampola 1 g|frasco 1 g/,
+  benzatina: 1, clindamicina: /cápsula 300 mg/, nitrofurantoina: 1, smxtmp: 1, sf: 1, sfNasal: 1, sfCad: 1, sfIc: 1, sfHk: 1, ondansetrona: /comprimido 8 mg/, naproxeno: 1, prednisona: 1, predUrt: 1, budform: 1, budform4: 1,
+  salbutamol: 1, salbNebDp: 1, salbHk: 1, ipratropio: 1, magnesio: 1, mgObst: 1, mgTa: 1, adrenalina: 1, adrNeb: 1, adrenBr: 1, aas: 1, aasSca: 1, isossorbida: 1, isoIc: 1, isoSca: 1, metronidazol: /comprimido 250 mg/,
+  vacTet: 1, sat: 1, ighat: 1, oseltamivir: 1, nmvr: 1, dexameta: /4 mg\/mL/, captopril: 1, furosemida: 1, furoVo: 1, furoPed: 1, nifedipina: 1, loratadina: 1, glic50Hg: 1, glic10Hg: 1, glic5Hg: 1, g10Hk: 1, kclCad: 1,
+  insCad: 1, insHk: 1, insTx: 1, bicCad: 1, bicHk: 1, bicTx: 1, doxiDp: 1, levoDp: 1, umeviDp: 1, tiolDp: 1, formoDp: 1, hidroDp: 1, aczIc: 1, hctzIc: 1, dobutIc: 1, dobutBr: 1, dopaBr: 1, hidrTx: 1, atroTx: 1, atroBr: 1, naloTx: 1, flumTx: 1,
+  diazTx: 1, bipeTx: 1, carvTx: 1, cocPv: 1, mpaPv: 1, txaPv: /comprimido/, clopSca: 1, enoxSca: 1, enoxPl: 1, atorSca: 1, amioTa: 1, veraTa: 1, propaTa: 1 } };
+// Sem dose calculada não há forma escrita, então não há o que afirmar
+function naRename(i) { const v = RENAME.l[i.d]; return !!(v && i.ap) && (v === 1 || v.test(`${i.l1.split(' — ')[0]} ${i.ap}`)); }
+// Outra opção que a própria ficha já traz, livre para este paciente e com dose calculada
+function outrasRx(i, p) { const q = pRx(p), a = idadeA(q), cr = ehCrianca(q); return i.cand.filter(c => !c.motivo && c.o.d !== i.d && !/^\[/.test(posologia(c.o, q, cr, a, i.ctx).l2)).map(c => DR[c.o.d].nome); }
+function seloRx(i, p, troca) { const s = RENAME.conferida === RENAME.vigente && naRename(i), o = troca ? outrasRx(i, p) : [];
+  return `${s ? '<p class="sua ren"><span class="selo">RENAME — conferir disponibilidade local</span></p>' : ''}${o.length ? `<p class="sua ren">Se não tiver, em Trocar por: ${esc(o.join(' ou '))}.</p>` : ''}`; }
+
+// Revisão das fichas: os seis blocos padrão e o que falta em cada uma. É checklist de tela: não entra na ficha, na cópia nem no PDF
+const BLOCOS = [['alarme', 'sinais de alarme'], ['unidade', 'medicação na unidade'], ['alta', 'receita pra casa'], ['sint', 'sintomáticos'], ['orient', 'orientações'], ['retorno', 'sinais de retorno']];
+// Sintomático é o item da receita que alivia dor, febre, náusea, nariz entupido, coceira, agitação ou falta de ar
+const SINTOMA = /(?:^|\s)(?:dor|febre|náusea|vômitos?|migrânea|cólica|urticária|higiene nasal|agitação|distonia|alívio|crise de asma)(?=$|[\s,])/i;
+// A orientação de alta destas fichas só traz o retorno (testes/revisao.js confere)
+const SO_RETORNO = ['pac', 'oma', 'garganta', 'cistite', 'pielo', 'febreCrianca'];
+// Proposta, a confirmar pelo médico: quando o bloco não se aplica e por quê
+const NA_INTERNA = t => ({ alta: t, orient: t, retorno: t }), NA_CAUSA = 'o sintoma passa com a correção da causa, que já está na ficha', NA_SEMNOVO = 'a alta desta ficha é só com orientação e revisão do que já usa';
+const NAO_APLICA = {
+  avc: NA_INTERNA('a ficha interna em unidade de AVC'), sepse: NA_INTERNA('a ficha interna em UTI'), scaSupra: NA_INTERNA('a ficha interna em UTI'),
+  aorta: NA_INTERNA('a suspeita não recebe alta; afastada, segue a ficha da queixa'),
+  cetoacidose: { ...NA_INTERNA('a ficha trata só internado'), sint: NA_CAUSA }, glicemia: { ...NA_INTERNA('esquema só do internado; a alta está em texto na ficha, pela HbA1c'), sint: NA_CAUSA },
+  cistite: { unidade: 'tratamento todo por via oral, em casa; febre ou dor lombar levam à pielonefrite' },
+  hipoglicemia: { alta: NA_SEMNOVO, sint: NA_CAUSA }, hipercalemia: { alta: NA_SEMNOVO, sint: NA_CAUSA }, bradi: { alta: NA_SEMNOVO, sint: NA_CAUSA }, intoxicacao: { alta: NA_SEMNOVO }, scaSem: { alta: NA_SEMNOVO },
+  taqui: { sint: NA_CAUSA }, icd: { sint: NA_CAUSA },
+  sincope: { unidade: 'a conduta da ficha não usa remédio', alta: NA_SEMNOVO, sint: 'a conduta da ficha não usa remédio' },
+};
+// { bloco: 'ok' | 'falta' | motivo de não se aplicar }
+function blocosDe(f) { const x = RX[f.rx], it = x ? [...x.unidade, ...x.alta] : [], o = !!(x && x.orient), ha = { alarme: f.alarme.length, unidade: x && x.unidade.length, alta: x && x.alta.length, sint: it.some(i => SINTOMA.test(i.ind)), orient: o && !SO_RETORNO.includes(f.id), retorno: o && /\b(?:volt(?:ar|e)|retorno)\b/i.test(String(x.orient)) };
+  return Object.fromEntries(BLOCOS.map(([k]) => [k, ha[k] ? 'ok' : (NAO_APLICA[f.id] || {})[k] || 'falta'])); }
+const faltaDe = f => { const b = blocosDe(f); return BLOCOS.filter(([k]) => b[k] === 'falta').map(x => x[1]); };
+const vRevisao = () => { const l = FICHAS.map(f => ({ f, b: blocosDe(f), fa: faltaDe(f) })), com = l.filter(x => x.fa.length), na = l.map(x => [x.f, BLOCOS.filter(([k]) => !['ok', 'falta'].includes(x.b[k]))]).filter(x => x[1].length);
+  const c = x => `<a href="#ficha-${x.f.id}"><span><b>${esc(x.f.nome)}</b>${x.fa.length ? `<span class="selo fal">falta: ${esc(x.fa.join(', '))}</span>` : '<span class="sua">nada faltando</span>'}</span></a>`;
+  return `<div class="cab"><h1>Revisão das fichas</h1><p class="sua">Os blocos padrão são ${esc(lista(BLOCOS.map(x => x[1])))}. Falta bloco em ${com.length} de ${l.length} fichas. É checklist seu: o app não preenche, e nada daqui vai para a receita.</p></div>
+<div class="cards">${com.map(c).join('')}${l.filter(x => !x.fa.length).map(c).join('')}</div>
+<h2>Não se aplica</h2><p class="sua">Motivos propostos pelo app. Confirme ao validar.</p><ul>${na.map(([f, k]) => `<li><b>${esc(f.nome)}:</b> ${[...new Set(k.map(([i]) => blocosDe(f)[i]))].map(m => `${esc(lista(k.filter(([i]) => blocosDe(f)[i] === m).map(x => x[1])))} (${esc(m)})`).join('; ')}.</li>`).join('')}</ul>${AVISO}`; };
+
+// ===== FAVORITOS, RECENTES, MAIS USADAS E MODO RÁPIDO =====
+// Só ids de ficha e contagem, numa chave à parte: a sincronização não lê esta chave, e nela não entra nada de paciente
+const CHU = 'plantao.uso', USO_MAX = 6;
+const usoLe = () => { const d = ler(loc, CHU) || {}; return { fav: Array.isArray(d.fav) ? d.fav : [], rec: Array.isArray(d.rec) ? d.rec : [], n: d.n && typeof d.n === 'object' ? d.n : {} }; };
+const usoFav = id => usoLe().fav.includes(id), usoPoe = d => gravar(loc, CHU, d);
+function usoAbriu() { const [t, id] = rota(); if (!['ficha', 'rapida'].includes(t) || !todas().some(f => f.id === id)) return; const d = usoLe(); d.rec = [id, ...d.rec.filter(x => x !== id)].slice(0, 20); d.n[id] = (d.n[id] || 0) + 1; usoPoe(d); }
+// Favoritos primeiro, depois recentes, depois as mais abertas. Ficha que já apareceu não repete
+function usoHtml() { const d = usoLe(), vistos = new Set(), pega = (l, max) => l.map(id => todas().find(f => f.id === id)).filter(f => f && !vistos.has(f.id)).slice(0, max).map(f => (vistos.add(f.id), f));
+  const linha = (t, l, fav) => l.length ? `<div class="usoL"><h2>${t}</h2><div>${l.map(f => `<span class="usoF"><a href="#ficha-${f.id}">${esc(f.nome)}</a>${fav && f.rx ? `<a class="rap" href="#rapida-${f.id}" aria-label="Receita de ${esc(f.nome)}">Receita</a>` : ''}</span>`).join('')}</div></div>` : '';
+  const h = linha('Favoritos', pega(d.fav, 99), 1) + linha('Recentes', pega(d.rec, USO_MAX)) + linha('Mais usadas', pega(Object.keys(d.n).filter(k => d.n[k] > 1).sort((a, b) => d.n[b] - d.n[a]), USO_MAX));
+  return h && `${h}${d.rec.length ? '<button class="btn lk" data-a="usoLimpa">Limpar recentes e contadores</button>' : ''}`; }
+const estrela = id => { const on = usoFav(id); return `<button class="estrela" data-a="fav" data-v="${esc(id)}" aria-pressed="${on}" aria-label="Favoritar" title="Favoritar"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m12 3.5 2.6 5.4 5.9.8-4.3 4.1 1 5.9L12 16.9l-5.2 2.8 1-5.9L3.5 9.7l5.9-.8z"/></svg></button>`; };
+
+// Modo rápido: direto na receita da ficha. Pula a anamnese; os perfis ligados, os alertas e as travas da cópia são os mesmos
+const rapF = id => todas().find(x => x.id === id && x.rx);
+// A receita rápida anterior, que ninguém montou à mão, dá lugar à nova. Receita montada no paciente nunca é trocada nem misturada sem perguntar
+function rapAbriu() { const [t, id] = rota(), f = t === 'rapida' && rapF(id); if (!f || P.rx.includes(f.rx)) return; if (!P.rx.length || (U.rap && P.rx.join() === U.rap)) { P.rx = [f.rx]; U.rap = f.rx; mudou(); } }
+const rapDoca = h => { const alta = h.includes('id="rxTexto"'), uni = h.includes('id="rxUni"'), b = (v, t, p) => `<button class="btn ${p}" data-a="copiar" data-v="${v}">${t}</button>`; return alta || uni ? `<div class="row">${alta ? b('#rxTexto', h.includes('Copiar orientação') ? 'Copiar orientação' : 'Copiar receita', 'p') : ''}${uni ? b('#rxUni', 'Copiar prescrição', alta ? '' : 'p') : ''}</div>` : ''; };
+function vRapida(id) { const f = rapF(id); if (!f) return vFicha(id);
+  const on = P.rx.includes(f.rx), h = rxLado(f, 1);
+  return `<div class="cab"><h1>${esc(f.nome)}</h1>${estrela(id)}<p class="sua">Receita rápida. <a href="#ficha-${id}">Abrir a ficha inteira</a></p><div id="perfil">${perfilHtml(f)}</div></div>
+${on ? `<div class="rapR">${h}</div><div class="doca" id="rapD">${rapDoca(h)}</div>` : `<div class="av"><b>Este paciente já tem receita de ${esc(lista(P.rx.map(nomeCond)))}.</b><div class="row"><button class="btn p" data-a="rapSo" data-v="${f.rx}">Só ${esc(f.nome)}</button><button class="btn" data-a="rx" data-v="${f.rx}">Juntar as duas</button></div></div>`}${AVISO}`; }
+const ACOES_AT = { fav: v => { const d = usoLe(); d.fav = alterna(d.fav, v); usoPoe(d); document.querySelector('.estrela').outerHTML = estrela(v); document.querySelector('.estrela').focus({ preventScroll: true }); return 0; },
+  usoLimpa: () => { const { fav } = usoLe(); usoPoe({ fav, rec: [], n: {} }); desenhar(); return 0; }, rapSo: v => { P.rx = [v]; U.rap = v; return 1; } };
+
 // ===== TELAS =====
 const INI = /^(\p{Lu}\.){0,5}$/u; // iniciais: letra e ponto, até 5
 const CONTEUDO = '2026-12-24.2'; // mude ao revisar o conteúdo: as validações antigas voltam a "revisar"
@@ -8620,7 +8804,7 @@ const salvarC = () => { gravar(loc, 'plantao.pref', C); sincGravou(); };
 const CHP = 'plantao.pacs', MAXPAC = 10, TAPA = '[identificador retirado]';
 const FORA_ID = ['lib', 'res', 'so', 'modo', 'modelo', 'pesoOk', 'resp', 'rx', 'rxOp', 'rxOff', 'hda', 'ach', 'ex', 'com', 'hab', 'rev', 'al', 'emuso', 'hip', 't0', 'cron'];
 const idNovo = () => Date.now().toString(36) + Math.random().toString(36).slice(2, 7);
-const telaVazia = () => ({ sub: 'escores', calc: 'pcm', calcOp: {}, cr: '', saida: null, falta: null, velho: false, mesc: null, rxEd: {}, lin: {}, rol: {}, gs: gsNovo(), verT: false }), SALVA_U = ['sub', 'calc', 'calcOp', 'cr', 'saida', 'velho', 'rxEd', 'lin', 'gs'];
+const telaVazia = () => ({ sub: 'escores', calc: 'pcm', calcOp: {}, cr: '', saida: null, falta: null, velho: false, mesc: null, rxEd: {}, lin: {}, rol: {}, gs: gsNovo(), verT: false, tg: {}, rap: '' }), SALVA_U = ['sub', 'calc', 'calcOp', 'cr', 'saida', 'velho', 'rxEd', 'lin', 'gs'];
 const vazio = () => ({ id: idNovo(), p: { ...novoPaciente(), resp: {}, gv: gvNovo(), cron: cronNovo() }, u: telaVazia() });
 const temPac = (p = P) => { const z = novoPaciente(); return Object.keys(z).some(k => !['t0', 'modo', 'un', 'lib', 'pesoOk', 'so', 'res', 'hist'].includes(k) && JSON.stringify(p[k]) !== JSON.stringify(z[k])) || gvTem(p) || L.some(x => x.p === p && docTem(x.id)); };
 // Tira do que vai para o aparelho qualquer trecho que pareça identificar o paciente
@@ -8723,17 +8907,18 @@ const hoje = () => new Date().toLocaleDateString('pt-BR'), agora = () => new Dat
 
 // ---------- Buscar ----------
 const hrefDe = f => f.it ? `escore-${f.id}` : f.rota ? `${TUDOD.includes(f) ? 'documentos' : 'grave'}-${f.rota}` : `ficha-${f.id}`;
-const cartoes = l => l.map(f => `<a href="#${hrefDe(f)}"><span><b>${esc(f.nome)}</b><span class="sua">${esc(f.sub)}</span></span>${val(f) ? '<span class="selo ok">validada</span>' : ''}</a>`).join('') || `<p style="margin-top:12px">Nenhuma ficha para "${esc(U.q)}". Tente um sinônimo ou crie a ficha.</p>`;
+const porQ = (q, f) => { const x = porque(q, f); return x ? `<span class="porq">${esc(x)} →</span> ` : ''; };
+const cartoes = (l, q = '') => l.map(f => { const a = `<a href="#${hrefDe(f)}"><span><b>${porQ(q, f)}${esc(f.nome)}</b><span class="sua">${q.trim() && soCita(q, f) ? `"${esc(q.trim())}" só é citado nesta ficha` : esc(f.sub)}</span></span>${val(f) ? '<span class="selo ok">validada</span>' : ''}</a>`; return q.trim() && f.rx ? `<div class="cR">${a}<span class="rapS"><a class="rap" href="#rapida-${f.id}" aria-label="Receita de ${esc(f.nome)}">Receita</a></span></div>` : a; }).join('') || `<p style="margin-top:12px">Nada encontrado para "${esc(q)}". Tente outro termo ou crie a ficha.</p>`;
 // Um selo só no topo da grade: some apenas quando todas as fichas mostradas foram validadas
 const seloTopo = l => l.every(val) ? '' : `<span class="selo">revisar antes de usar${l.some(val) ? ', exceto as validadas' : ''}</span>`;
 const abertos = () => { const l = L.filter(x => temPac(x.p)); return `<section class="painel so-d"><h2>Pacientes abertos</h2>${l.map(x => `<button class="linhaP" data-a="aba" data-v="${x.id}" data-g="paciente"><b>${x.ident || x.conf ? '<i class="preso" role="img" aria-label="cópia bloqueada"></i>' : ''}${esc(x.p.ini || 'Sem iniciais')}, ${esc(idadeTxt(x.p))}</b><span class="sua">${esc(queixaAba(x.p))}</span></button>`).join('') || '<p class="sua">Nenhum paciente aberto.</p>'}<button class="btn" data-a="novaAba">Abrir paciente novo</button></section>`; };
 const vBuscar = () => `<div class="cab"><h1>O que chegou?</h1><p class="sua">Queixa, doença ou sinônimo. Não precisa de acento.</p></div>
 <input class="busca so-m" id="q" type="search" placeholder="Ex.: aperto no peito" value="${esc(U.q)}" autocomplete="off" enterkeyhint="search" aria-label="Buscar ficha">
-<div class="c2"><section class="grav"><h2><a href="#grave">Paciente grave</a></h2><div class="row">${GRAVES.map(g => `<a class="btn" href="#grave-${g.rota}">${esc(g.nome)}</a>`).join('')}</div></section>
-<div class="topoF"><h2>Fichas</h2><span id="seloT">${seloTopo(achados())}</span></div><div class="cards" id="res">${cartoes(achados())}</div>
+<div class="c2"><div id="uso">${usoHtml()}</div><section class="grav"><h2><a href="#grave">Paciente grave</a></h2><div class="row">${GRAVES.map(g => `<a class="btn" href="#grave-${g.rota}">${esc(g.nome)}</a>`).join('')}</div></section>
+<div class="topoF"><h2>Fichas</h2><span id="seloT">${seloTopo(achados())}</span></div><div class="cards" id="res">${cartoes(achados(), U.q)}</div>
 <div class="row"><a class="btn so-d" href="#fichas">Ver as ${todas().length} fichas</a><a class="btn" href="#nova-ficha">Adicionar uma ficha minha</a></div>${AVISO}</div>
 <div class="c3">${abertos()}<div id="diaA">${diaAtalho()}</div></div>`;
-const vFichas = () => `<div class="topoF"><h1>Fichas</h1><span>${seloTopo(todas())}</span></div><p class="sua">${todas().length} condições.<span class="so-d"> Ctrl+K busca por sintoma ou sinônimo.</span></p><div class="cards">${cartoes(todas())}</div><div class="row"><a class="btn" href="#nova-ficha">Adicionar uma ficha minha</a></div>${AVISO}`;
+const vFichas = () => `<div class="topoF"><h1>Fichas</h1><span>${seloTopo(todas())}</span></div><p class="sua">${todas().length} condições.<span class="so-d"> Ctrl+K busca por sintoma ou sinônimo.</span></p><div class="cards">${cartoes(todas())}</div><div class="row"><a class="btn" href="#nova-ficha">Adicionar uma ficha minha</a><a class="btn" href="#revisao">O que falta em cada ficha</a></div>${AVISO}`;
 const vMais = () => `<h1>Mais</h1><div class="cards">${[['grave', 'Paciente grave', 'Síndromes, bomba, intubação, eletrólitos'], ['escores', 'Escores e doses', 'HEART, CURB-65, dose por peso, ClCr'], ['fichas', 'Fichas', `${todas().length} condições`], ['documentos', 'Documentos', 'Atestado, encaminhamento, procedimento'], ['diario', 'Diário', 'Registros deste plantão'], ...(ctTem ? [['conta', 'Sincronização', siOn() ? siTopo()[0] : 'PC e celular, com conta']] : [])].map(([h, t, s]) => `<a href="#${h}"><span><b>${t}</b><span class="sua">${s}</span></span></a>`).join('')}</div>${AVISO}`;
 // Conduta em linhas: só na tela. Corta em ponto ou ponto e vírgula fora de parênteses e destaca o tempo-alvo. O texto do campo, que é o copiado, não muda
 const condAcoes = l => l.split(/(?<=[.;])\s+(?![^([]*[)\]])/), CONDT = /\b(?:(?<!piorar )em até \d+(?: a \d+)? (?:min|h|dias?)\b|(?<=[Aa]lto: )até \d+ h\b|nos primeiros \d+ min\b|porta-(?:agulha|balão) (?:de|abaixo de) \d+ min\b|(?:n[ao]s? )?primeir[ao]s? (?:\d+ )?h(?:oras?)?\b|na [12]ª hora\b)/g;
@@ -8745,7 +8930,7 @@ function vFicha(id) {
   // Atalhos da ficha: o primeiro vai para baixo, junto do polegar; os outros ficam depois dos sinais de alarme
   const at = [f.modelo && `<button class="btn p" data-a="abrirModelo" data-v="${f.modelo}">Montar paciente</button>`, f.rx && `<button class="btn" data-a="abrirRx" data-v="${f.rx}">Rascunho de receita</button>`, ...(f.esc || []).map(e => `<a class="btn" href="#escore-${e}">${esc(ESCORES.find(x => x.id === e).nome)}</a>`), f.calc && `<button class="btn" data-a="abrirCalc" data-v="${f.calc[0]}">Dose por peso</button>`].filter(Boolean);
   const S = (t, a) => a && a.length ? `<h2>${t}</h2>${listaHtml(a)}` : '';
-  return `<div class="cab"><h1>${esc(f.nome)}</h1><p class="sua">${esc(f.sub)}</p><p id="selo">${selo(f)}</p>${idf.length ? `<div class="av g">Há identificador nesta ficha. Edite e retire: a cópia está bloqueada.<ul>${tiraHtml(idf)}</ul></div>` : ''}</div>
+  return `<div class="cab"><h1>${esc(f.nome)}</h1>${estrela(id)}<p class="sua">${esc(f.sub)}</p><p id="selo">${selo(f)}</p>${idf.length ? `<div class="av g">Há identificador nesta ficha. Edite e retire: a cópia está bloqueada.<ul>${tiraHtml(idf)}</ul></div>` : ''}<div id="perfil">${perfilHtml(f)}</div></div>
 <div class="c1">${f.alarme.length ? `<section class="alarmeLista"><h2>Sinais de alarme</h2>${alarmeHtml(f.alarme)}</section>` : ''}
 ${S('Perguntas-chave', f.perg)}${S('Exame físico dirigido', f.exame)}</div>
 <div class="c2"><div><h2>Conduta inicial (rascunho editável)</h2>${condHtml(f, 1)}
@@ -8848,7 +9033,7 @@ const alItem = (r, i) => avG(doItem(r, i));
 function alertasRx(r) { const it = new Set([...r.unidade, ...r.alta].flatMap(i => doItem(r, i))), resto = r.alertas.filter(x => !it.has(x)), falta = ANTES.map(([re, bt]) => { const l = resto.filter(x => re.test(x[1])); return { l, bt }; }).filter(x => x.l.length), usados = new Set(falta.flatMap(x => x.l)), outros = resto.filter(x => !usados.has(x)), h = `${r.trocas.map(t => `<div class="av"><span class="troca">Troca feita:</span> ${esc(t)}.</div>`).join('')}${avG(outros)}`;
   return `${falta.length ? `<section class="av antes ${falta.some(x => x.l.some(y => y[0] > 1)) ? 'g' : ''}"><h3>Antes de prescrever</h3><ul>${falta.map(({ l, bt }) => `<li>${l.map(([g, t]) => `<p${g > 1 ? ' class="g"' : ''}>${esc(t)}</p>`).join('')}<div>${bt.map(([a, v, t]) => `<button class="btn" data-a="${a}" data-v="${v}">${t}</button>`).join('')}</div></li>`).join('')}</ul></section>` : ''}${h ? `<h2>Alertas</h2>${h}` : r.alertas.length ? '' : '<h2>Alertas</h2><p>Nenhum alerta automático. Confira assim mesmo.</p>'}`; }
 function rxRes() { const r = montarReceita(P), tem = P.rx.length;
-  const it = i => { const off = P.rxOff.includes(i.id), k = i.id + ':' + i.d, kd = i.ctx + ':' + i.d; return `<div class="item ${off ? 'off' : ''}"><b>${i.d ? esc(DR[i.d].nome) : 'Sem opção automática segura: definir manualmente'}</b><div class="sua">Para ${esc(lista(i.inds))}${i.juntou ? '. Um item só para as duas condições' : ''}</div>${alItem(r, i)}${i.cand.length > 1 || !i.d ? `<label>Trocar por<select data-troca="${i.id}" ${i.d ? '' : 'disabled'}>${i.cand.map(c => `<option value="${c.o.d}" ${c.o.d === i.d ? 'selected' : ''} ${c.motivo ? 'disabled' : ''}>${esc(DR[c.o.d].nome)}${c.motivo ? `, excluído: ${esc(c.motivo)}` : ''}</option>`).join('')}</select></label>` : ''}
+  const it = i => { const off = P.rxOff.includes(i.id), k = i.id + ':' + i.d, kd = i.ctx + ':' + i.d; return `<div class="item ${off ? 'off' : ''}"><b>${i.d ? esc(DR[i.d].nome) : 'Sem opção automática segura: definir manualmente'}</b><div class="sua">Para ${esc(lista(i.inds))}${i.juntou ? '. Um item só para as duas condições' : ''}</div>${off || !i.d ? '' : seloRx(i, P, 1)}${alItem(r, i)}${i.cand.length > 1 || !i.d ? `<label>Trocar por<select data-troca="${i.id}" ${i.d ? '' : 'disabled'}>${i.cand.map(c => `<option value="${c.o.d}" ${c.o.d === i.d ? 'selected' : ''} ${c.motivo ? 'disabled' : ''}>${esc(DR[c.o.d].nome)}${c.motivo ? `, excluído: ${esc(c.motivo)}` : ''}</option>`).join('')}</select></label>` : ''}
 ${i.cand.filter(c => c.motivo).map(c => `<div class="av g">${esc(DR[c.o.d].nome)} fora: ${esc(c.motivo)}.</div>`).join('')}${off || !i.d ? '' : `${i.retido ? `<div class="av g">${esc(i.motivo)}</div>` : ''}${i.base != null ? `<label>Duração em dias${i.fx ? ` (fonte: ${i.fx[0]} a ${i.fx[1]})` : ''}<input data-dias="${esc(kd)}" id="dias-${esc(kd)}" ${dec} value="${i.dias}"></label>${(i.fx ? i.dias < i.fx[0] || i.dias > i.fx[1] : i.dias !== i.base) ? `<div class="av">Duração diferente da fonte (${i.fx ? `${i.fx[0]} a ${i.fx[1]}` : i.base} dias).</div>` : ''}` : ''}<label>Na receita (editável)<textarea data-rx="${esc(k)}" data-auto="${esc(itemTexto(i))}" id="rx-${esc(k)}">${esc(textoEditado(P, i) ?? itemTexto(i))}</textarea></label>
 <div class="sua confere"><p><b>Dose máxima:</b> ${esc(i.max || 'não informada na fonte')}</p>${i.dur ? `<p><b>Duração na fonte:</b> ${esc(i.dur)}</p>` : ''}${i.nota ? `<p><b>Nota:</b> ${esc(i.nota)}</p>` : ''}<p><b>Fonte:</b> ${esc(fontes(i.f))}</p></div>${i.conta && i.conta.length ? `<details open><summary>Conta</summary><div class="conta"><ol>${i.conta.map(l => `<li>${esc(l)}</li>`).join('')}</ol>${i.notaCalc ? `<p class="sua" style="margin:8px 0 0">${esc(i.notaCalc)}</p>` : ''}</div></details>` : ''}`}<button class="btn lk" data-a="offRx" data-v="${i.id}">${off ? 'Devolver à receita' : 'Retirar'}</button></div>`; };
   const saida = (id, tit, ctx) => `<h3>${tit}</h3><textarea id="${id}" class="out" aria-label="${tit}">${esc(editado(U.rxEd[id], receitaTexto(P, ctx)))}</textarea><div class="row"><button class="btn p" data-a="copiar" data-v="#${id}">Copiar ${ctx === 'alta' ? 'receita' : 'prescrição'}</button><button class="btn" data-a="pdAbre" data-v="#${id}">Exportar PDF</button></div>`, temAlta = !r.semAlta.length && (r.alta.length || P.rxExtra.some(e => e.trim()));
@@ -8863,7 +9048,7 @@ const geaBloco = () => `<div class="campo"><h3>Gastroenterite: hidratação</h3>
 <h3>Sangue nas fezes com comprometimento?</h3>${seg('geaDis', [['', 'Não avaliado'], ['nao', 'Não'], ['sim', 'Sim'], ['imuno', 'Sim, e imunodeficiente']], P.geaDis)}<p class="sua">Comprometimento: queda do estado geral, febre alta persistente, dor abdominal, tenesmo ou sinal sistêmico (MS).</p></div>`;
 const pieBloco = () => `<div class="campo"><h3>Pielonefrite: onde tratar</h3>${P.gest === 'sim' ? '<p>Gestante: internar para antibiótico IV (FEBRASGO).</p>' : seg('pieDest', [['', 'Não avaliado'], ['amb', 'Ambulatorial'], ['int', 'Internar']], P.pieDest)}<p class="sua"><b>Internar:</b> sepse ou obstrução. <b>Considerar:</b> não tolera via oral, desidratação, gestante, alteração urológica, diabetes, imunossupressão (NICE).</p>
 <h3>Quinolona nos últimos 12 meses, ou germe resistente antes?</h3>${seg('pieQ', [['', 'Não perguntado'], ['nao', 'Não'], ['sim', 'Sim']], P.pieQ)}</div>`;
-const perguntasBloco = () => { const l = PERGRX.filter(q => q.se(P)); return l.length ? `<div class="campo">${l.map((q, i) => `${q.g ? `${i ? '</div><div class="campo">' : ''}<h3>${q.g}</h3>` : ''}<span class="sua">${q.t}</span>${(o => o.length > 3 || o.some(x => x[1].length > 16) ? `<div class="chips">${o.map(([v, r]) => chip(q.k, v, P[q.k] === v, r)).join('')}</div>` : seg(q.k, o, P[q.k]))(typeof q.ops === 'function' ? q.ops(P) : q.ops)}${q.leg ? `<p class="sua">${q.leg}</p>` : ''}`).join('')}</div>` : ''; };
+const perguntasBloco = () => { const l = PERGRX.filter(q => q.se(pRx(P))); return l.length ? `<div class="campo">${l.map((q, i) => `${q.g ? `${i ? '</div><div class="campo">' : ''}<h3>${q.g}</h3>` : ''}<span class="sua">${q.t}</span>${(o => o.length > 3 || o.some(x => x[1].length > 16) ? `<div class="chips">${o.map(([v, r]) => chip(q.k, v, P[q.k] === v, r)).join('')}</div>` : seg(q.k, o, P[q.k]))(typeof q.ops === 'function' ? q.ops(P) : q.ops)}${q.leg ? `<p class="sua">${q.leg}</p>` : ''}`).join('')}</div>` : ''; };
 const febBloco = () => `<div class="campo"><h3>Febre na criança: sinal de alarme?</h3>${seg('febAl', [['', 'Não avaliado'], ['nao', 'Não'], ['sim', 'Sim']], P.febAl)}<p class="sua">Prostração, gemência, mancha que não some à pressão, rigidez de nuca, fontanela abaulada, enchimento capilar ≥ 3 s, SpO2 ≤ 95%, FC ou FR alta para a idade, convulsão.</p>
 <h3>Suspeita de dengue?</h3>${seg('febDen', [['', 'Não avaliada'], ['nao', 'Não'], ['sim', 'Sim']], P.febDen)}<p class="sua">O ibuprofeno só é liberado com "Não".</p></div>`;
 // Os textos copiáveis acompanham o que foi editado nos cartões
@@ -8873,11 +9058,11 @@ const rxPerg = () => `${P.rx.includes('dengue') ? denBloco() : ''}${P.rx.include
 // Receita ao lado da ficha. Antes de "Montar aqui" é só prévia: não entra no paciente e não tem cópia
 // Os dados ficam abertos enquanto falta resposta; completos, recolhem para a receita subir. Quem abriu à mão continua com eles abertos
 let rxDadosOn = false; document.addEventListener('toggle', e => { const t = e.target; if (t.id === 'rxDados' && String(t.open) !== t.dataset.ini) rxDadosOn = t.open; }, true);
-function rxLado(f) { const on = P.rx.includes(f.rx), quem = temPac() ? nomePac(at) : 'aba em branco', cab = `<h2>Receita <span class="sua">${esc(quem)}</span></h2>`;
-  if (on) { const dados = idBloco() + rxPerg() + alBloco() + medBloco() + perguntasBloco(), abre = rxDadosOn || /data-v="" aria-pressed="true"/.test(dados) || !num(P.peso) || idadeA(P) == null || (P.rx.includes('dengue') && !P.den.g);
+function rxLado(f, rapido) { const on = P.rx.includes(f.rx), quem = temPac() ? nomePac(at) : 'aba em branco', cab = `<h2>Receita <span class="sua">${esc(quem)}</span></h2>`;
+  if (on) { const dados = idBloco() + rxPerg() + alBloco() + medBloco() + perguntasBloco(), abre = rxDadosOn || !rapido && (/data-v="" aria-pressed="true"/.test(dados) || !num(P.peso) || idadeA(P) == null || (P.rx.includes('dengue') && !P.den.g));
     return `${cab}<div class="chips">${P.rx.map(k => chip('rx', k, 1, nomeCond(k))).join('')}</div><details id="rxDados" data-ini="${abre}" ${abre ? 'open' : ''}><summary>Dados que mudam a receita</summary>${dados}</details><div id="rxRes">${rxRes()}</div>`; }
   return `${cab}<p class="sua">Prévia${P.rx.length ? ` junto com ${esc(lista(P.rx.map(nomeCond)))}` : ''}. Só entra no paciente se você montar.</p><button class="btn p" data-a="rx" data-v="${f.rx}">Montar aqui</button>${U.rxD === f.rx ? `<details open><summary>Dados que mudam a receita</summary>${idBloco()}${alBloco()}${medBloco()}</details>` : ''}<div id="rxPrev">${rxPrevia(f)}</div>`; }
-function rxPrevia(f) { const r = montarReceita({ ...P, rx: [...P.rx, f.rx] }), it = i => `<div class="item"><b>${i.d ? esc(DR[i.d].nome) : 'Sem opção automática segura: definir manualmente'}</b>${alItem(r, i)}${i.d ? `<p class="rxP">${esc(itemTexto(i))}</p>` : ''}</div>`;
+function rxPrevia(f) { const r = montarReceita({ ...P, rx: [...P.rx, f.rx] }), it = i => `<div class="item"><b>${i.d ? esc(DR[i.d].nome) : 'Sem opção automática segura: definir manualmente'}</b>${i.d ? seloRx(i, P) : ''}${alItem(r, i)}${i.d ? `<p class="rxP">${esc(itemTexto(i))}</p>` : ''}</div>`;
   return `${alertasRx(r)}${r.unidade.length ? `<h3>Fazer na unidade</h3>${r.unidade.map(it).join('')}` : ''}<h3>Receita de alta</h3>${r.semAlta.length ? r.semAlta.map(m => `<div class="av g">Sem receita de alta: ${esc(m)}.</div>`).join('') : r.alta.map(it).join('') || '<p class="sua">Sem item de alta com fonte para esta condição.</p>'}`; }
 const vReceita = () => `<div class="cab"><h1>Receita e conduta</h1><p class="sua">Rascunho para você conferir, ajustar e assumir. Medicamento controlado fica fora: use o receituário especial.</p></div>
 <div class="c1"><div><h2>Condições</h2><div class="chips rxCond">${Object.keys(RX).sort((a, b) => P.rx.includes(b) - P.rx.includes(a)).map(k => chip('rx', k, P.rx.includes(k), nomeCond(k))).join('')}</div>
@@ -8887,9 +9072,9 @@ const vReceita = () => `<div class="cab"><h1>Receita e conduta</h1><p class="sua
 const rota = () => { const h = location.hash.slice(1) || 'buscar', i = h.indexOf('-'); return i < 0 ? [h, ''] : [h.slice(0, i), h.slice(i + 1)]; };
 const rolam = () => [...document.querySelectorAll('#v .c1,#v .c2,#v .c3')];
 // O item aceso depende do menu à vista: lateral no computador, inferior no celular
-function pintaNav() { const t = rota()[0], aba = (DESK.matches ? { ficha: 'fichas', nova: 'fichas', editar: 'fichas', receita: 'paciente', escores: 'paciente', escore: 'paciente', versoes: 'paciente', mais: 'buscar' } : { ficha: 'buscar', nova: 'buscar', editar: 'buscar', fichas: 'mais', escores: 'mais', escore: 'mais', grave: 'mais', documentos: 'mais', diario: 'mais', conta: 'mais', versoes: 'paciente' })[t] || t, sub = { escore: 'escores' }[t] || t;
+function pintaNav() { const t = rota()[0], aba = (DESK.matches ? { ficha: 'fichas', rapida: 'fichas', revisao: 'fichas', nova: 'fichas', editar: 'fichas', receita: 'paciente', escores: 'paciente', escore: 'paciente', versoes: 'paciente', mais: 'buscar' } : { ficha: 'buscar', rapida: 'buscar', nova: 'buscar', editar: 'buscar', fichas: 'mais', revisao: 'mais', escores: 'mais', escore: 'mais', grave: 'mais', documentos: 'mais', diario: 'mais', conta: 'mais', versoes: 'paciente' })[t] || t, sub = { escore: 'escores' }[t] || t;
   document.querySelectorAll('nav a,#sub a').forEach(a => a.hash === '#' + (a.closest('#sub') ? sub : aba) ? a.setAttribute('aria-current', 'page') : a.removeAttribute('aria-current')); }
-function desenhar(topoTela) { const [t, id] = rota(), m = $('main'), y = m.scrollTop, cs = topoTela ? [] : rolam().map(e => e.scrollTop), foco = topoTela ? null : document.activeElement; $('#v').className = `t-${t}${t === 'buscar' && U.q ? ' digitando' : ''}`; $('#v').innerHTML = rmModo(t) ? vModo() : t === 'remocao' ? vRemocao(id) : t === 'ficha' ? vFicha(id) : t === 'nova' ? vNova('') : t === 'editar' ? vNova(id) : t === 'paciente' ? vPaciente() : t === 'escores' ? vEscores() : t === 'escore' ? vEscore(id) : t === 'receita' ? vReceita() : t === 'aberta' ? vAberta() : t === 'grave' ? vGrave(id) : t === 'documentos' ? vDocumentos(id) : t === 'diario' ? vDiario() : t === 'fichas' ? vFichas() : t === 'mais' ? vMais() : t === 'conta' && ctTem ? vConta() : t === 'versoes' && ctTem ? vVersoes() : vBuscar();
+function desenhar(topoTela) { const [t, id] = rota(), m = $('main'), y = m.scrollTop, cs = topoTela ? [] : rolam().map(e => e.scrollTop), foco = topoTela ? null : document.activeElement; $('#v').className = `t-${t}${t === 'buscar' && U.q ? ' digitando' : ''}`; $('#v').innerHTML = rmModo(t) ? vModo() : t === 'remocao' ? vRemocao(id) : t === 'ficha' ? vFicha(id) : t === 'nova' ? vNova('') : t === 'editar' ? vNova(id) : t === 'paciente' ? vPaciente() : t === 'escores' ? vEscores() : t === 'escore' ? vEscore(id) : t === 'receita' ? vReceita() : t === 'aberta' ? vAberta() : t === 'grave' ? vGrave(id) : t === 'documentos' ? vDocumentos(id) : t === 'diario' ? vDiario() : t === 'fichas' ? vFichas() : t === 'revisao' ? vRevisao() : t === 'rapida' ? vRapida(id) : t === 'mais' ? vMais() : t === 'conta' && ctTem ? vConta() : t === 'versoes' && ctTem ? vVersoes() : vBuscar();
   pintaNav(); topo(); barra(); altura(); m.scrollTop = topoTela ? 0 : y; rolam().forEach((e, i) => { e.scrollTop = cs[i] || 0; });
   // A tela foi refeita: o foco do teclado volta para o mesmo botão
   if (foco && !foco.isConnected && foco.dataset.a) { const d = foco.dataset, b = [...document.querySelectorAll(`#v [data-a="${d.a}"]`)].find(x => x.dataset.v === d.v && x.dataset.g === d.g); if (b) b.focus({ preventScroll: true }); } }
@@ -8913,7 +9098,7 @@ const idadeMudou = () => { ESCORES.forEach(e => { if (e.auto) { delete P.esc[e.i
 const alterna = (l, v) => l.includes(v) ? l.filter(x => x !== v) : [...l, v];
 const pressiona = (b, on) => b.setAttribute('aria-pressed', on);
 const ACOES = {
-  ...ACOES_G, ...ACOES_D, ...ACOES_DIA, ...ACOES_P, ...ACOES_CT, ...ACOES_SI, ...ACOES_RM, ...ACOES_PD, ...ACOES_LV,
+  ...ACOES_G, ...ACOES_D, ...ACOES_DIA, ...ACOES_P, ...ACOES_CT, ...ACOES_SI, ...ACOES_RM, ...ACOES_PD, ...ACOES_LV, ...ACOES_PF, ...ACOES_AT,
   denG: v => { P.den.g = P.den.g === v ? '' : v; return 1; }, denAl: v => { P.den.al = v; return 1; }, denVo: v => { P.den.vo = v; return 1; }, pesoOk: () => { P.pesoOk = chavePeso(); $('#conta').innerHTML = contaHtml(); },
   naoNome: v => { P.lib = [...P.lib, v]; document.querySelectorAll('.bloq').forEach(x => x.remove()); faixa(); const t = $('#cond'); if (t) salvaCond(t); agenda(); return 0; },
   linha: (v, b) => { const k = b.dataset.g, l = linhas(P[k]); P[k] = alterna(l, v).join('\n'); $('#' + k).value = P[k]; pressiona(b, linhas(P[k]).includes(v)); },
@@ -8956,7 +9141,7 @@ const ACOES = {
 };
 document.addEventListener('click', e => { const b = e.target.closest('[data-a]'); if (!b) return; if (b.tagName === 'A') e.preventDefault(); const r = ACOES[b.dataset.a](b.dataset.v, b); if (r === 0) return; mudou(); if (r === 1) desenhar(); });
 document.addEventListener('input', e => { const t = e.target, d = t.dataset;
-  if (t.id === 'q') { U.q = t.value; $('#res').innerHTML = cartoes(achados()); $('#seloT').innerHTML = seloTopo(achados()); $('#v').classList.toggle('digitando', !!U.q); return; }
+  if (t.id === 'q') { U.q = t.value; $('#res').innerHTML = cartoes(achados(), U.q); $('#seloT').innerHTML = seloTopo(achados()); $('#v').classList.toggle('digitando', !!U.q); return; }
   if (t.id === 'palQ') { pintaPal(); return; }
   if (d.cond) { salvaCond(t); return; }
   if (/^(nf|ct|pd)-/.test(t.id)) return;
@@ -8971,7 +9156,7 @@ document.addEventListener('input', e => { const t = e.target, d = t.dataset;
   if (t.id === 'rxLivre') { U.rxEd.rxLivre = { a: lvTexto(P), t: t.value }; lvAvisa(); return; }
   if (t.id === 'rxTexto' || t.id === 'rxUni') { U.rxEd[t.id] = { a: receitaTexto(P, t.id === 'rxUni' ? 'unidade' : 'alta'), t: t.value }; return; }
   if (t.id === 'linha') { const id = rota()[1]; U.lin[id] = { a: escoreLinha(ESCORES.find(x => x.id === id), P.resp[id]), t: t.value }; return; }
-  if (d.k) { if (d.k === 'ini') { const v = t.value.replace(/\s/g, '').toUpperCase(), ok = /^(\p{Lu}\.){0,4}(\p{Lu}\.?)?$/u.test(v); t.value = ok ? v : INI.test(P.ini) || /^(\p{Lu}\.)*\p{Lu}$/u.test(P.ini) ? P.ini : ''; $('#iniErro').innerHTML = ok ? '' : '<div class="av g">Só iniciais: uma letra e um ponto de cada vez, até 5. Ex.: M.S. Nome ou palavra não entra.</div>'; } const [a, b] = d.k.split('.'); if (b) P[a][b] = t.value; else P[a] = t.value; gvRefaz(); if (a === 'gv') { topo(); clearTimeout(tVer); tVer = setTimeout(faixa, 250); return; } if (a === 'idade') idadeMudou(); if ((a === 'vit' || a === 'ev') && $('#evPa')) $('#evPa').textContent = evPaDif(P); if (a === 'hipTxt') $('#hipRes').innerHTML = hipRes(); if (a === 'exPend' || a === 'vigiar') document.querySelectorAll(`[data-a=linha][data-g=${a}]`).forEach(x => pressiona(x, linhas(P[a]).includes(x.dataset.v))); if ($('#conta')) $('#conta').innerHTML = contaHtml(); if ($('#ccr')) $('#ccr').innerHTML = ccrHtml(); if ($('#rxRes')) { $('#rxRes').innerHTML = rxRes(); altura(); } else if ($('#rxPrev')) $('#rxPrev').innerHTML = rxPrevia(achaF(rota()[1])); if ($('#lvRes')) lvPinta(); mudou(); return; }
+  if (d.k) { if (d.k === 'ini') { const v = t.value.replace(/\s/g, '').toUpperCase(), ok = /^(\p{Lu}\.){0,4}(\p{Lu}\.?)?$/u.test(v); t.value = ok ? v : INI.test(P.ini) || /^(\p{Lu}\.)*\p{Lu}$/u.test(P.ini) ? P.ini : ''; $('#iniErro').innerHTML = ok ? '' : '<div class="av g">Só iniciais: uma letra e um ponto de cada vez, até 5. Ex.: M.S. Nome ou palavra não entra.</div>'; } const [a, b] = d.k.split('.'); if (b) P[a][b] = t.value; else P[a] = t.value; gvRefaz(); if (a === 'gv') { topo(); clearTimeout(tVer); tVer = setTimeout(faixa, 250); return; } if (a === 'idade') idadeMudou(); if ((a === 'vit' || a === 'ev') && $('#evPa')) $('#evPa').textContent = evPaDif(P); if (a === 'hipTxt') $('#hipRes').innerHTML = hipRes(); if (a === 'exPend' || a === 'vigiar') document.querySelectorAll(`[data-a=linha][data-g=${a}]`).forEach(x => pressiona(x, linhas(P[a]).includes(x.dataset.v))); if ($('#conta')) $('#conta').innerHTML = contaHtml(); if ($('#ccr')) $('#ccr').innerHTML = ccrHtml(); if ($('#rxRes')) { $('#rxRes').innerHTML = rxRes(); altura(); } else if ($('#rxPrev')) $('#rxPrev').innerHTML = rxPrevia(achaF(rota()[1])); if ($('#lvRes')) lvPinta(); if ($('#rapD')) $('#rapD').innerHTML = rapDoca($('#rxRes').innerHTML); if ($('#perfil')) $('#perfil').innerHTML = perfilHtml(achaF(rota()[1])); mudou(); return; }
   if (t.id === 'ck') U.calcOp.k = num(t.value); else if (t.id === 'cx') U.calcOp.conc = num(t.value); else if (t.id === 'cr') { U.cr = t.value; $('#ccr').innerHTML = ccrHtml(); return; } else if (d.rx) { P.rxTxt[d.rx] = { auto: d.auto, t: t.value }; refazTextos(); mudou(); return; } else if (d.extra != null) { P.rxExtra[d.extra] = t.value; if ($('#rxTexto')) refazTextos(); else { const y = $('main').scrollTop; $('#rxRes').innerHTML = rxRes(); const c = $('#extra-' + d.extra); c.focus(); c.setSelectionRange(c.value.length, c.value.length); altura(); $('main').scrollTop = y; } mudou(); return; } else return;
   $('#conta').innerHTML = contaHtml(); });
 // Conduta editada: só vai para o aparelho se não tiver identificador
@@ -8982,7 +9167,7 @@ document.addEventListener('focusout', e => { const t = e.target; if (t.dataset &
 document.addEventListener('change', e => { const t = e.target, d = t.dataset; if (t.id === 'calc' || t.id === 'cc') agenda(); if (d.troca) { P.rxOp[d.troca] = t.value; mudou(); desenhar(); } else if (d.dias) { if (num(t.value)) P.rxDias[d.dias] = t.value; else delete P.rxDias[d.dias]; mudou(); desenhar(); } else if (t.id === 'calc') { U.calc = t.value; U.calcOp = {}; desenhar(); } else if (t.id === 'cc') { U.calcOp.ci = +t.value; $('#conta').innerHTML = contaHtml(); } });
 document.addEventListener('focusin', e => { if (e.target.id === 'q' && matchMedia('(pointer:coarse)').matches) { $('#v').classList.add('digitando'); $('main').scrollTop = 0; } });
 // ---------- busca global: Ctrl+K ou Cmd+K ----------
-const pintaPal = () => { $('#palR').innerHTML = buscar($('#palQ').value, [...todas(), ...ESCORES.map(e => ({ sin: '', alarme: [], perg: [], ...e })), ...TUDOG, ...TUDOD]).map((f, i) => `<a role="option" tabindex="-1" id="pal-${i}" href="#${hrefDe(f)}" aria-selected="${!i}"><b>${esc(f.nome)}</b><span class="sua">${esc(f.sub)}</span><small>${f.it ? 'Escore' : f.rota ? TUDOD.includes(f) ? 'Documento' : 'Grave' : 'Ficha'}</small></a>`).join('') || '<p class="sua">Nada encontrado. Tente um sinônimo.</p>'; palMarca(0); };
+const pintaPal = () => { $('#palR').innerHTML = buscar($('#palQ').value, [...todas(), ...ESCORES.map(e => ({ sin: '', alarme: [], perg: [], ...e })), ...TUDOG, ...TUDOD]).map((f, i) => `<a role="option" tabindex="-1" id="pal-${i}" href="#${hrefDe(f)}" aria-selected="${!i}"><b>${porQ($('#palQ').value, f)}${esc(f.nome)}</b><span class="sua">${esc(f.sub)}</span><small>${f.it ? 'Escore' : f.rota ? TUDOD.includes(f) ? 'Documento' : 'Grave' : 'Ficha'}</small></a>`).join('') || '<p class="sua">Nada encontrado. Tente outro termo.</p>'; palMarca(0); };
 const palMarca = n => { const l = [...$('#palR').querySelectorAll('a')], i = (n + l.length) % l.length; l.forEach((a, j) => a.setAttribute('aria-selected', j === i)); if (l[i]) { l[i].scrollIntoView({ block: 'nearest' }); $('#palQ').setAttribute('aria-activedescendant', l[i].id); } };
 const abrePal = () => { if ($('#dlg').open) return; if (!$('#pal').open) $('#pal').showModal(); $('#palQ').value = ''; pintaPal(); $('#palQ').focus(); };
 document.addEventListener('keydown', e => { if ((e.ctrlKey || e.metaKey) && !e.altKey && !e.shiftKey && e.key.toLowerCase() === 'k') { e.preventDefault(); abrePal(); return; }
@@ -8993,8 +9178,8 @@ if (/Mac/.test(navigator.platform)) $('#abrePal kbd').textContent = '⌘ K';
 DESK.addEventListener('change', () => { noite(); pintaNav(); topo(); });
 if (C.medico) MEDICO = { ...MEDICO, ...C.medico };
 // O sw.js novo assumiu com o app aberto: só avisa, no topo, longe de dose e de texto. Nada recarrega nem é redesenhado. Um toque fecha
-const VERSAO = '3be81789cd';
+const VERSAO = '102794995e';
 if (navigator.serviceWorker) navigator.serviceWorker.addEventListener('message', e => { if (!e.data || !e.data.versao) return; const a = document.createElement('div'); a.id = 'novaV'; a.setAttribute('role', 'status'); a.onclick = () => a.remove(); document.body.append(a); a.textContent = 'Nova versão carregada.' + (e.data.versao === VERSAO ? '' : ' Ela aparece quando você fechar e abrir o app.'); setTimeout(() => a.remove(), 10000); });
-addEventListener('hashchange', () => desenhar(1)); rmAbre(); siConta(); noite(); desenhar(1); faixa(); mostraAba(); ctTopo(); if (pend) salvar();
+addEventListener('hashchange', () => { usoAbriu(); rapAbriu(); desenhar(1); }); rmAbre(); siConta(); noite(); desenhar(1); faixa(); mostraAba(); ctTopo(); if (pend) salvar();
 
 }</script></body></html>
